@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "reader" / "data" / "wordnet.json.gz"
-SENSES_PER_POS = 3
+SENSES_PER_POS = 4
 
 
 def lemma_of(sense_id: str) -> str:

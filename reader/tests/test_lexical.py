@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from reader.lexical import normalize, stem  # noqa: E402
+from reader.lexical import normalize, related, stem  # noqa: E402
 
 
 def test_ill_is_an_adjective_after_a_linking_word_and_i_will_before_a_verb():
@@ -24,6 +24,11 @@ def test_stem_knows_irregular_verbs():
 def test_stem_leaves_dictionary_words_that_only_look_comparative():
     assert [stem(w) for w in ("trigger", "corner", "summer", "hotter", "jammed")] == [
         "trigger", "corner", "summer", "hot", "jam"]
+
+
+
+def test_a_machine_that_dies_fails():
+    assert "fail" in related("die")
 
 
 if __name__ == "__main__":
