@@ -541,7 +541,8 @@ def tokenize(text: str, world: World) -> list[Tok]:
         prev_w = words[i - 1] if i else ""
         next_w = words[i + 1] if i + 1 < n else ""
         if w == "had" and (start or (
-                prev_w not in HAD_BLOCKERS and (next_w in SUBJECT_STARTS or next_w in world.const_by_word)
+                prev_w not in HAD_BLOCKERS and (next_w in SUBJECT_STARTS or next_w in world.const_by_word
+                                                or next_w in world.pred_words)
                 and any(t.cat == "WOULD" for t in toks))):
             cat = "HAD"
         elif w in AUX:

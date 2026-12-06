@@ -55,6 +55,11 @@ def test_counterfactual_keeps_the_stated_facts_as_evidence():
     assert readings("rain, late. no rain - still late?") == ["P(late @ not rain | late, rain)"]
 
 
+def test_had_after_the_question_marks_the_counterfactual():
+    assert readings("Given that rain fell and I was late, would I have been late had rain not fallen?") == [
+        "P(late @ not rain | late, rain)"]
+
+
 def test_which_asks_for_a_distribution():
     assert readings("If it rains, which do I take?") == ["P(take(X) | rain)"]
 
