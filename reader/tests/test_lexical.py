@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from reader.lexical import normalize  # noqa: E402
+from reader.lexical import normalize, stem  # noqa: E402
 
 
 def test_ill_is_an_adjective_after_a_linking_word_and_i_will_before_a_verb():
@@ -13,6 +13,12 @@ def test_ill_is_an_adjective_after_a_linking_word_and_i_will_before_a_verb():
     assert normalize("she fell ill") == "she fell ill"
     assert normalize("is the boss ill?") == "is the boss ill"
     assert normalize("how likely is it ill take the car") == "how likely is it i will take the car"
+
+
+
+def test_stem_knows_irregular_verbs():
+    assert [stem(w) for w in ("wore", "rang", "broke", "fell", "went", "stolen")] == [
+        "wear", "ring", "break", "fall", "go", "steal"]
 
 
 if __name__ == "__main__":

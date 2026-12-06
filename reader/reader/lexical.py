@@ -92,6 +92,20 @@ def known_word(w: str) -> bool:
     return w in FUNCTION or w in wordnet()["index"] or w in wordnet()["links"]
 
 
+_IRREGULAR = """wear wore worn|take took taken|give gave given|get got gotten|ring rang rung|go went gone|run ran|
+sleep slept|oversleep overslept|catch caught|break broke broken|fall fell fallen|lose lost|leave left|make made|
+meet met|drive drove driven|ride rode ridden|come came|see saw seen|be was were been|have had|do did done|
+know knew known|grow grew grown|throw threw thrown|blow blew blown|fly flew flown|steal stole stolen|
+wake woke woken|forget forgot forgotten|choose chose chosen|freeze froze frozen|speak spoke spoken|
+write wrote written|send sent|spend spent|build built|hold held|keep kept|feel felt|stand stood|sit sat|pay paid|
+say said|tell told|think thought|bring brought|buy bought|fight fought|teach taught|sell sold|shake shook shaken|
+lead led|feed fed|bleed bled|light lit|shoot shot|stick stuck|strike struck|sweep swept|deal dealt|mean meant|
+hear heard|win won|sink sank sunk|sing sang sung|begin began begun|drink drank drunk|swim swam swum|rise rose risen|
+bite bit bitten|hide hid hidden|tear tore torn|swear swore sworn|bear bore born|find found|eat ate eaten|
+show showed shown|draw drew drawn|withdraw withdrew withdrawn|shrink shrank shrunk|spread spread|dry dried|
+die died|lie lay lain|lay laid|rain rained|slip slipped|skip skipped|stop stopped|trip tripped|ship shipped"""
+IRREGULAR = {form: forms.split()[0] for forms in _IRREGULAR.replace("\n", "").split("|") for form in forms.split()[1:]}
+
 _SUFFIXES = (("ies", "y"), ("ied", "y"), ("ying", "ie"), ("ves", "f"), ("sses", "ss"), ("ses", "s"), ("es", "e"),
              ("es", ""), ("s", ""), ("ed", "e"), ("ed", ""), ("ing", "e"), ("ing", ""), ("er", ""), ("est", ""),
              ("ly", ""), ("ness", ""), ("iness", "y"))
@@ -99,7 +113,9 @@ _SUFFIXES = (("ies", "y"), ("ied", "y"), ("ying", "ie"), ("ves", "f"), ("sses", 
 
 @lru_cache(maxsize=100_000)
 def stem(w: str) -> str:
-    """The dictionary form of w when a suffix rule finds one, else w."""
+    """The dictionary form of w when an irregular form or a suffix rule finds one, else w."""
+    if w in IRREGULAR:
+        return IRREGULAR[w]
     if len(w) <= 3:
         return w
     index = wordnet()["index"]
