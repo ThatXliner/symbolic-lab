@@ -69,6 +69,14 @@ MONTH_ABBR = {"jan": "1", "feb": "2", "mar": "3", "apr": "4", "jun": "6", "jul":
               "sep": "9", "sept": "9", "oct": "10", "nov": "11", "dec": "12"}
 ONE_BLOCKERS = {"at", "least", "the", "which", "no", "any", "some", "every", "each", "this", "that", "only"}
 
+def able_bases(w: str) -> set[str]:
+    """`reachable` is what can be reached: its verb, when the dictionary knows it."""
+    if len(w) < 7 or not w.endswith(("able", "ible")):
+        return set()
+    base = w[:-4]
+    return {b for b in (base, base + "e", base[:-1] if base[-1:] == base[-2:-1] else "") if b and L.known_word(b)}
+
+
 # Opposites that are two sides of one event or two kinds of one thing, not a thing and its absence.
 CONVERSES = set("""give take buy sell lend borrow send receive come go push pull teach learn boy girl son
 daughter man woman male female brother sister husband wife mother father parent child day night first last
@@ -336,8 +344,8 @@ class World:
     def _expand(self, w: str):
         s = L.stem(w)
         self.reverse.setdefault(w, []).append((w, 1.0, False))
-        if s != w:
-            self.reverse.setdefault(s, []).append((w, 0.92, False))
+        for form in {s, *able_bases(w)} - {w}:
+            self.reverse.setdefault(form, []).append((w, 0.92, False))
         for r in L.related(w) | L.related(s):
             for form in {r, L.stem(r)}:
                 self.reverse.setdefault(form, []).append((w, 0.7, False))
@@ -1350,14 +1358,14 @@ class Builder:
     def means_target(self, start: int, end: int) -> Ground | None:
         """`how do I get to work` asks what I take: the one predicate over several choices named by a
         verb of choosing."""
-        ws = [lemma(w) for w in self.words[start:end]]
+        ws = [L.stem(w) for w in self.words[start:end]]
         k = next(j for j, t in enumerate(self.toks[start:end]) if t.cat == "WH")
         after = set(ws[k + 1:k + 5])
         if not (ws[k] == "how" and after & MOTION_VERBS or ws[k] in ("which", "what") and after & MEANS_NOUNS):
             return None
         world = self.world
         preds = [p for p, rows in world.by_pred.items() if len(rows[0]) == 1 and len(rows) >= 2
-                 and CHOICE_WORDS & {lemma(w) for w in L.name_words(p)}]
+                 and CHOICE_WORDS & {L.stem(w) for w in L.name_words(p)}]
         if len(preds) != 1:
             return None
         return Ground(f"{preds[0]}(X)", False, 0.6, preds[0], ("X",))

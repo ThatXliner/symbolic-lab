@@ -215,3 +215,16 @@ def test_an_irregular_plural_names_its_singular():
 def test_a_number_word_inside_a_name_is_part_of_the_name():
     assert read("If Ann does not recover on day 6, who was patient zero?", Context(OUTBREAK)).readings == [
         "P(patient_zero(X) | not recovers(ann, 6))"]
+
+
+def test_a_verb_names_its_able_adjective():
+    roads = WorldInfo.from_dict({
+        "predicates": [{"name": n, "arity": a, "probabilistic": True} for n, a in [("storm", 0), ("reachable", 1), ("jam", 1)]],
+        "domains": {"reachable/1/0": ["harbor", "park"], "jam/1/0": ["harbor", "park"]},
+        "atoms": ["storm", "reachable(harbor)", "reachable(park)", "jam(harbor)", "jam(park)"],
+        "describe": [],
+    })
+    assert read("If there is a storm, can I reach the harbor?", Context(roads)).readings == [
+        "P(reachable(harbor) | storm)"]
+
+
