@@ -21,7 +21,7 @@ CONTRACTIONS = {
 }
 CHAT = {
     "u": "you", "ur": "your", "r": "are", "y": "why", "wat": "what", "wut": "what", "whats": "what is",
-    "hows": "how is", "thats": "that is", "im": "i am", "ill": "i will", "ive": "i have", "id": "i would",
+    "hows": "how is", "thats": "that is", "im": "i am", "ive": "i have", "id": "i would",
     "dont": "do not", "doesnt": "does not", "didnt": "did not", "isnt": "is not", "wasnt": "was not",
     "wont": "will not", "cant": "can not", "wouldnt": "would not", "couldnt": "could not", "hadnt": "had not",
     "havent": "have not", "arent": "are not", "werent": "were not", "shouldnt": "should not",
@@ -45,15 +45,31 @@ turns turned out had would've have, without unless
 """.split())
 
 
+# "ill" is the adjective after a linking word or before a preposition ("fell ill", "ill with flu"),
+# and an apostrophe-less "i'll" otherwise ("ill take the car").
+_ILL_ADJECTIVE_BEFORE = set("am is are was were be been being get gets got getting fall falls fell falling feel feels felt "
+                            "feeling become becomes became seem seems seemed look looks looked very so too really more "
+                            "less critically seriously gravely mentally terminally chronically probably".split())
+_ILL_ADJECTIVE_AFTER = set("with from of for and or but in at to today tomorrow now again".split())
+
+
+def _ill(prev: str | None, nxt: str | None) -> str:
+    if nxt is None or prev in _ILL_ADJECTIVE_BEFORE or nxt in _ILL_ADJECTIVE_AFTER:
+        return "ill"
+    return "i will"
+
+
 def normalize(text: str) -> str:
     t = text.lower().replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
     for k, v in CONTRACTIONS.items():
         if k.startswith("'") or k == "n't":
             t = t.replace(k, v)
     t = re.sub(r"[^\w'\s/%-]", " ", t)
+    raw = [w.strip("'-") for w in t.split()]
     words = []
-    for w in t.split():
-        w = w.strip("'-")
+    for i, w in enumerate(raw):
+        if w == "ill":
+            w = _ill(raw[i - 1] if i else None, raw[i + 1] if i + 1 < len(raw) else None)
         w = CONTRACTIONS.get(w, CHAT.get(w, w))
         if w:
             words.append(w)

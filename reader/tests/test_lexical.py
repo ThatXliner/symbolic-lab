@@ -1,0 +1,22 @@
+"""The shared word layer: normalizing chat English, stemming, and synonyms."""
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from reader.lexical import normalize  # noqa: E402
+
+
+def test_ill_is_an_adjective_after_a_linking_word_and_i_will_before_a_verb():
+    assert normalize("the patient is ill with covid") == "the patient is ill with covid"
+    assert normalize("she fell ill") == "she fell ill"
+    assert normalize("is the boss ill?") == "is the boss ill"
+    assert normalize("how likely is it ill take the car") == "how likely is it i will take the car"
+
+
+if __name__ == "__main__":
+    for name, fn in list(globals().items()):
+        if name.startswith("test_"):
+            fn()
+    print("ok")
