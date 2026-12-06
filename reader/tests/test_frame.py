@@ -68,6 +68,10 @@ def test_which_asks_for_a_distribution():
     assert readings("If it rains, which do I take?") == ["P(take(X) | rain)"]
 
 
+def test_the_asked_for_value_counts_against_a_stray_world_word():
+    assert readings("If it rains, which do the people who are late take?") == ["P(take(X) | rain)"]
+
+
 def test_why_asks_for_an_explanation():
     assert readings("Why would I be late if it rains?") == ["why P(late | rain)"]
 

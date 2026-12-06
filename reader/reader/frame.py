@@ -973,7 +973,7 @@ class Grounder:
                 rivals += rival
                 penalty += (0.22 if rival else 0.12 if other >= 0.9 and toks[k].w not in STOP
                             else 0.02 if own_word else 0.08 if self.matches[k] else 0.05)
-            if rivals and rivals >= len(explained):
+            if rivals and rivals >= len(explained) + open_used:
                 continue
             if not evidence and not any(len(world.preds_of_const[c]) == 1 for c in said_consts):
                 continue
