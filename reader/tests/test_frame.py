@@ -66,3 +66,20 @@ def test_why_asks_for_an_explanation():
 def test_unknown_words_are_not_guessed_at():
     assert readings("Will the stock market crash?") == []
     assert readings("If the bridge is closed, will I be late?") == []
+
+
+OUTBREAK = WorldInfo.from_dict({
+    "predicates": [{"name": n, "arity": 2, "probabilistic": True} for n in ("recovers", "recovered")],
+    "domains": {"recovers/2/0": ["ann", "ben"], "recovers/2/1": ["1", "2"],
+                "recovered/2/0": ["ann", "ben"], "recovered/2/1": ["1", "2"]},
+    "atoms": [f"{p}({who}, {d})" for p in ("recovers", "recovered") for who in ("ann", "ben") for d in "12"],
+    "describe": [],
+})
+
+
+def test_tense_and_aspect_pick_between_two_forms_of_one_verb():
+    def read_outbreak(text):
+        return read(text, Context(OUTBREAK)).readings
+    assert read_outbreak("Ann recovered on day 2. Has Ben recovered by day 2?") == [
+        "P(recovered(ben, 2) | recovers(ann, 2))"]
+    assert read_outbreak("Is Ben recovering on day 1?") == ["P(recovers(ben, 1))"]

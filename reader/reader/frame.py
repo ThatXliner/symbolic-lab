@@ -162,6 +162,10 @@ DEMOTE = {"IF": HARD, "IFONLY": HARD, "GIVEN": HARD, "WHEN": HARD, "SUPPOSE": HA
           "WITHOUT": HARD, "CAUSE": 0.0, "WITH": 0.05, "HAD": 0.2, "AND": 0.15, "QP": 0.4, "WH": 0.3,
           "WHY": 1.0, "EXPLAIN": 1.0, "WOULD": 0.3, "AUX": 0.0, "DOV": 0.0, "DOVN": 0.0}
 WORLD_WORD_DEMOTE = 0.3
+ASPECT = 0.06   # outweighs the bonus for the author's own spelling
+STATE_WORDS = {"by", "already"}
+EVENT_WORDS = {"on", "during"}
+PERFECT_AUX = {"has", "have", "had", "having", "hasnt", "havent", "hadnt"}
 QSTART = {"QP", "AUX", "WH", "WOULD", "WHY", "EXPLAIN"}
 COND_MARKS = {"IF": "if", "IFONLY": "cf", "GIVEN": "obs", "WHEN": "obs", "WITH": "obs", "SUPPOSE": "sup",
               "WHATIF": "sup", "HAD": "cf", "WITHOUT": "without", "DOV": "do", "DOVN": "don"}
@@ -272,12 +276,30 @@ class World:
                 self.weekday_base = 0
             elif all(str(i) in self.const_words for i in range(1, 8)):
                 self.weekday_base = 1
+        self.aspect = self._aspects()
         self.by_pred_templates: dict[str, list[int]] = {}
         for ti, t in enumerate(self.templates):
             self.by_pred_templates.setdefault(t.pred, []).append(ti)
         self._match_cache: dict[str, tuple] = {}
         self._repair_cache: dict[str, str] = {}
         self.repair_vocab = sorted({w for w in self.vocab if w.isalpha() and len(w) >= 4})
+
+    def _aspects(self) -> dict[str, tuple[str, str]]:
+        """Predicates named by two forms of one verb, `recovers` and `recovered`: which is the event, which the state."""
+        names = {p: L.name_words(p) for p in self.by_pred}
+        out: dict[str, tuple[str, str]] = {}
+        for p, pw in names.items():
+            for q, qw in names.items():
+                if p >= q or len(pw) != len(qw) or len(self.by_pred[p][0]) != len(self.by_pred[q][0]):
+                    continue
+                diff = [i for i in range(len(pw)) if pw[i] != qw[i]]
+                if len(diff) != 1 or lemma(pw[diff[0]]) != lemma(qw[diff[0]]):
+                    continue
+                kinds = {r: ("state" if w.endswith("ed") or (w in IRREGULAR_PAST and w in LEMMA) else "event", w)
+                         for r, w in ((p, pw[diff[0]]), (q, qw[diff[0]]))}
+                if len({k for k, _ in kinds.values()}) == 2:
+                    out.update(kinds)
+        return out
 
     def _describe_template(self, pattern: str, phrase: str):
         pred, pargs = parse_atom(pattern)
@@ -779,6 +801,24 @@ class Grounder:
                 out.append((c, frozenset(pos), len(said) / len(set(cws)), frozenset(said)))
         return out
 
+    def _aspect(self, span: list[int], k: int) -> str:
+        """Whether a clause tells of the event (`recovers on day 3`) or the state after it (`has recovered by day 3`)."""
+        ws = {self.toks[j].w for j in span}
+        cues = set()
+        if ws & STATE_WORDS:
+            cues.add("state")
+        if ws & EVENT_WORDS:
+            cues.add("event")
+        j = k - 1
+        while j >= 0 and self.toks[j].w in NEGATORS | {"already", "still", "just", "fully"}:
+            j -= 1
+        if j >= 0 and self.toks[j].w in PERFECT_AUX and self.toks[j].cat != "HAD":
+            cues.add("state")
+        w = self.toks[k].w
+        if w.endswith("ing") or (w.endswith("s") and not w.endswith("ss")) or lemma(w) == w:
+            cues.add("event")
+        return cues.pop() if len(cues) == 1 else ""
+
     def ground(self, start: int, end: int, open_slot: bool = False, context: tuple = (),
                skip: frozenset = frozenset()) -> list[Ground]:
         key = (start, end, open_slot, context, skip)
@@ -939,6 +979,12 @@ class Grounder:
                     score += 0.03 * len(said & set(t.preps)) / len(t.preps)
                 elif said:
                     score -= 0.02
+            if t.pred in world.aspect:
+                kind, verb = world.aspect[t.pred]
+                said = [k for wi, (_, _, k) in hits.items() if lemma(t.words[wi]) == lemma(verb)]
+                heard = self._aspect(span, said[0]) if said else ""
+                if heard:
+                    score += ASPECT if heard == kind else -ASPECT
             flips = sum(1 for _, flip, _ in hits.values() if flip)
             neg = (negations + flips) % 2 == 1
             g = Ground(atom, neg, score, t.pred, tuple(args), frozenset(used | taken))
