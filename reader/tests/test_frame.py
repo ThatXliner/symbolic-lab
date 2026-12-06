@@ -98,3 +98,21 @@ def test_a_positive_word_can_deny_a_negative_predicate():
         return read(text, Context(RELEASE)).readings
     assert read_release("The tests are reliable. Is there an outage?") == ["P(outage | not tests_flaky)"]
     assert read_release("My weekend turned out fine. Was there an outage?") == ["P(outage | not weekend_ruined)"]
+
+
+ALARM = WorldInfo.from_dict({
+    "predicates": [{"name": "alarm", "arity": 0, "probabilistic": True},
+                   {"name": "power_lost", "arity": 0, "probabilistic": True},
+                   {"name": "calls", "arity": 1, "probabilistic": True}],
+    "domains": {"calls/1/0": ["john", "mary"]},
+    "atoms": ["alarm", "power_lost", "calls(john)", "calls(mary)"],
+    "describe": [],
+})
+
+
+def test_a_silent_alarm_or_kept_power_is_a_denial():
+    def read_alarm(text):
+        return read(text, Context(ALARM)).readings
+    assert read_alarm("Suppose the alarm is forced to stay silent. Does Mary call?") == [
+        "P(calls(mary) | do(not alarm))"]
+    assert read_alarm("We kept our power. Does John call?") == ["P(calls(john) | not power_lost)"]

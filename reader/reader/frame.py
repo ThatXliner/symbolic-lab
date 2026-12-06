@@ -165,6 +165,8 @@ WORLD_WORD_DEMOTE = 0.3
 ASPECT = 0.06   # outweighs the bonus for the author's own spelling
 STATE_WORDS = {"by", "already"}
 EVENT_WORDS = {"on", "during"}
+INACTIVE = {"silent", "quiet", "inactive", "dormant"}   # `the alarm stays silent`: the thing is not happening
+KEEP_LOSE = {"keep", "retain"}
 PERFECT_AUX = {"has", "have", "had", "having", "hasnt", "havent", "hadnt"}
 QSTART = {"QP", "AUX", "WH", "WOULD", "WHY", "EXPLAIN"}
 COND_MARKS = {"IF": "if", "IFONLY": "cf", "GIVEN": "obs", "WHEN": "obs", "WITH": "obs", "SUPPOSE": "sup",
@@ -734,7 +736,9 @@ class Grounder:
             if w == "a" or w == "i":
                 return self._letter_is_constant(k)
             return w not in NEGATORS
-        return w not in STOP and not w.isdigit() or (w.isdigit())
+        if w in STOP:   # `kept` is filler, unless the world has a `lost` for it to deny
+            return lemma(w) in KEEP_LOSE and any(flip for _, _, flip in self.world.match(w))
+        return True
 
     def _letter_is_constant(self, k: int) -> bool:
         """`a` names a constant rather than acting as an article when no noun follows it."""
@@ -986,6 +990,7 @@ class Grounder:
                 if heard:
                     score += ASPECT if heard == kind else -ASPECT
             flips = sum(1 for _, flip, _ in hits.values() if flip)
+            flips += sum(1 for k in span if toks[k].w in INACTIVE and k not in used)
             neg = (negations + flips) % 2 == 1
             g = Ground(atom, neg, score, t.pred, tuple(args), frozenset(used | taken))
             if atom not in best or best[atom].score < g.score:
