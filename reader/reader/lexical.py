@@ -109,6 +109,8 @@ IRREGULAR = {form: forms.split()[0] for forms in _IRREGULAR.replace("\n", "").sp
 _SUFFIXES = (("ies", "y"), ("ied", "y"), ("ying", "ie"), ("ves", "f"), ("sses", "ss"), ("ses", "s"), ("es", "e"),
              ("es", ""), ("s", ""), ("ed", "e"), ("ed", ""), ("ing", "e"), ("ing", ""), ("er", ""), ("est", ""),
              ("ly", ""), ("ness", ""), ("iness", "y"))
+# A word the dictionary lists is its own entry, not a comparative: trigger, corner, summer.
+_COMPARATIVE = {"er", "est"}
 
 
 @lru_cache(maxsize=100_000)
@@ -121,6 +123,8 @@ def stem(w: str) -> str:
     index = wordnet()["index"]
     for suf, rep in _SUFFIXES:
         if w.endswith(suf) and len(w) - len(suf) >= 2:
+            if suf in _COMPARATIVE and w in index:
+                break
             base = w[: len(w) - len(suf)] + rep
             if base in index or base in FUNCTION:
                 return base

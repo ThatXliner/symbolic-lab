@@ -15,10 +15,15 @@ def test_ill_is_an_adjective_after_a_linking_word_and_i_will_before_a_verb():
     assert normalize("how likely is it ill take the car") == "how likely is it i will take the car"
 
 
-
 def test_stem_knows_irregular_verbs():
     assert [stem(w) for w in ("wore", "rang", "broke", "fell", "went", "stolen")] == [
         "wear", "ring", "break", "fall", "go", "steal"]
+
+
+
+def test_stem_leaves_dictionary_words_that_only_look_comparative():
+    assert [stem(w) for w in ("trigger", "corner", "summer", "hotter", "jammed")] == [
+        "trigger", "corner", "summer", "hot", "jam"]
 
 
 if __name__ == "__main__":
