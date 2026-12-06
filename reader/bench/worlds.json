@@ -1,0 +1,20 @@
+{
+ "alarm": "logicalmachine/logicalmachine/worlds/alarm.lm",
+ "commute": "logicalmachine/logicalmachine/worlds/commute.lm",
+ "deploy": "logicalmachine/logicalmachine/worlds/deploy.lm",
+ "epidemic": "logicalmachine/logicalmachine/worlds/epidemic.lm",
+ "genetics": "logicalmachine/logicalmachine/worlds/genetics.lm",
+ "medical": "logicalmachine/logicalmachine/worlds/medical.lm",
+ "puzzles": "logicalmachine/logicalmachine/worlds/puzzles.lm",
+ "reliability": "logicalmachine/logicalmachine/worlds/reliability.lm",
+ "simpson": "logicalmachine/logicalmachine/worlds/simpson.lm",
+ "smokers": "logicalmachine/logicalmachine/worlds/smokers.lm",
+ "sprinkler": "logicalmachine/logicalmachine/worlds/sprinkler.lm",
+ "town": "logicalmachine/logicalmachine/worlds/town.lm",
+ "weather": "logicalmachine/logicalmachine/worlds/weather.lm",
+ "sourdough": "logicalmachine/examples/drafted/sourdough.lm",
+ "dinner": "reader/bench/worlds/dinner.lm",
+ "garden": "reader/bench/worlds/garden.lm",
+ "hiking": "reader/bench/worlds/hiking.lm",
+ "sprint": "reader/bench/worlds/sprint.lm"
+}

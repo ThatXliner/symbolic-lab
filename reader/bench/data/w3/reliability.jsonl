@@ -1,0 +1,72 @@
+{"id": "reliability-00", "utterance": "The mission is long, and the first scrubber is an older unit. How likely is it that the first scrubber fails?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "reliability-00", "utterance": "prob scrubber 1 dies on the trip?", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "reliability-00", "utterance": "What are the odds that scrubber one breaks down before the end of the voyage?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "reliability-01", "utterance": "The crew carries spare parts and tools. How likely is it that the crew repairs the second shield generator?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "reliability-01", "utterance": "will the crew fix shield gen 2 prob?", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "reliability-01", "utterance": "What is the chance that the second shield generator gets fixed in flight?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "reliability-02", "utterance": "Life support is run by the scrubbers and the power grid. How likely is it that life support fails?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "reliability-02", "utterance": "odds life support goes down?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "reliability-02", "utterance": "What is the probability that the air systems stop working?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "reliability-03", "utterance": "The ship has two coolant loops. How likely is it that the second coolant loop is lost?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "reliability-03", "utterance": "chance coolant b goes down?", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "reliability-03", "utterance": "How probable is it that the second cooling circuit ends up lost?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "reliability-04", "utterance": "The reactor core is old but usually reliable. How likely is it that the reactor core wears out?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "reliability-04", "utterance": "does the reactor core wear out? prob pls", "reading": "gold", "tags": ["casual", "typo", "terse"]}
+{"id": "reliability-04", "utterance": "What is the chance the reactor core degrades over the mission?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "reliability-05", "utterance": "The crew repairs the first scrubber. Given that, how likely is the mission to fail?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "reliability-05", "utterance": "if crew fixes scrubber 1, prob mission fails?", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "reliability-05", "utterance": "Knowing the crew has repaired the first scrubber, what are the odds the ship is lost?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "reliability-06", "utterance": "The second shield generator wears out. Given that, how likely is a meteor storm?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "reliability-06", "utterance": "shield gen 2 is dead, prob theres a meteor storm?", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "reliability-06", "utterance": "Knowing the second shield generator has worn out, what is the chance of a meteor storm?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "reliability-07", "utterance": "The first shield generator wears out. Given that, how likely is the crew to repair the second one?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "reliability-07", "utterance": "if shield gen 1 wears out, prob the crew fixes shield gen 2?", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "reliability-07", "utterance": "Knowing shield generator one has worn out, what are the odds the second generator gets repaired?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "reliability-08", "utterance": "The third shield generator does not lose its coolant. Given that, how likely are the shields to be down?", "reading": "gold", "tags": ["negation", "statement-first", "question-word"]}
+{"id": "reliability-08", "utterance": "shield gen 3 coolants fine, prob the shields are down?", "reading": "gold", "tags": ["negation", "casual", "terse", "question-word"]}
+{"id": "reliability-08", "utterance": "If the third shield generator has not lost coolant, what are the chances the shields fail?", "reading": "gold", "tags": ["negation", "synonym", "question-word"]}
+{"id": "reliability-09", "utterance": "The first coolant loop is lost. Given that, how likely is the second scrubber to fail?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "reliability-09", "utterance": "coolant a is gone, prob scrubber 2 fails too?", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "reliability-09", "utterance": "Knowing the first coolant circuit has been lost, what is the chance the second scrubber breaks?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "reliability-10", "utterance": "The first scrubber wears out. Given that, how likely is the first shield generator to fail?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "reliability-10", "utterance": "scrubber 1 worn out, so shield gen 1 fails prob?", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "reliability-10", "utterance": "Knowing the first scrubber has worn out, what is the chance the first shield generator breaks?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "reliability-11", "utterance": "Suppose I make the battery bank wear out. How likely is the crew to repair the first shield generator?", "reading": "gold", "tags": ["formal", "question-word"]}
+{"id": "reliability-11", "utterance": "The battery bank wears out. Given that, how likely is the crew to repair shield gen 1?", "reading": "observe", "tags": ["statement-first", "question-word"]}
+{"id": "reliability-11", "utterance": "what if i make the battery bank wear out? will crew fix shield 1 prob", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "reliability-12", "utterance": "Suppose I cut the power to the ship. How likely is the first shield generator to fail?", "reading": "gold", "tags": ["formal", "question-word"]}
+{"id": "reliability-12", "utterance": "The ship loses power. Given that, how likely is the first shield generator to fail?", "reading": "observe", "tags": ["statement-first", "question-word"]}
+{"id": "reliability-12", "utterance": "if i kill the power, prob shield gen 1 fails?", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "reliability-13", "utterance": "Suppose I make the second coolant loop lost. How likely is the reactor to go down?", "reading": "gold", "tags": ["formal", "question-word"]}
+{"id": "reliability-13", "utterance": "The second coolant loop is lost. Given that, how likely is the reactor down?", "reading": "observe", "tags": ["statement-first", "question-word"]}
+{"id": "reliability-13", "utterance": "if i force coolant b to go down, does the reactor go down prob", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "reliability-14", "utterance": "Suppose I force the battery bank's coolant to be lost. How likely is the ship to lose power?", "reading": "gold", "tags": ["formal", "question-word"]}
+{"id": "reliability-14", "utterance": "The battery bank's coolant is lost. Given that, how likely is the ship to lose power?", "reading": "observe", "tags": ["statement-first", "question-word"]}
+{"id": "reliability-14", "utterance": "what if the battery bank loses its coolant, odds the ship loses power", "reading": "gold", "tags": ["casual", "synonym", "question-word"]}
+{"id": "reliability-15", "utterance": "Suppose I make the second shield generator lose its coolant. How likely is the battery bank to wear out?", "reading": "gold", "tags": ["formal", "question-word"]}
+{"id": "reliability-15", "utterance": "The second shield generator has lost its coolant. Given that, how likely is the battery bank to wear out?", "reading": "observe", "tags": ["statement-first", "question-word"]}
+{"id": "reliability-15", "utterance": "if shield gen 2 loses coolant, prob the battery bank wears out", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "reliability-16", "utterance": "The ship lost power, and the reactor core wore out. Had the reactor core not worn out, would the ship still have lost power?", "reading": "gold", "tags": ["negation", "statement-first", "verbose"]}
+{"id": "reliability-16", "utterance": "power lost n reactor core worn. if core didnt wear out would power still be lost?", "reading": "gold", "tags": ["negation", "casual", "typo"]}
+{"id": "reliability-16", "utterance": "The ship went dark after the core gave out. Had the core not failed, would the ship have gone dark anyway?", "reading": "gold", "tags": ["negation", "synonym", "verbose"]}
+{"id": "reliability-17", "utterance": "Power was lost, and the coolant was contaminated. Had the coolant not been contaminated, would the power still have been lost?", "reading": "gold", "tags": ["negation", "statement-first", "verbose"]}
+{"id": "reliability-17", "utterance": "power out and coolant contaminated. if coolant wasnt contaminated would we still lose power?", "reading": "gold", "tags": ["negation", "casual", "typo"]}
+{"id": "reliability-17", "utterance": "We lost power while the coolant was tainted. Had the coolant not been tainted, would the power loss still have happened?", "reading": "gold", "tags": ["negation", "synonym", "verbose"]}
+{"id": "reliability-18", "utterance": "The mission failed, and life support failed. Had life support not failed, would the mission still have failed?", "reading": "gold", "tags": ["negation", "statement-first", "verbose"]}
+{"id": "reliability-18", "utterance": "mission failed n life support died. if life support hadnt died would mission still fail?", "reading": "gold", "tags": ["negation", "casual", "typo"]}
+{"id": "reliability-18", "utterance": "The ship was lost after the air systems gave out. Had the air systems held, would the ship still have been lost?", "reading": "gold", "tags": ["negation", "synonym", "verbose"]}
+{"id": "reliability-19", "utterance": "The first shield generator wears out. Which component is the crew most likely to repair?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "reliability-19", "utterance": "shield gen 1 worn out, what does the crew prob fix?", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "reliability-19", "utterance": "Given that shield generator one has worn out, which repairable part is the crew most likely to fix?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "reliability-20", "utterance": "The ship loses power. Which component is the crew most likely to repair?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "reliability-20", "utterance": "power's gone, what will the crew most likely fix?", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "reliability-20", "utterance": "Given a total loss of power, which part is the crew most probably repairing?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "reliability-21", "utterance": "The crew repairs the first coolant loop. Which component is most likely to have worn out?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "reliability-21", "utterance": "crew fixed coolant a, what else prob wore out?", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "reliability-21", "utterance": "Given the crew has repaired the first coolant circuit, which part is most probably worn out?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "reliability-22", "utterance": "The crew repairs the third shield generator. Why would the second coolant loop fail?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "reliability-22", "utterance": "why would coolant b fail if crew fixed shield 3", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "reliability-22", "utterance": "Explain why the second coolant loop would fail, given that the crew repaired the third shield generator.", "reading": "gold", "tags": ["formal", "synonym"]}
+{"id": "reliability-23", "utterance": "The reactor is down. Why would the battery bank fail?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "reliability-23", "utterance": "why would the battery die if reactor is down", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "reliability-23", "utterance": "Explain why the battery bank would fail once the reactor has gone down.", "reading": "gold", "tags": ["formal", "synonym"]}

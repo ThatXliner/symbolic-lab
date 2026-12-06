@@ -1,0 +1,72 @@
+{"id": "smokers-00", "utterance": "Ann has had a hard few months at work. How likely is it that Ann is stressed?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "smokers-00", "utterance": "is ann stressed prob", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "smokers-00", "utterance": "What are the odds Ann is under pressure right now?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "smokers-01", "utterance": "Ann is friends with Bob and listens to him. How likely is it that Bob's habits rub off on Ann?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "smokers-01", "utterance": "prob bob influences ann?", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "smokers-01", "utterance": "What is the chance Bob's behaviour rubs off on Ann?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "smokers-02", "utterance": "Bob has been working long hours lately. How likely is it that Bob is stressed?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "smokers-02", "utterance": "bob stressed? prob", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "smokers-02", "utterance": "What are the chances Bob is feeling the pressure?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "smokers-03", "utterance": "Cal is one of the five friends in our group. How likely is it that Cal smokes?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "smokers-03", "utterance": "does cal smoke? prob", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "smokers-03", "utterance": "What is the probability that Cal is a smoker?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "smokers-04", "utterance": "Ann has been wheezing a lot recently. How likely is it that Ann has asthma?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "smokers-04", "utterance": "chance ann has asthma", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "smokers-04", "utterance": "What is the probability Ann is asthmatic?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "smokers-05", "utterance": "Ann smokes. Given that, how likely is Bob to be stressed?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "smokers-05", "utterance": "if ann smokes, prob bob's stressed?", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "smokers-05", "utterance": "Knowing that Ann is a smoker, what are the odds Bob feels pressured?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "smokers-06", "utterance": "Cal is not stressed. Given that, how likely is Bob to smoke?", "reading": "gold", "tags": ["negation", "statement-first", "question-word"]}
+{"id": "smokers-06", "utterance": "cal aint stressed so prob bob smokes?", "reading": "gold", "tags": ["negation", "casual", "question-word"]}
+{"id": "smokers-06", "utterance": "If Cal is not under pressure, what are the odds Bob is a smoker?", "reading": "gold", "tags": ["negation", "synonym", "question-word"]}
+{"id": "smokers-07", "utterance": "Ann has asthma. Given that, how likely is Cal to have asthma?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "smokers-07", "utterance": "ann asthma, prob cal has it too?", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "smokers-07", "utterance": "Knowing that Ann is asthmatic, what is the chance Cal is too?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "smokers-08", "utterance": "Dee is stressed. Given that, how likely is it that Bob influences Cal?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "smokers-08", "utterance": "dee's stressed so prob bob pulls cal in?", "reading": "gold", "tags": ["casual", "synonym", "question-word"]}
+{"id": "smokers-08", "utterance": "Knowing Dee is under pressure, what are the odds Bob's habits reach Cal?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "smokers-09", "utterance": "Bob listens to Ann, and Ann is stressed. Given that, how likely is it that Ann influences Bob?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "smokers-09", "utterance": "ann's stressed, prob she sways bob?", "reading": "gold", "tags": ["casual", "synonym", "question-word"]}
+{"id": "smokers-09", "utterance": "Knowing Ann is under pressure, what are the chances she rubs off on Bob?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "smokers-10", "utterance": "Dee smokes. Given that, how likely is it that Cal influences Eli?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "smokers-10", "utterance": "dee smokes, prob cal sways eli?", "reading": "gold", "tags": ["casual", "synonym", "question-word"]}
+{"id": "smokers-10", "utterance": "Knowing Dee is a smoker, what is the chance Cal's habits reach Eli?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "smokers-11", "utterance": "Suppose I somehow make Ann influence Cal. How likely is it that Dee smokes?", "reading": "gold", "tags": ["formal", "question-word"]}
+{"id": "smokers-11", "utterance": "Ann influences Cal. Given that, how likely is Dee to smoke?", "reading": "observe", "tags": ["statement-first", "question-word"]}
+{"id": "smokers-11", "utterance": "what if i make ann sway cal, odds dee smokes?", "reading": "gold", "tags": ["casual", "synonym", "question-word"]}
+{"id": "smokers-12", "utterance": "Suppose I make Cal stressed. How likely is it that Cal influences Bob?", "reading": "gold", "tags": ["formal", "question-word"]}
+{"id": "smokers-12", "utterance": "Cal is under pressure. Given that, how likely does Cal sway Bob?", "reading": "observe", "tags": ["statement-first", "question-word"]}
+{"id": "smokers-12", "utterance": "if i stress cal out, prob cal sways bob", "reading": "gold", "tags": ["casual", "synonym", "question-word"]}
+{"id": "smokers-13", "utterance": "Suppose I make Ann influence Eli. How likely is Bob to influence Cal?", "reading": "gold", "tags": ["formal", "question-word"]}
+{"id": "smokers-13", "utterance": "Ann influences Eli. Given that, how likely is Bob to influence Cal?", "reading": "observe", "tags": ["statement-first", "question-word"]}
+{"id": "smokers-13", "utterance": "what if ann sways eli, odds bob pulls cal in", "reading": "gold", "tags": ["casual", "synonym", "question-word"]}
+{"id": "smokers-14", "utterance": "Suppose I make Bob influence Cal. How likely is Cal to have asthma?", "reading": "gold", "tags": ["formal", "question-word"]}
+{"id": "smokers-14", "utterance": "Bob influences Cal. Given that, how likely is Cal to have asthma?", "reading": "observe", "tags": ["statement-first", "question-word"]}
+{"id": "smokers-14", "utterance": "If Bob ends up influencing Cal, will Cal get asthma?", "reading": "both", "tags": ["synonym", "question-word"]}
+{"id": "smokers-15", "utterance": "Suppose I make Bob stressed. How likely is Cal to smoke?", "reading": "gold", "tags": ["formal", "question-word"]}
+{"id": "smokers-15", "utterance": "Bob is stressed. Given that, how likely is Cal to smoke?", "reading": "observe", "tags": ["statement-first", "question-word"]}
+{"id": "smokers-15", "utterance": "if i stress bob out, is cal a smoker prob?", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "smokers-16", "utterance": "Eli smokes, and so does Ann. Had Ann not smoked, would Eli still smoke?", "reading": "gold", "tags": ["negation", "statement-first", "question-word"]}
+{"id": "smokers-16", "utterance": "eli smokes n ann does too. if ann didnt smoke would eli still smoke?", "reading": "gold", "tags": ["negation", "casual", "typo"]}
+{"id": "smokers-16", "utterance": "Eli is a smoker alongside Ann. Had Ann not been a smoker, would Eli still have been one?", "reading": "gold", "tags": ["negation", "synonym", "verbose"]}
+{"id": "smokers-17", "utterance": "Ann has asthma, and Bob influenced her. Had Bob not influenced Ann, would she still have asthma?", "reading": "gold", "tags": ["negation", "statement-first", "verbose"]}
+{"id": "smokers-17", "utterance": "ann has asthma n bob influenced her. if bob hadnt influenced ann would she still have it?", "reading": "gold", "tags": ["negation", "casual", "typo"]}
+{"id": "smokers-17", "utterance": "Ann is asthmatic after Bob rubbed off on her. Had Bob not swayed her, would Ann still be asthmatic?", "reading": "gold", "tags": ["negation", "synonym", "verbose"]}
+{"id": "smokers-18", "utterance": "Dee has asthma, and Cal influences Bob. Had Cal not influenced Bob, would Dee still have asthma?", "reading": "gold", "tags": ["negation", "statement-first", "verbose"]}
+{"id": "smokers-18", "utterance": "dee asthma and cal sways bob. if cal didnt sway bob would dee still have asthma?", "reading": "gold", "tags": ["negation", "casual", "typo"]}
+{"id": "smokers-18", "utterance": "Dee is wheezing while Cal pulls Bob in. Had Cal not pulled Bob in, would Dee still be asthmatic?", "reading": "gold", "tags": ["negation", "synonym", "verbose"]}
+{"id": "smokers-19", "utterance": "Ann has asthma. Which person is most likely to be stressed?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "smokers-19", "utterance": "ann asthma, who prob stressed?", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "smokers-19", "utterance": "Given that Ann is asthmatic, which of our five friends is most likely under pressure?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "smokers-20", "utterance": "Eli smokes. Which person is most likely to be stressed?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "smokers-20", "utterance": "eli smokes, who's prob stressed", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "smokers-20", "utterance": "Knowing Eli is a smoker, which friend is most probably under stress?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "smokers-21", "utterance": "Eli has asthma. Which person is most likely to be stressed?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "smokers-21", "utterance": "eli asthma, who prob stressed?", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "smokers-21", "utterance": "Given Eli's asthma, which of the friends is most probably feeling stressed?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "smokers-22", "utterance": "Cal influences Bob. Why would Dee smoke?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "smokers-22", "utterance": "why would dee smoke if cal sways bob", "reading": "gold", "tags": ["casual", "synonym", "question-word"]}
+{"id": "smokers-22", "utterance": "Explain why Dee would take up smoking, given that Cal influences Bob.", "reading": "gold", "tags": ["formal", "statement-first"]}
+{"id": "smokers-23", "utterance": "Cal is stressed. Why would Bob influence Cal?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "smokers-23", "utterance": "cal stressed, why would bob sway cal", "reading": "gold", "tags": ["casual", "synonym", "question-word"]}
+{"id": "smokers-23", "utterance": "Explain why Bob's influence on Cal would follow from Cal being under stress.", "reading": "gold", "tags": ["formal", "statement-first"]}

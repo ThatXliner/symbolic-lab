@@ -1,0 +1,110 @@
+%% title: Will our software team ship the feature by the end of the sprint?
+%% about: A two-week sprint where scope creep, a sick key engineer, slow code review, flaky tests and a production incident can each push the feature past the deadline, and the team can push back by cutting scope or quarantining tests.
+%% try: P(shipped | engineer_sick)
+%% try: P(shipped | do(descoped))
+%% try: P(shipped @ quarantined_flaky_tests | slipped, flaky_tests)
+%% try: why P(slipped | scope_creep, prod_incident)
+%% try: P(cause(C) | slipped)
+%% try: P(review_delay | do(not prod_incident))
+
+% The causal story, top to bottom:
+%
+%   vague spec --> scope creep --(unless descoped)--+
+%   key engineer sick ------------------------------+--> work falls behind --+
+%   production incident ----------------------------+                        |
+%        |                                                                   +--> slipped --> not shipped
+%        +--> reviewers pulled away --> review delay ------------------------+
+%   key engineer sick -----------------> review delay                        |
+%   flaky tests --(unless quarantined)--> CI blocked ------------------------+
+%
+% Every number is ILLUSTRATIVE: a guess for an imaginary five-person team
+% running two-week sprints. These are not measurements. Put in your own
+% team's history.
+%
+% Modelling choices:
+% - Rules with a probability are independent causes, and they combine as a
+%   noisy-or: 1 - (1-p1)(1-p2)...
+% - `descoped` and `quarantined_flaky_tests` are the levers the team controls.
+%   They have their own causes (the team reacts to trouble), so observing them
+%   is not the same as forcing them. Compare P(shipped | descoped) with
+%   P(shipped | do(descoped)).
+
+% ---------------------------------------------------------------- the plan
+0.3::vague_spec.                          % the ticket left real questions open
+
+0.15::scope_creep.                        % a stakeholder asks for "one more thing" anyway
+0.5::scope_creep :- vague_spec.           % the open questions turn into new work
+
+% The product manager sometimes pushes the extra work into the next sprint.
+0.45::descoped :- scope_creep.
+
+% ---------------------------------------------------------------- the people
+0.1::engineer_sick.                       % the one person who knows this code is out for days
+
+% ---------------------------------------------------------------- production
+0.2::prod_incident.                       % something breaks in prod and needs the team
+
+% ---------------------------------------------------------------- falling behind
+0.1::work_behind.                         % the estimate was just optimistic
+0.7::work_behind :- scope_creep, \+ descoped.
+0.15::work_behind :- scope_creep, descoped.   % descoping late still costs some time
+0.6::work_behind :- engineer_sick.
+0.45::work_behind :- prod_incident.
+
+% ---------------------------------------------------------------- code review
+0.15::review_delay.                       % reviewers are busy with their own tickets
+0.4::review_delay :- engineer_sick.       % the best reviewer for this code is out
+0.35::review_delay :- prod_incident.      % reviewers are firefighting
+
+% ---------------------------------------------------------------- CI
+0.3::flaky_tests.                         % the suite has a known intermittent failure
+% When the flakes start biting, the team sometimes quarantines them.
+0.35::quarantined_flaky_tests :- flaky_tests.
+0.6::ci_blocked :- flaky_tests, \+ quarantined_flaky_tests.
+0.03::ci_blocked.                         % a CI outage or a broken runner
+
+% ---------------------------------------------------------------- the deadline
+0.85::slipped :- work_behind.
+0.5::slipped :- review_delay.             % the PR sits waiting until the last day
+0.45::slipped :- ci_blocked.              % the merge cannot get a green build
+0.04::slipped.                            % a last-minute surprise in QA
+
+shipped :- \+ slipped.
+
+% One family to ask "which troubles were there?" as a distribution.
+cause(scope_creep) :- scope_creep.
+cause(engineer_sick) :- engineer_sick.
+cause(review_delay) :- review_delay.
+cause(flaky_tests) :- flaky_tests.
+cause(prod_incident) :- prod_incident.
+
+% ---------------------------------------------------------------- words
+describe(vague_spec, "the spec is vague").
+describe(vague_spec, "requirements are unclear").
+describe(scope_creep, "there is scope creep").
+describe(scope_creep, "stakeholders add more work").
+describe(scope_creep, "the scope grows").
+describe(descoped, "we cut scope").
+describe(descoped, "the extra work is pushed to the next sprint").
+describe(engineer_sick, "a key engineer gets sick").
+describe(engineer_sick, "the key engineer is out sick").
+describe(prod_incident, "there is a production incident").
+describe(prod_incident, "production goes down").
+describe(work_behind, "the work falls behind schedule").
+describe(work_behind, "we are behind on the implementation").
+describe(review_delay, "code review is delayed").
+describe(review_delay, "the pull request waits for review").
+describe(flaky_tests, "the tests are flaky").
+describe(flaky_tests, "there are flaky tests").
+describe(quarantined_flaky_tests, "we quarantine the flaky tests").
+describe(quarantined_flaky_tests, "we disable the flaky tests").
+describe(ci_blocked, "ci is blocked").
+describe(ci_blocked, "the build is red").
+describe(slipped, "the feature slips").
+describe(slipped, "we miss the deadline").
+describe(slipped, "the feature is late").
+describe(shipped, "we ship the feature").
+describe(shipped, "the feature ships by the end of the sprint").
+describe(shipped, "we make the deadline").
+describe(cause(C), "C happened").
+describe(cause(C), "C caused trouble").

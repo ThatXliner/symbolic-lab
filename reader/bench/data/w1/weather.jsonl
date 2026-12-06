@@ -1,0 +1,63 @@
+{"id": "weather-00", "utterance": "How likely is Sunday to be good for a picnic?", "reading": "gold", "tags": []}
+{"id": "weather-00", "utterance": "Will it be sunny on day 6?", "reading": "gold", "tags": ["synonym"]}
+{"id": "weather-00", "utterance": "picnic weather on sunday?", "reading": "gold", "tags": ["typo", "casual"]}
+{"id": "weather-01", "utterance": "How likely is the whole week to stay dry?", "reading": "gold", "tags": []}
+{"id": "weather-01", "utterance": "What are the odds it doesn't rain at all this week?", "reading": "gold", "tags": ["negation"]}
+{"id": "weather-01", "utterance": "What is the probability of a dry week?", "reading": "gold", "tags": ["formal"]}
+{"id": "weather-02", "utterance": "Will it be cloudy on Thursday?", "reading": "gold", "tags": []}
+{"id": "weather-02", "utterance": "How likely is an overcast day 3?", "reading": "gold", "tags": ["synonym"]}
+{"id": "weather-02", "utterance": "Cloudy Thursday?", "reading": "gold", "tags": ["terse"]}
+{"id": "weather-03", "utterance": "How likely is it to be cloudy on Tuesday?", "reading": "gold", "tags": []}
+{"id": "weather-03", "utterance": "What is the probability that it is cloudy on day 1?", "reading": "gold", "tags": ["formal"]}
+{"id": "weather-03", "utterance": "is tuesday gonna be grey?", "reading": "gold", "tags": ["casual"]}
+{"id": "weather-04", "utterance": "Is Thursday a good picnic day?", "reading": "gold", "tags": []}
+{"id": "weather-04", "utterance": "How likely is it to be sunny on Thursday?", "reading": "gold", "tags": ["synonym"]}
+{"id": "weather-04", "utterance": "What is the probability that day 3 is suitable for a picnic?", "reading": "gold", "tags": ["formal"]}
+{"id": "weather-05", "utterance": "If it rains on Tuesday, how likely is Wednesday to be sunny?", "reading": "gold", "tags": []}
+{"id": "weather-05", "utterance": "It rained on Tuesday. Will Wednesday be sunny?", "reading": "gold", "tags": ["statement-first"]}
+{"id": "weather-05", "utterance": "rain on tues, sunny weds?", "reading": "gold", "tags": ["typo", "casual"]}
+{"id": "weather-06", "utterance": "If it's sunny on Friday, how likely is it that it rains at some point this week?", "reading": "gold", "tags": []}
+{"id": "weather-06", "utterance": "Friday is sunny. Does it rain on any day this week?", "reading": "gold", "tags": ["statement-first"]}
+{"id": "weather-06", "utterance": "Given sunshine on day 4, what is the probability of some rain this week?", "reading": "gold", "tags": ["formal"]}
+{"id": "weather-07", "utterance": "If it's rainy on Thursday, how likely is Tuesday to be good for a picnic?", "reading": "gold", "tags": []}
+{"id": "weather-07", "utterance": "Thursday was a wet one. Was Tuesday nice enough for a picnic?", "reading": "gold", "tags": ["statement-first", "synonym"]}
+{"id": "weather-07", "utterance": "Given rain on day 3, what is the probability that day 1 is a picnic day?", "reading": "gold", "tags": ["formal"]}
+{"id": "weather-08", "utterance": "If it rains at some point this week, how likely is Sunday to be rainy?", "reading": "gold", "tags": []}
+{"id": "weather-08", "utterance": "It rained at least once this week. Was Sunday rainy?", "reading": "gold", "tags": ["statement-first"]}
+{"id": "weather-08", "utterance": "Given the week wasn't totally dry, what are the odds of showers on Sunday?", "reading": "gold", "tags": ["synonym"]}
+{"id": "weather-09", "utterance": "If Tuesday is cloudy, how likely is Wednesday to be a picnic day?", "reading": "gold", "tags": []}
+{"id": "weather-09", "utterance": "Tuesday was overcast. Can we picnic on Wednesday?", "reading": "gold", "tags": ["statement-first", "synonym"]}
+{"id": "weather-09", "utterance": "Picnic Wednesday, given cloudy Tuesday?", "reading": "gold", "tags": ["terse"]}
+{"id": "weather-10", "utterance": "If Saturday is cloudy, how likely is Friday to be sunny?", "reading": "gold", "tags": []}
+{"id": "weather-10", "utterance": "It's cloudy on Saturday. Was Friday sunny?", "reading": "gold", "tags": ["statement-first"]}
+{"id": "weather-10", "utterance": "Given clouds on day 5, what is the probability that day 4 was sunny?", "reading": "gold", "tags": ["formal"]}
+{"id": "weather-11", "utterance": "Suppose we force Saturday to be sunny. How likely is rain on Wednesday?", "reading": "gold", "tags": []}
+{"id": "weather-11", "utterance": "If sunshine on day 5 were imposed, what is the probability of rain on day 2?", "reading": "gold", "tags": ["formal"]}
+{"id": "weather-11", "utterance": "Given a sunny Saturday, how likely is it that it rained on Wednesday?", "reading": "observe", "tags": []}
+{"id": "weather-12", "utterance": "What if we make Monday sunny, does it rain on Wednesday?", "reading": "gold", "tags": []}
+{"id": "weather-12", "utterance": "Suppose we guarantee clear skies on day 0. What are the odds of showers on day 2?", "reading": "gold", "tags": ["synonym"]}
+{"id": "weather-12", "utterance": "Monday was sunny. Does it rain on Wednesday?", "reading": "observe", "tags": ["statement-first"]}
+{"id": "weather-13", "utterance": "Suppose we make Thursday cloudy. How likely is Saturday to be cloudy?", "reading": "gold", "tags": []}
+{"id": "weather-13", "utterance": "if we forced clouds on thursday, would saturday be cloudy?", "reading": "gold", "tags": ["casual"]}
+{"id": "weather-13", "utterance": "Knowing Thursday is cloudy, how likely is a cloudy Saturday?", "reading": "observe", "tags": []}
+{"id": "weather-14", "utterance": "What if we make it rain on Friday, is Saturday cloudy?", "reading": "gold", "tags": []}
+{"id": "weather-14", "utterance": "Suppose rain on day 4 is forced. What is the probability that day 5 is cloudy?", "reading": "gold", "tags": ["formal"]}
+{"id": "weather-14", "utterance": "It rains on Friday. Is Saturday overcast?", "reading": "observe", "tags": ["statement-first"]}
+{"id": "weather-15", "utterance": "Suppose we force Sunday to be rainy. How likely is Thursday to be cloudy?", "reading": "gold", "tags": []}
+{"id": "weather-15", "utterance": "If someone made it pour on Sunday, what are the odds Thursday was overcast?", "reading": "gold", "tags": ["synonym"]}
+{"id": "weather-15", "utterance": "Given a rainy Sunday, how likely is it that Thursday was cloudy?", "reading": "observe", "tags": []}
+{"id": "weather-16", "utterance": "If Saturday is sunny, which days does it rain?", "reading": "gold", "tags": ["question-word"]}
+{"id": "weather-16", "utterance": "Saturday is sunny. On which days of the week will it rain?", "reading": "gold", "tags": ["question-word", "statement-first"]}
+{"id": "weather-16", "utterance": "Given sunshine on day 5, which days are rainy, and how likely is each?", "reading": "gold", "tags": ["question-word", "formal"]}
+{"id": "weather-17", "utterance": "If Monday is cloudy, which days does it rain?", "reading": "gold", "tags": ["question-word"]}
+{"id": "weather-17", "utterance": "Monday starts overcast. When during the week do the showers come?", "reading": "gold", "tags": ["question-word", "synonym"]}
+{"id": "weather-17", "utterance": "cloudy monday, wich days get rain?", "reading": "gold", "tags": ["question-word", "typo", "casual"]}
+{"id": "weather-18", "utterance": "If it rains on Thursday, which days are good for a picnic?", "reading": "gold", "tags": ["question-word"]}
+{"id": "weather-18", "utterance": "It rained on day 3. Which days are picnic days?", "reading": "gold", "tags": ["question-word", "statement-first"]}
+{"id": "weather-18", "utterance": "Given Thursday is wet, when can we have a picnic?", "reading": "gold", "tags": ["question-word", "synonym"]}
+{"id": "weather-19", "utterance": "Why would Friday be rainy if Monday is good for a picnic?", "reading": "gold", "tags": ["question-word"]}
+{"id": "weather-19", "utterance": "Monday was perfect picnic weather. Explain the chance of rain on Friday.", "reading": "gold", "tags": ["question-word", "statement-first"]}
+{"id": "weather-19", "utterance": "Explain the probability that day 4 is rainy, given that day 0 is a picnic day.", "reading": "gold", "tags": ["question-word", "formal"]}
+{"id": "weather-20", "utterance": "Why would Friday be a picnic day if it rains on Saturday?", "reading": "gold", "tags": ["question-word"]}
+{"id": "weather-20", "utterance": "If Saturday is wet, why might Friday still be sunny enough for a picnic?", "reading": "gold", "tags": ["question-word", "synonym"]}
+{"id": "weather-20", "utterance": "rain on sat, why would fri be picnic weather?", "reading": "gold", "tags": ["question-word", "casual"]}

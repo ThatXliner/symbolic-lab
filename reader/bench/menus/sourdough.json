@@ -1,0 +1,151 @@
+[
+ {
+  "id": "sourdough-00",
+  "world": "sourdough",
+  "kind": "prob",
+  "gold": "P(starter_active)"
+ },
+ {
+  "id": "sourdough-01",
+  "world": "sourdough",
+  "kind": "prob",
+  "gold": "P(flour(whole_wheat))"
+ },
+ {
+  "id": "sourdough-02",
+  "world": "sourdough",
+  "kind": "prob",
+  "gold": "P(hydration(low))"
+ },
+ {
+  "id": "sourdough-03",
+  "world": "sourdough",
+  "kind": "prob",
+  "gold": "P(holds_shape)"
+ },
+ {
+  "id": "sourdough-04",
+  "world": "sourdough",
+  "kind": "prob",
+  "gold": "P(fermentation(normal))"
+ },
+ {
+  "id": "sourdough-05",
+  "world": "sourdough",
+  "kind": "observe",
+  "gold": "P(hydration(high) | not holds_shape)"
+ },
+ {
+  "id": "sourdough-06",
+  "world": "sourdough",
+  "kind": "observe",
+  "gold": "P(proof(under) | fermentation(slow))"
+ },
+ {
+  "id": "sourdough-07",
+  "world": "sourdough",
+  "kind": "observe",
+  "gold": "P(flour(bread) | hydration(medium))"
+ },
+ {
+  "id": "sourdough-08",
+  "world": "sourdough",
+  "kind": "observe",
+  "gold": "P(starter_established | proof(over))"
+ },
+ {
+  "id": "sourdough-09",
+  "world": "sourdough",
+  "kind": "observe",
+  "gold": "P(kitchen(warm) | not set_reminder)"
+ },
+ {
+  "id": "sourdough-10",
+  "world": "sourdough",
+  "kind": "observe",
+  "gold": "P(fermentation(normal) | hydration(high))"
+ },
+ {
+  "id": "sourdough-11",
+  "world": "sourdough",
+  "kind": "do",
+  "gold": "P(kitchen(mild) | do(set_reminder))",
+  "observe_form": "P(kitchen(mild) | set_reminder)"
+ },
+ {
+  "id": "sourdough-12",
+  "world": "sourdough",
+  "kind": "do",
+  "gold": "P(proof(under) | do(fermentation(normal)))",
+  "observe_form": "P(proof(under) | fermentation(normal))"
+ },
+ {
+  "id": "sourdough-13",
+  "world": "sourdough",
+  "kind": "do",
+  "gold": "P(proof(over) | do(flour(bread)))",
+  "observe_form": "P(proof(over) | flour(bread))"
+ },
+ {
+  "id": "sourdough-14",
+  "world": "sourdough",
+  "kind": "do",
+  "gold": "P(flour(all_purpose) | do(fermentation(slow)))",
+  "observe_form": "P(flour(all_purpose) | fermentation(slow))"
+ },
+ {
+  "id": "sourdough-15",
+  "world": "sourdough",
+  "kind": "do",
+  "gold": "P(fermentation(slow) | do(not starter_established))",
+  "observe_form": "P(fermentation(slow) | not starter_established)"
+ },
+ {
+  "id": "sourdough-16",
+  "world": "sourdough",
+  "kind": "cf",
+  "gold": "P(flat_loaf @ not starter_established | flat_loaf, starter_established)"
+ },
+ {
+  "id": "sourdough-17",
+  "world": "sourdough",
+  "kind": "cf",
+  "gold": "P(starter_active @ not set_reminder | starter_active, set_reminder)"
+ },
+ {
+  "id": "sourdough-18",
+  "world": "sourdough",
+  "kind": "cf",
+  "gold": "P(rises_properly @ not starter_active | rises_properly, starter_active)"
+ },
+ {
+  "id": "sourdough-19",
+  "world": "sourdough",
+  "kind": "distribution",
+  "gold": "P(kitchen(X) | not hydration(low))"
+ },
+ {
+  "id": "sourdough-20",
+  "world": "sourdough",
+  "kind": "distribution",
+  "gold": "P(hydration(X) | flour(bread))"
+ },
+ {
+  "id": "sourdough-21",
+  "world": "sourdough",
+  "kind": "distribution",
+  "gold": "P(fermentation(X) | kitchen(cold))"
+ },
+ {
+  "id": "sourdough-22",
+  "world": "sourdough",
+  "kind": "why",
+  "gold": "why P(floats | fermentation(fast))"
+ },
+ {
+  "id": "sourdough-23",
+  "world": "sourdough",
+  "kind": "why",
+  "gold": "why P(starter_active | flour(whole_wheat))"
+ }
+]

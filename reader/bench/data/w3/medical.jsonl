@@ -1,0 +1,72 @@
+{"id": "medical-00", "utterance": "The patient came in complaining about their chest. How likely is it that the patient has a cough?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "medical-00", "utterance": "prob they have a cough?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "medical-00", "utterance": "What are the odds this person is hacking and coughing?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "medical-01", "utterance": "The patient seems worn out during the consultation. How likely is it that the patient feels fatigue?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "medical-01", "utterance": "how likly is it they r tired all the time", "reading": "gold", "tags": ["casual", "typo", "synonym", "question-word"]}
+{"id": "medical-01", "utterance": "What is the probability that the patient is exhausted with fatigue?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "medical-02", "utterance": "The patient's forehead feels warm. How likely is it that the patient has a fever?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "medical-02", "utterance": "fever prob?", "reading": "gold", "tags": ["terse"]}
+{"id": "medical-02", "utterance": "What are the odds the patient is running a temperature?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "medical-03", "utterance": "The patient might simply have a head cold. How likely is it that the patient has a cold?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "medical-03", "utterance": "is it just a cold? prob", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "medical-03", "utterance": "How probable is it that the patient is suffering from the common cold?", "reading": "gold", "tags": ["formal", "synonym", "question-word"]}
+{"id": "medical-04", "utterance": "We are screening a population, and the test is not yet given. How likely is it that the patient has the condition?", "reading": "gold", "tags": ["statement-first", "question-word", "verbose"]}
+{"id": "medical-04", "utterance": "prob this person is actually sick?", "reading": "gold", "tags": ["casual", "synonym", "question-word"]}
+{"id": "medical-04", "utterance": "What is the base chance that the patient has the condition before any test?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "medical-05", "utterance": "The patient does not have a cough. Given that, how likely is the second test to come back positive?", "reading": "gold", "tags": ["negation", "statement-first", "question-word"]}
+{"id": "medical-05", "utterance": "no cough, so is test2 positive? prob", "reading": "gold", "tags": ["negation", "casual", "terse", "question-word"]}
+{"id": "medical-05", "utterance": "If the patient is not coughing, what are the odds the second test is positive?", "reading": "gold", "tags": ["negation", "synonym", "question-word"]}
+{"id": "medical-06", "utterance": "The first test came back positive. Given that, how likely is it that the patient has covid?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "medical-06", "utterance": "test1 is positive, prob its covid?", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "medical-06", "utterance": "Knowing the first screen flagged the patient, what is the chance of a covid-like illness?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "medical-07", "utterance": "The patient has covid. Given that, how likely is it that the patient is coughing?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "medical-07", "utterance": "if they got covid, prob theyll have a cough", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "medical-07", "utterance": "Knowing the patient is ill with covid, what are the odds of a cough?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "medical-08", "utterance": "The patient has the condition. Given that, how likely is it that the patient has covid?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "medical-08", "utterance": "sick patient, prob its covid?", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "medical-08", "utterance": "Given that the person is sick, how probable is covid as the illness?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "medical-09", "utterance": "The patient has a fever. Given that, how likely is the patient to feel fatigue?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "medical-09", "utterance": "fever, so prob theyre wiped out too?", "reading": "gold", "tags": ["casual", "synonym", "question-word"]}
+{"id": "medical-09", "utterance": "Knowing the patient runs a temperature, what is the chance of fatigue as well?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "medical-10", "utterance": "The second test is positive. Given that, how likely is the patient to have the flu?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "medical-10", "utterance": "test2 came back pos, prob its flu?", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "medical-10", "utterance": "Knowing the second screen was positive, what are the odds it is influenza?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "medical-11", "utterance": "Suppose I make the second test come back positive. How likely is it that the patient has covid?", "reading": "gold", "tags": ["formal", "question-word"]}
+{"id": "medical-11", "utterance": "The second test is positive. Given that, how likely is covid?", "reading": "observe", "tags": ["statement-first", "question-word"]}
+{"id": "medical-11", "utterance": "if i make test2 show positive, prob the patient has covid?", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "medical-12", "utterance": "Suppose I give the patient the condition. How likely is it that they have covid?", "reading": "gold", "tags": ["formal", "question-word"]}
+{"id": "medical-12", "utterance": "The patient has the condition. Given that, how likely is covid?", "reading": "observe", "tags": ["statement-first", "question-word"]}
+{"id": "medical-12", "utterance": "what if i make them sick? odds of covid", "reading": "gold", "tags": ["casual", "synonym", "question-word"]}
+{"id": "medical-13", "utterance": "Suppose I infect the patient with covid. How likely is a cough?", "reading": "gold", "tags": ["formal", "question-word"]}
+{"id": "medical-13", "utterance": "The patient has covid. Given that, how likely is a cough?", "reading": "observe", "tags": ["statement-first", "question-word"]}
+{"id": "medical-13", "utterance": "if i give them covid, will they cough? prob", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "medical-14", "utterance": "Suppose I induce fatigue in the patient. How likely is the patient to have a cold?", "reading": "gold", "tags": ["formal", "question-word"]}
+{"id": "medical-14", "utterance": "The patient is fatigued. Given that, how likely is a cold?", "reading": "observe", "tags": ["statement-first", "question-word"]}
+{"id": "medical-14", "utterance": "if i make them tired, prob they have a cold", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "medical-15", "utterance": "Suppose I make sure the patient does not have the condition. How likely is a fever?", "reading": "gold", "tags": ["negation", "formal", "question-word"]}
+{"id": "medical-15", "utterance": "The patient does not have the condition. Given that, how likely is a fever?", "reading": "observe", "tags": ["negation", "statement-first", "question-word"]}
+{"id": "medical-15", "utterance": "if i somehow stop them having the condition, odds of fever?", "reading": "gold", "tags": ["negation", "casual", "synonym", "question-word"]}
+{"id": "medical-16", "utterance": "The patient has a cough, and the patient has a cold. Had the patient not had a cold, would the cough still be there?", "reading": "gold", "tags": ["negation", "statement-first", "verbose"]}
+{"id": "medical-16", "utterance": "cough n cold both. if no cold would the cough still be there?", "reading": "gold", "tags": ["negation", "casual", "terse"]}
+{"id": "medical-16", "utterance": "The patient is coughing while sick with a cold. Had the cold not been present, would the cough have been there anyway?", "reading": "gold", "tags": ["negation", "synonym", "verbose"]}
+{"id": "medical-17", "utterance": "The first test was positive, and the patient has the condition. Had the patient not had the condition, would the first test still have come back positive?", "reading": "gold", "tags": ["negation", "statement-first", "verbose"]}
+{"id": "medical-17", "utterance": "test1 pos and they have the condition. if they didnt have it, would test1 still be pos?", "reading": "gold", "tags": ["negation", "casual", "typo"]}
+{"id": "medical-17", "utterance": "The screen flagged the patient who is sick. Had the patient not been sick, would the screen still have flagged them?", "reading": "gold", "tags": ["negation", "synonym", "verbose"]}
+{"id": "medical-18", "utterance": "The patient has a fever and a cold. Had the patient not had a cold, would the fever still be present?", "reading": "gold", "tags": ["negation", "statement-first", "verbose"]}
+{"id": "medical-18", "utterance": "fever and cold. if no cold, would they still have the fever?", "reading": "gold", "tags": ["negation", "casual", "terse"]}
+{"id": "medical-18", "utterance": "The patient is running a temperature alongside a head cold. Had the cold not been there, would the fever have happened anyway?", "reading": "gold", "tags": ["negation", "synonym", "verbose"]}
+{"id": "medical-19", "utterance": "The patient does not have covid. Which test is most likely to come back positive?", "reading": "gold", "tags": ["negation", "statement-first", "question-word"]}
+{"id": "medical-19", "utterance": "no covid, which test prob comes back pos?", "reading": "gold", "tags": ["negation", "casual", "terse", "question-word"]}
+{"id": "medical-19", "utterance": "Given that the patient is free of covid, which screen is most likely to flag them?", "reading": "gold", "tags": ["negation", "synonym", "question-word"]}
+{"id": "medical-20", "utterance": "The first test came back positive. Which illness is the patient most likely to have?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "medical-20", "utterance": "test1 pos, which illness prob?", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "medical-20", "utterance": "Given a positive first screen, which of the three illnesses is most probable?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "medical-21", "utterance": "The patient has a cough. Which test is most likely to be positive?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "medical-21", "utterance": "cough present, which test prob pos?", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "medical-21", "utterance": "Knowing the patient is hacking, which screen is most probable to light up?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "medical-22", "utterance": "The patient is tired all the time. Why would the patient have a cold?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "medical-22", "utterance": "why would they have a cold if theyre just tired", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "medical-22", "utterance": "Explain why a cold would be the likely cause of the patient's fatigue.", "reading": "gold", "tags": ["formal", "synonym"]}
+{"id": "medical-23", "utterance": "The patient has the flu. Why would the patient feel fatigue?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "medical-23", "utterance": "why would flu make you tired", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "medical-23", "utterance": "Explain why fatigue would come along with the flu in this patient.", "reading": "gold", "tags": ["formal", "synonym"]}

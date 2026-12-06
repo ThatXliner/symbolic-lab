@@ -1,0 +1,139 @@
+[
+ {
+  "id": "puzzles-00",
+  "world": "puzzles",
+  "kind": "prob",
+  "gold": "P(some_child_is(boy, monday))"
+ },
+ {
+  "id": "puzzles-01",
+  "world": "puzzles",
+  "kind": "prob",
+  "gold": "P(born_in(dan, 11))"
+ },
+ {
+  "id": "puzzles-02",
+  "world": "puzzles",
+  "kind": "prob",
+  "gold": "P(some_child_is(boy, wednesday))"
+ },
+ {
+  "id": "puzzles-03",
+  "world": "puzzles",
+  "kind": "prob",
+  "gold": "P(born_in(cat, 7))"
+ },
+ {
+  "id": "puzzles-04",
+  "world": "puzzles",
+  "kind": "prob",
+  "gold": "P(born_in(ann, 5))"
+ },
+ {
+  "id": "puzzles-05",
+  "world": "puzzles",
+  "kind": "observe",
+  "gold": "P(born_in(ann, 9) | prize(3))"
+ },
+ {
+  "id": "puzzles-06",
+  "world": "puzzles",
+  "kind": "observe",
+  "gold": "P(share_month(ben, eve) | opens(3))"
+ },
+ {
+  "id": "puzzles-07",
+  "world": "puzzles",
+  "kind": "observe",
+  "gold": "P(born_in(ben, 4) | not face(red, 3))"
+ },
+ {
+  "id": "puzzles-08",
+  "world": "puzzles",
+  "kind": "observe",
+  "gold": "P(born_in(dan, 6) | met(older))"
+ },
+ {
+  "id": "puzzles-09",
+  "world": "puzzles",
+  "kind": "observe",
+  "gold": "P(born_in(dan, 9) | born_in(ben, 8))"
+ },
+ {
+  "id": "puzzles-10",
+  "world": "puzzles",
+  "kind": "observe",
+  "gold": "P(born_in(cat, 7) | not share_month(dan, dan))"
+ },
+ {
+  "id": "puzzles-11",
+  "world": "puzzles",
+  "kind": "do",
+  "gold": "P(born_on(younger, friday) | do(born_in(cat, 9)))",
+  "observe_form": "P(born_on(younger, friday) | born_in(cat, 9))"
+ },
+ {
+  "id": "puzzles-12",
+  "world": "puzzles",
+  "kind": "do",
+  "gold": "P(born_in(eve, 11) | do(born_in(ann, 10)))",
+  "observe_form": "P(born_in(eve, 11) | born_in(ann, 10))"
+ },
+ {
+  "id": "puzzles-13",
+  "world": "puzzles",
+  "kind": "do",
+  "gold": "P(face(blue, 2) | do(born_in(dan, 8)))",
+  "observe_form": "P(face(blue, 2) | born_in(dan, 8))"
+ },
+ {
+  "id": "puzzles-14",
+  "world": "puzzles",
+  "kind": "do",
+  "gold": "P(face(blue, 3) | do(born_in(cat, 4)))",
+  "observe_form": "P(face(blue, 3) | born_in(cat, 4))"
+ },
+ {
+  "id": "puzzles-15",
+  "world": "puzzles",
+  "kind": "do",
+  "gold": "P(born_in(eve, 11) | do(share_month(ben, ann)))",
+  "observe_form": "P(born_in(eve, 11) | share_month(ben, ann))"
+ },
+ {
+  "id": "puzzles-16",
+  "world": "puzzles",
+  "kind": "cf",
+  "gold": "P(shared_birth_month @ not born_in(ben, 8) | shared_birth_month, born_in(ben, 8))"
+ },
+ {
+  "id": "puzzles-17",
+  "world": "puzzles",
+  "kind": "distribution",
+  "gold": "P(met(X) | shared_birth_month)"
+ },
+ {
+  "id": "puzzles-18",
+  "world": "puzzles",
+  "kind": "distribution",
+  "gold": "P(falls_open(X) | born_in(cat, 8))"
+ },
+ {
+  "id": "puzzles-19",
+  "world": "puzzles",
+  "kind": "distribution",
+  "gold": "P(met(X) | not born_in(ben, 2))"
+ },
+ {
+  "id": "puzzles-20",
+  "world": "puzzles",
+  "kind": "why",
+  "gold": "why P(born_on(older, thursday) | born_in(ann, 4))"
+ },
+ {
+  "id": "puzzles-21",
+  "world": "puzzles",
+  "kind": "why",
+  "gold": "why P(born_in(eve, 12) | some_child_is_a(boy))"
+ }
+]

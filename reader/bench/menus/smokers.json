@@ -1,0 +1,151 @@
+[
+ {
+  "id": "smokers-00",
+  "world": "smokers",
+  "kind": "prob",
+  "gold": "P(stress(ann))"
+ },
+ {
+  "id": "smokers-01",
+  "world": "smokers",
+  "kind": "prob",
+  "gold": "P(influences(bob, ann))"
+ },
+ {
+  "id": "smokers-02",
+  "world": "smokers",
+  "kind": "prob",
+  "gold": "P(stress(bob))"
+ },
+ {
+  "id": "smokers-03",
+  "world": "smokers",
+  "kind": "prob",
+  "gold": "P(smokes(cal))"
+ },
+ {
+  "id": "smokers-04",
+  "world": "smokers",
+  "kind": "prob",
+  "gold": "P(asthma(ann))"
+ },
+ {
+  "id": "smokers-05",
+  "world": "smokers",
+  "kind": "observe",
+  "gold": "P(stress(bob) | smokes(ann))"
+ },
+ {
+  "id": "smokers-06",
+  "world": "smokers",
+  "kind": "observe",
+  "gold": "P(smokes(bob) | not stress(cal))"
+ },
+ {
+  "id": "smokers-07",
+  "world": "smokers",
+  "kind": "observe",
+  "gold": "P(asthma(cal) | asthma(ann))"
+ },
+ {
+  "id": "smokers-08",
+  "world": "smokers",
+  "kind": "observe",
+  "gold": "P(influences(bob, cal) | stress(dee))"
+ },
+ {
+  "id": "smokers-09",
+  "world": "smokers",
+  "kind": "observe",
+  "gold": "P(influences(ann, bob) | stress(ann))"
+ },
+ {
+  "id": "smokers-10",
+  "world": "smokers",
+  "kind": "observe",
+  "gold": "P(influences(cal, eli) | smokes(dee))"
+ },
+ {
+  "id": "smokers-11",
+  "world": "smokers",
+  "kind": "do",
+  "gold": "P(smokes(dee) | do(influences(ann, cal)))",
+  "observe_form": "P(smokes(dee) | influences(ann, cal))"
+ },
+ {
+  "id": "smokers-12",
+  "world": "smokers",
+  "kind": "do",
+  "gold": "P(influences(cal, bob) | do(stress(cal)))",
+  "observe_form": "P(influences(cal, bob) | stress(cal))"
+ },
+ {
+  "id": "smokers-13",
+  "world": "smokers",
+  "kind": "do",
+  "gold": "P(influences(bob, cal) | do(influences(ann, eli)))",
+  "observe_form": "P(influences(bob, cal) | influences(ann, eli))"
+ },
+ {
+  "id": "smokers-14",
+  "world": "smokers",
+  "kind": "do",
+  "gold": "P(asthma(cal) | do(influences(bob, cal)))",
+  "observe_form": "P(asthma(cal) | influences(bob, cal))"
+ },
+ {
+  "id": "smokers-15",
+  "world": "smokers",
+  "kind": "do",
+  "gold": "P(smokes(cal) | do(stress(bob)))",
+  "observe_form": "P(smokes(cal) | stress(bob))"
+ },
+ {
+  "id": "smokers-16",
+  "world": "smokers",
+  "kind": "cf",
+  "gold": "P(smokes(eli) @ not smokes(ann) | smokes(eli), smokes(ann))"
+ },
+ {
+  "id": "smokers-17",
+  "world": "smokers",
+  "kind": "cf",
+  "gold": "P(asthma(ann) @ not influences(bob, ann) | asthma(ann), influences(bob, ann))"
+ },
+ {
+  "id": "smokers-18",
+  "world": "smokers",
+  "kind": "cf",
+  "gold": "P(asthma(dee) @ not influences(cal, bob) | asthma(dee), influences(cal, bob))"
+ },
+ {
+  "id": "smokers-19",
+  "world": "smokers",
+  "kind": "distribution",
+  "gold": "P(stress(X) | asthma(ann))"
+ },
+ {
+  "id": "smokers-20",
+  "world": "smokers",
+  "kind": "distribution",
+  "gold": "P(stress(X) | smokes(eli))"
+ },
+ {
+  "id": "smokers-21",
+  "world": "smokers",
+  "kind": "distribution",
+  "gold": "P(stress(X) | asthma(eli))"
+ },
+ {
+  "id": "smokers-22",
+  "world": "smokers",
+  "kind": "why",
+  "gold": "why P(smokes(dee) | influences(cal, bob))"
+ },
+ {
+  "id": "smokers-23",
+  "world": "smokers",
+  "kind": "why",
+  "gold": "why P(influences(bob, cal) | stress(cal))"
+ }
+]

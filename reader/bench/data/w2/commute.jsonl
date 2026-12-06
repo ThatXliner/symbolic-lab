@@ -1,0 +1,72 @@
+{"id": "commute-00", "utterance": "will i set an alarm", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "commute-00", "utterance": "prob i set my alrm tonite", "reading": "gold", "tags": ["casual", "typo"]}
+{"id": "commute-00", "utterance": "how likely am i to set an alarm", "reading": "gold", "tags": ["formal"]}
+{"id": "commute-01", "utterance": "rain in the forecast?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "commute-01", "utterance": "how likely is it the forecast calls for rain", "reading": "gold", "tags": ["casual", "synonym"]}
+{"id": "commute-01", "utterance": "what is the probability that rain is forecast", "reading": "gold", "tags": ["formal"]}
+{"id": "commute-02", "utterance": "chance i oversleap", "reading": "gold", "tags": ["casual", "typo"]}
+{"id": "commute-02", "utterance": "oversleep prob?", "reading": "gold", "tags": ["terse"]}
+{"id": "commute-02", "utterance": "am i gonna sleep in tomorrow, how likely", "reading": "gold", "tags": ["casual"]}
+{"id": "commute-03", "utterance": "held up on the way?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "commute-03", "utterance": "how likely is it something delays me en route", "reading": "gold", "tags": ["casual", "synonym"]}
+{"id": "commute-03", "utterance": "what is the probability that i am held up on the way", "reading": "gold", "tags": ["formal"]}
+{"id": "commute-04", "utterance": "leave early odds?", "reading": "gold", "tags": ["terse"]}
+{"id": "commute-04", "utterance": "will i get out early tomorrow, prob", "reading": "gold", "tags": ["casual"]}
+{"id": "commute-04", "utterance": "how likely is it that i leave early", "reading": "gold", "tags": ["formal"]}
+{"id": "commute-05", "utterance": "im late. did i leave early?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "commute-05", "utterance": "i was late today. how likely is it that i left early", "reading": "gold", "tags": ["statement-first"]}
+{"id": "commute-05", "utterance": "given that i am late, what is the probability that i left early", "reading": "gold", "tags": ["formal"]}
+{"id": "commute-06", "utterance": "overslept, driving?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "commute-06", "utterance": "i overslept so how likely is it ill take the car", "reading": "gold", "tags": ["casual"]}
+{"id": "commute-06", "utterance": "if i oversleap do i drive prob", "reading": "gold", "tags": ["casual", "typo"]}
+{"id": "commute-07", "utterance": "not driving. alarm set?", "reading": "gold", "tags": ["negation", "terse"]}
+{"id": "commute-07", "utterance": "i didnt take the car, how likely is it i set an alarm", "reading": "gold", "tags": ["negation", "casual"]}
+{"id": "commute-07", "utterance": "given that i do not drive, how probable is it that i set an alarm", "reading": "gold", "tags": ["negation", "formal"]}
+{"id": "commute-08", "utterance": "rain. meeting important?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "commute-08", "utterance": "its raining, how likely is it the meeting matters", "reading": "gold", "tags": ["casual"]}
+{"id": "commute-08", "utterance": "if its pouring is there prob an importnt meeting", "reading": "gold", "tags": ["casual", "typo"]}
+{"id": "commute-09", "utterance": "slow ride. stayed up late?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "commute-09", "utterance": "my ride was slow, prob i went to bed late", "reading": "gold", "tags": ["casual"]}
+{"id": "commute-09", "utterance": "given a slow ride, how likely is it that i went to bed late", "reading": "gold", "tags": ["formal"]}
+{"id": "commute-10", "utterance": "flat tire, set an alarm?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "commute-10", "utterance": "i got a flat. how likely is it i set my alarm", "reading": "gold", "tags": ["casual"]}
+{"id": "commute-10", "utterance": "flat tyre, prob alarm was set", "reading": "gold", "tags": ["casual", "typo"]}
+{"id": "commute-11", "utterance": "force a hold up, alarm set?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "commute-11", "utterance": "suppose i make sure something holds me up. do i set an alarm", "reading": "gold", "tags": ["casual"]}
+{"id": "commute-11", "utterance": "im held up. did i set an alarm", "reading": "observe", "tags": ["casual"]}
+{"id": "commute-12", "utterance": "make myself set an alarm, bike?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "commute-12", "utterance": "if i set an alarm do i bike", "reading": "both", "tags": ["casual", "terse"]}
+{"id": "commute-12", "utterance": "given i set an alarm how likely is biking", "reading": "observe", "tags": ["casual"]}
+{"id": "commute-13", "utterance": "force leaving early, car?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "commute-13", "utterance": "will i take the car if i leave early", "reading": "both", "tags": ["casual"]}
+{"id": "commute-13", "utterance": "what if i make sure i leave erly, do i drive", "reading": "gold", "tags": ["casual", "typo"]}
+{"id": "commute-14", "utterance": "force a flat, leave early?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "commute-14", "utterance": "what if i puncture my own tire, do i leave early", "reading": "gold", "tags": ["casual"]}
+{"id": "commute-14", "utterance": "flat tire, left early?", "reading": "observe", "tags": ["casual", "terse"]}
+{"id": "commute-15", "utterance": "put an accident on my route, late?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "commute-15", "utterance": "what if i make sure theres an accident on my route, am i late", "reading": "gold", "tags": ["casual"]}
+{"id": "commute-15", "utterance": "am i late if theres an accident on my route", "reading": "both", "tags": ["casual"]}
+{"id": "commute-16", "utterance": "there was a traffic jam and an accident on my route. no accident, would there still have been a jam", "reading": "gold", "tags": ["casual"]}
+{"id": "commute-16", "utterance": "accident on route + jam. without the accident, jam anyway?", "reading": "gold", "tags": ["terse", "typo"]}
+{"id": "commute-16", "utterance": "an accident occurred on my route and there was a traffic jam. had there been no accident, would there have been a jam", "reading": "gold", "tags": ["formal"]}
+{"id": "commute-17", "utterance": "train was delayed and i got in trouble. if the train hadnt been delayed would i still be in trouble", "reading": "gold", "tags": ["casual"]}
+{"id": "commute-17", "utterance": "train delayed, i was in trouble. on time train - still trouble?", "reading": "gold", "tags": ["terse", "typo"]}
+{"id": "commute-17", "utterance": "the train was delayed and i ended up in trouble. had the train not been delayed, would i have been in trouble", "reading": "gold", "tags": ["formal"]}
+{"id": "commute-18", "utterance": "i went to bed late and was late for work. if i hadnt gone to bed late would i still have been late", "reading": "gold", "tags": ["casual"]}
+{"id": "commute-18", "utterance": "stayed up late, ended up late. early night - still late?", "reading": "gold", "tags": ["terse", "typo"]}
+{"id": "commute-18", "utterance": "i went to bed late and arrived late. had i not gone to bed late, would i have been late", "reading": "gold", "tags": ["formal"]}
+{"id": "commute-19", "utterance": "slow ride. how do i travel", "reading": "gold", "tags": ["question-word", "terse"]}
+{"id": "commute-19", "utterance": "if the ride is slow how am i getting there", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "commute-19", "utterance": "given a slow ride, which mode of transport did i take", "reading": "gold", "tags": ["question-word"]}
+{"id": "commute-20", "utterance": "rain. how do i get in", "reading": "gold", "tags": ["question-word", "terse"]}
+{"id": "commute-20", "utterance": "how do i get to work if it pours", "reading": "gold", "tags": ["casual", "question-word", "synonym"]}
+{"id": "commute-20", "utterance": "if it rains, by what means do i travel", "reading": "gold", "tags": ["question-word", "formal"]}
+{"id": "commute-21", "utterance": "meeting doesnt matter. how do i go in", "reading": "gold", "tags": ["question-word", "negation", "terse"]}
+{"id": "commute-21", "utterance": "if theres no important meeting how will i get there", "reading": "gold", "tags": ["question-word", "negation"]}
+{"id": "commute-21", "utterance": "given that the meeting is not important, which mode of travel do i use", "reading": "gold", "tags": ["question-word", "negation", "formal"]}
+{"id": "commute-22", "utterance": "why would the train be delayed if my ride is slow", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "commute-22", "utterance": "slow ride, y is the train delayed", "reading": "gold", "tags": ["casual", "question-word", "typo"]}
+{"id": "commute-22", "utterance": "explain why the train is likely delayed given that the ride is slow", "reading": "gold", "tags": ["formal"]}
+{"id": "commute-23", "utterance": "why do i take the train if its delayed", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "commute-23", "utterance": "train delayed, why am i takin it", "reading": "gold", "tags": ["casual", "question-word", "typo"]}
+{"id": "commute-23", "utterance": "can you explain why i take the train given that it is delayed", "reading": "gold", "tags": ["formal"]}

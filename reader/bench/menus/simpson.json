@@ -1,0 +1,151 @@
+[
+ {
+  "id": "simpson-00",
+  "world": "simpson",
+  "kind": "prob",
+  "gold": "P(takes(a))"
+ },
+ {
+  "id": "simpson-01",
+  "world": "simpson",
+  "kind": "prob",
+  "gold": "P(given(a))"
+ },
+ {
+  "id": "simpson-02",
+  "world": "simpson",
+  "kind": "prob",
+  "gold": "P(stones(small))"
+ },
+ {
+  "id": "simpson-03",
+  "world": "simpson",
+  "kind": "prob",
+  "gold": "P(recovers)"
+ },
+ {
+  "id": "simpson-04",
+  "world": "simpson",
+  "kind": "prob",
+  "gold": "P(large_stones)"
+ },
+ {
+  "id": "simpson-05",
+  "world": "simpson",
+  "kind": "observe",
+  "gold": "P(stones(small) | takes(a))"
+ },
+ {
+  "id": "simpson-06",
+  "world": "simpson",
+  "kind": "observe",
+  "gold": "P(given(a) | stones(large))"
+ },
+ {
+  "id": "simpson-07",
+  "world": "simpson",
+  "kind": "observe",
+  "gold": "P(large_stones | not takes(a))"
+ },
+ {
+  "id": "simpson-08",
+  "world": "simpson",
+  "kind": "observe",
+  "gold": "P(takes(b) | large_stones)"
+ },
+ {
+  "id": "simpson-09",
+  "world": "simpson",
+  "kind": "observe",
+  "gold": "P(stones(large) | given(b))"
+ },
+ {
+  "id": "simpson-10",
+  "world": "simpson",
+  "kind": "observe",
+  "gold": "P(large_stones | recovers)"
+ },
+ {
+  "id": "simpson-11",
+  "world": "simpson",
+  "kind": "do",
+  "gold": "P(takes(a) | do(not given(a)))",
+  "observe_form": "P(takes(a) | not given(a))"
+ },
+ {
+  "id": "simpson-12",
+  "world": "simpson",
+  "kind": "do",
+  "gold": "P(stones(large) | do(given(a)))",
+  "observe_form": "P(stones(large) | given(a))"
+ },
+ {
+  "id": "simpson-13",
+  "world": "simpson",
+  "kind": "do",
+  "gold": "P(stones(large) | do(takes(a)))",
+  "observe_form": "P(stones(large) | takes(a))"
+ },
+ {
+  "id": "simpson-14",
+  "world": "simpson",
+  "kind": "do",
+  "gold": "P(given(b) | do(stones(large)))",
+  "observe_form": "P(given(b) | stones(large))"
+ },
+ {
+  "id": "simpson-15",
+  "world": "simpson",
+  "kind": "do",
+  "gold": "P(given(a) | do(large_stones))",
+  "observe_form": "P(given(a) | large_stones)"
+ },
+ {
+  "id": "simpson-16",
+  "world": "simpson",
+  "kind": "cf",
+  "gold": "P(recovers @ not takes(a) | recovers, takes(a))"
+ },
+ {
+  "id": "simpson-17",
+  "world": "simpson",
+  "kind": "cf",
+  "gold": "P(given(a) @ not large_stones | given(a), large_stones)"
+ },
+ {
+  "id": "simpson-18",
+  "world": "simpson",
+  "kind": "cf",
+  "gold": "P(recovers @ not takes(b) | recovers, takes(b))"
+ },
+ {
+  "id": "simpson-19",
+  "world": "simpson",
+  "kind": "distribution",
+  "gold": "P(stones(X) | takes(a))"
+ },
+ {
+  "id": "simpson-20",
+  "world": "simpson",
+  "kind": "distribution",
+  "gold": "P(takes(X) | given(a))"
+ },
+ {
+  "id": "simpson-21",
+  "world": "simpson",
+  "kind": "distribution",
+  "gold": "P(takes(X) | not stones(large))"
+ },
+ {
+  "id": "simpson-22",
+  "world": "simpson",
+  "kind": "why",
+  "gold": "why P(takes(a) | recovers)"
+ },
+ {
+  "id": "simpson-23",
+  "world": "simpson",
+  "kind": "why",
+  "gold": "why P(takes(a) | stones(small))"
+ }
+]

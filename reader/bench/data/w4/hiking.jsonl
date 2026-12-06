@@ -1,0 +1,72 @@
+{"id": "hiking-00", "utterance": "how likely are we to bring a map?", "reading": "gold", "tags": ["formal"]}
+{"id": "hiking-00", "utterance": "chance we have a map with us", "reading": "gold", "tags": ["synonym"]}
+{"id": "hiking-00", "utterance": "prob we pack a map", "reading": "gold", "tags": ["terse"]}
+{"id": "hiking-01", "utterance": "how likely is a storm?", "reading": "gold", "tags": ["formal"]}
+{"id": "hiking-01", "utterance": "odds of a thunderstorm on the day", "reading": "gold", "tags": ["synonym"]}
+{"id": "hiking-01", "utterance": "prob of a storm, roughly", "reading": "gold", "tags": ["terse"]}
+{"id": "hiking-02", "utterance": "how likely is the forecast to be bad?", "reading": "gold", "tags": ["formal"]}
+{"id": "hiking-02", "utterance": "what's the chance the forecast says rain", "reading": "gold", "tags": ["synonym"]}
+{"id": "hiking-02", "utterance": "prob the forecast looks grim", "reading": "gold", "tags": ["terse", "synonym"]}
+{"id": "hiking-03", "utterance": "how likely is it foggy on the ridge?", "reading": "gold", "tags": ["formal"]}
+{"id": "hiking-03", "utterance": "chance visibility is poor", "reading": "gold", "tags": ["terse"]}
+{"id": "hiking-03", "utterance": "odds we can't see well up there, prob", "reading": "gold", "tags": ["casual", "synonym"]}
+{"id": "hiking-04", "utterance": "how likely are we hiking slowly?", "reading": "gold", "tags": ["formal"]}
+{"id": "hiking-04", "utterance": "odds our pace drags", "reading": "gold", "tags": ["synonym"]}
+{"id": "hiking-04", "utterance": "prob we're slow", "reading": "gold", "tags": ["terse", "casual"]}
+{"id": "hiking-05", "utterance": "if we got lost, how likely was the forecast bad?", "reading": "gold", "tags": ["formal"]}
+{"id": "hiking-05", "utterance": "we got lost. was the forecast bad, how likely?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "hiking-05", "utterance": "given we went astray, what are the odds the forecast was grim", "reading": "gold", "tags": ["synonym"]}
+{"id": "hiking-06", "utterance": "we didn't cut the hike short. chance we packed rain jackets?", "reading": "gold", "tags": ["negation", "statement-first"]}
+{"id": "hiking-06", "utterance": "given we didn't turn back, odds we brought rain gear", "reading": "gold", "tags": ["negation", "synonym"]}
+{"id": "hiking-06", "utterance": "if we didn't turn around early, how likely did we bring rain gear?", "reading": "gold", "tags": ["negation", "formal"]}
+{"id": "hiking-07", "utterance": "if we weren't out after dark, how likely were we slow?", "reading": "gold", "tags": ["negation"]}
+{"id": "hiking-07", "utterance": "we got back before dark. how likely were we going slowly?", "reading": "gold", "tags": ["statement-first", "negation"]}
+{"id": "hiking-07", "utterance": "given we weren't out in the dark, what are the chances we hiked slowly?", "reading": "gold", "tags": ["negation", "formal"]}
+{"id": "hiking-08", "utterance": "if we brought rain gear, how likely is it showers?", "reading": "gold", "tags": ["formal"]}
+{"id": "hiking-08", "utterance": "we packed rain jackets, what are the odds it's showering?", "reading": "gold", "tags": ["statement-first", "synonym"]}
+{"id": "hiking-08", "utterance": "given we have rain gear, how likely are there showers?", "reading": "gold", "tags": ["formal"]}
+{"id": "hiking-09", "utterance": "if the carpool wasn't slow, how likely is someone hurt?", "reading": "gold", "tags": ["negation", "synonym"]}
+{"id": "hiking-09", "utterance": "carpool was on time. chance someone gets injured?", "reading": "gold", "tags": ["statement-first", "negation"]}
+{"id": "hiking-09", "utterance": "given the carpool wasn't late, what's the probability of an injury?", "reading": "gold", "tags": ["negation", "formal"]}
+{"id": "hiking-10", "utterance": "if it rained overnight, how likely is someone injured?", "reading": "gold", "tags": ["formal"]}
+{"id": "hiking-10", "utterance": "rain overnight. how likely someone gets hurt?", "reading": "gold", "tags": ["statement-first", "terse"]}
+{"id": "hiking-10", "utterance": "given it rained in the night, what's the chance of an injury on the hike?", "reading": "gold", "tags": ["synonym"]}
+{"id": "hiking-11", "utterance": "what if we're forced to start late, do we still bring a map?", "reading": "gold", "tags": ["question-word", "synonym"]}
+{"id": "hiking-11", "utterance": "if we make ourselves start late, how likely is it we have a map", "reading": "gold", "tags": ["formal"]}
+{"id": "hiking-11", "utterance": "given we started late, how likely did we bring a map?", "reading": "observe", "tags": ["statement-first"]}
+{"id": "hiking-12", "utterance": "if we force the group to be fit, how likely is a late start?", "reading": "gold", "tags": ["formal"]}
+{"id": "hiking-12", "utterance": "what if I make everyone fit, do we still start late?", "reading": "gold", "tags": ["question-word"]}
+{"id": "hiking-12", "utterance": "given the group is fit, how likely is a late start?", "reading": "observe", "tags": ["synonym"]}
+{"id": "hiking-13", "utterance": "if we rig the forecast to read bad, is the carpool slow?", "reading": "gold", "tags": ["synonym"]}
+{"id": "hiking-13", "utterance": "what if the forecast says bad regardless, would the carpool be slow?", "reading": "gold", "tags": ["question-word", "verbose"]}
+{"id": "hiking-13", "utterance": "if the forecast says bad, how likely is the carpool slow?", "reading": "observe", "tags": ["terse"]}
+{"id": "hiking-14", "utterance": "if we start late no matter what, how likely do we turn back early?", "reading": "gold", "tags": ["formal"]}
+{"id": "hiking-14", "utterance": "what if I force a late start, do we turn back early?", "reading": "gold", "tags": ["question-word"]}
+{"id": "hiking-14", "utterance": "if we got a late start, how likely do we turn back early?", "reading": "observe", "tags": ["casual"]}
+{"id": "hiking-15", "utterance": "if we make ourselves bring a map, how likely does the hike go well?", "reading": "gold", "tags": ["formal"]}
+{"id": "hiking-15", "utterance": "what if we're forced to carry a map, does the hike go well?", "reading": "gold", "tags": ["question-word"]}
+{"id": "hiking-15", "utterance": "given we brought a map, how likely is the hike to go well?", "reading": "observe", "tags": ["statement-first"]}
+{"id": "hiking-16", "utterance": "We reached the summit and we brought a map. Had we not brought a map, would we still have reached the summit?", "reading": "gold", "tags": ["formal"]}
+{"id": "hiking-16", "utterance": "summit reached, we had a map. if we hadnt brought the map, would we still have made the summit?", "reading": "gold", "tags": ["typo", "statement-first"]}
+{"id": "hiking-16", "utterance": "we made it to the top and had a map with us. if only we had left the map at home, would we still have reached the summit?", "reading": "gold", "tags": ["verbose", "synonym"]}
+{"id": "hiking-17", "utterance": "Visibility was poor and there was a storm. Had there been no storm, would visibility still have been poor?", "reading": "gold", "tags": ["negation"]}
+{"id": "hiking-17", "utterance": "fog on the ridge and a storm. no storm, would it still be foggy?", "reading": "gold", "tags": ["statement-first", "negation", "terse"]}
+{"id": "hiking-17", "utterance": "the ridge was foggy during the storm. if it hadn't stormed, would the visibility still have been poor?", "reading": "gold", "tags": ["formal", "negation"]}
+{"id": "hiking-18", "utterance": "Someone got hurt and it showered. Had it not showered, would someone still have been injured?", "reading": "gold", "tags": ["formal", "negation"]}
+{"id": "hiking-18", "utterance": "someone got hurt, there were showers. wihout the showers would they still have gotten hurt", "reading": "gold", "tags": ["typo", "terse"]}
+{"id": "hiking-18", "utterance": "we had an injury during the showers. if it hadn't been showering, would the injury have still happened?", "reading": "gold", "tags": ["synonym", "negation"]}
+{"id": "hiking-19", "utterance": "if we got lost, what was the weather like?", "reading": "gold", "tags": ["question-word"]}
+{"id": "hiking-19", "utterance": "given we got lost, which kind of weather is most likely?", "reading": "gold", "tags": ["question-word"]}
+{"id": "hiking-19", "utterance": "which kind of weather is likely when we lose the trail?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "hiking-20", "utterance": "if the group is fit, what weather do we likely get?", "reading": "gold", "tags": ["question-word"]}
+{"id": "hiking-20", "utterance": "when everyone's fit, which weather is most likely?", "reading": "gold", "tags": ["question-word"]}
+{"id": "hiking-20", "utterance": "fit group, which weather's most likely on the trip?", "reading": "gold", "tags": ["question-word", "terse"]}
+{"id": "hiking-21", "utterance": "if the forecast wasn't bad, what weather should we expect?", "reading": "gold", "tags": ["negation", "question-word"]}
+{"id": "hiking-21", "utterance": "no bad forecast, which weather is most likely?", "reading": "gold", "tags": ["negation", "statement-first", "question-word"]}
+{"id": "hiking-21", "utterance": "when the forecast says fine, which weather is likely?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "hiking-22", "utterance": "why would the hike go well if we reach the summit?", "reading": "gold", "tags": ["question-word"]}
+{"id": "hiking-22", "utterance": "explain why reaching the summit goes along with a good hike", "reading": "gold", "tags": ["formal", "synonym"]}
+{"id": "hiking-22", "utterance": "we reached the summit. why'd the hike go well?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "hiking-23", "utterance": "why would we get lost if nobody got hurt?", "reading": "gold", "tags": ["negation", "question-word"]}
+{"id": "hiking-23", "utterance": "explain why not having an injury would still leave us lost", "reading": "gold", "tags": ["negation", "formal"]}
+{"id": "hiking-23", "utterance": "nobody got hurt, so why did we get lost?", "reading": "gold", "tags": ["negation", "statement-first"]}

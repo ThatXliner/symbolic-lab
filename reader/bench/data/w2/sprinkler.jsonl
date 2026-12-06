@@ -1,0 +1,60 @@
+{"id": "sprinkler-00", "utterance": "sprinkler on?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sprinkler-00", "utterance": "how likely is it the sprinkler is running", "reading": "gold", "tags": ["casual"]}
+{"id": "sprinkler-00", "utterance": "what is the probability that the sprinkler is on", "reading": "gold", "tags": ["formal"]}
+{"id": "sprinkler-01", "utterance": "grass wet?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sprinkler-01", "utterance": "prob the lawn is wet", "reading": "gold", "tags": ["casual"]}
+{"id": "sprinkler-01", "utterance": "how likley is wet grass", "reading": "gold", "tags": ["casual", "typo"]}
+{"id": "sprinkler-02", "utterance": "cloudy?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sprinkler-02", "utterance": "how likely is it the sky is overcast", "reading": "gold", "tags": ["casual", "synonym"]}
+{"id": "sprinkler-02", "utterance": "what is the probability that it is cloudy", "reading": "gold", "tags": ["formal"]}
+{"id": "sprinkler-03", "utterance": "rain?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sprinkler-03", "utterance": "how likely is it to rain", "reading": "gold", "tags": ["casual"]}
+{"id": "sprinkler-03", "utterance": "what is the probability of rain", "reading": "gold", "tags": ["formal"]}
+{"id": "sprinkler-04", "utterance": "cloudy. rain?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sprinkler-04", "utterance": "its cloudy, how likely is it to rain", "reading": "gold", "tags": ["casual"]}
+{"id": "sprinkler-04", "utterance": "given that it is cloudy, what is the probability of rain", "reading": "gold", "tags": ["formal"]}
+{"id": "sprinkler-05", "utterance": "grass dry. cloudy?", "reading": "gold", "tags": ["negation", "terse"]}
+{"id": "sprinkler-05", "utterance": "the grass isnt wet, how likely is it cloudy", "reading": "gold", "tags": ["negation", "casual"]}
+{"id": "sprinkler-05", "utterance": "given that the grass is not wet, what is the probability that it is cloudy", "reading": "gold", "tags": ["negation", "formal"]}
+{"id": "sprinkler-06", "utterance": "sprinkler on. cloudy?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sprinkler-06", "utterance": "the sprinkler is running, how likely is it cloudy out", "reading": "gold", "tags": ["casual"]}
+{"id": "sprinkler-06", "utterance": "sprinkler runing, prob its cloudy", "reading": "gold", "tags": ["casual", "typo"]}
+{"id": "sprinkler-07", "utterance": "grass wet. sprinkler on?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sprinkler-07", "utterance": "the grass is wet, how likely is it the sprinkler was on", "reading": "gold", "tags": ["casual"]}
+{"id": "sprinkler-07", "utterance": "given wet grass, what is the probability that the sprinkler is on", "reading": "gold", "tags": ["formal"]}
+{"id": "sprinkler-08", "utterance": "not cloudy. sprinkler on?", "reading": "gold", "tags": ["negation", "terse"]}
+{"id": "sprinkler-08", "utterance": "the sky is clear, how likely is it the sprinkler is running", "reading": "gold", "tags": ["negation", "casual"]}
+{"id": "sprinkler-08", "utterance": "given that it is not cloudy, what is the probability that the sprinkler is on", "reading": "gold", "tags": ["negation", "formal"]}
+{"id": "sprinkler-09", "utterance": "cloudy. grass wet?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sprinkler-09", "utterance": "its overcast, how likely is the grass to be wet", "reading": "gold", "tags": ["casual"]}
+{"id": "sprinkler-09", "utterance": "cloudy day, prob the lawn is wett", "reading": "gold", "tags": ["casual", "typo"]}
+{"id": "sprinkler-10", "utterance": "switch sprinkler on, rain?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sprinkler-10", "utterance": "if i turn the sprinkler on does it rain", "reading": "both", "tags": ["casual"]}
+{"id": "sprinkler-10", "utterance": "what if i force the sprinkler on, how likely is rain", "reading": "gold", "tags": ["casual"]}
+{"id": "sprinkler-11", "utterance": "turn sprinkler on, cloudy?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sprinkler-11", "utterance": "if i switch the sprinkler on is it cloudy", "reading": "both", "tags": ["casual"]}
+{"id": "sprinkler-11", "utterance": "what if i make the sprinkler run, will it be cloudy", "reading": "gold", "tags": ["casual", "typo"]}
+{"id": "sprinkler-12", "utterance": "wet the grass myself, cloudy?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sprinkler-12", "utterance": "if i get the grass wet is it cloudy", "reading": "both", "tags": ["casual"]}
+{"id": "sprinkler-12", "utterance": "what if i force the grass to be wet, is it cloudy", "reading": "gold", "tags": ["casual"]}
+{"id": "sprinkler-13", "utterance": "make it rain, sprinkler on?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sprinkler-13", "utterance": "what if i force rain, is the sprinkler running", "reading": "gold", "tags": ["casual"]}
+{"id": "sprinkler-13", "utterance": "its raining. sprinkler on?", "reading": "observe", "tags": ["casual", "terse"]}
+{"id": "sprinkler-14", "utterance": "make it rain, grass wet?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sprinkler-14", "utterance": "what if i force it to rain, is the grass wet", "reading": "gold", "tags": ["casual"]}
+{"id": "sprinkler-14", "utterance": "raining. grass wet?", "reading": "observe", "tags": ["casual", "terse"]}
+{"id": "sprinkler-15", "utterance": "it rained and it was cloudy. if it hadnt been cloudy would it still have rained", "reading": "gold", "tags": ["casual"]}
+{"id": "sprinkler-15", "utterance": "rain + clouds. no clouds - still rain?", "reading": "gold", "tags": ["terse", "typo"]}
+{"id": "sprinkler-15", "utterance": "it rained and it was cloudy. had it not been cloudy, would it have rained", "reading": "gold", "tags": ["formal"]}
+{"id": "sprinkler-16", "utterance": "the grass was wet and it was cloudy. if the sky had been clear would the grass still be wet", "reading": "gold", "tags": ["casual"]}
+{"id": "sprinkler-16", "utterance": "wet grass, cloudy day. clear sky - still wet?", "reading": "gold", "tags": ["terse", "typo"]}
+{"id": "sprinkler-16", "utterance": "the grass was wet and it was cloudy. had it not been cloudy, would the grass have been wet", "reading": "gold", "tags": ["formal"]}
+{"id": "sprinkler-17", "utterance": "the grass was wet and the sprinkler was on. if the sprinkler had been off would the grass still be wet", "reading": "gold", "tags": ["casual"]}
+{"id": "sprinkler-17", "utterance": "sprinkler on, grass wet. sprinkler off - still wet?", "reading": "gold", "tags": ["terse", "typo"]}
+{"id": "sprinkler-17", "utterance": "the grass was wet and the sprinkler was on. had the sprinkler been off, would the grass have been wet", "reading": "gold", "tags": ["formal"]}
+{"id": "sprinkler-18", "utterance": "why would it rain if the grass is wet", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sprinkler-18", "utterance": "grass is wet, y did it rain", "reading": "gold", "tags": ["casual", "question-word", "typo"]}
+{"id": "sprinkler-18", "utterance": "explain why rain is likely given that the grass is wet", "reading": "gold", "tags": ["formal"]}
+{"id": "sprinkler-19", "utterance": "why cloudy if its raining", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sprinkler-19", "utterance": "its raining, why is it probably cloudy", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "sprinkler-19", "utterance": "explain why it is likely cloudy given that it rains", "reading": "gold", "tags": ["formal"]}

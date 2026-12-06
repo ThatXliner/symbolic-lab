@@ -1,0 +1,72 @@
+{"id": "sourdough-00", "utterance": "how likely is the starter active when I mix?", "reading": "gold", "tags": ["formal"]}
+{"id": "sourdough-00", "utterance": "chance my starter is bubbly and ready", "reading": "gold", "tags": ["synonym"]}
+{"id": "sourdough-00", "utterance": "prob starter's good to go", "reading": "gold", "tags": ["terse"]}
+{"id": "sourdough-01", "utterance": "how likely am I using whole wheat flour?", "reading": "gold", "tags": ["formal"]}
+{"id": "sourdough-01", "utterance": "chance i go with whole wheat", "reading": "gold", "tags": ["casual", "synonym"]}
+{"id": "sourdough-01", "utterance": "prob whole wheat flour", "reading": "gold", "tags": ["terse"]}
+{"id": "sourdough-02", "utterance": "how likely is the dough to be on the dry side?", "reading": "gold", "tags": ["synonym"]}
+{"id": "sourdough-02", "utterance": "chance the hydration is low", "reading": "gold", "tags": ["formal"]}
+{"id": "sourdough-02", "utterance": "prob the dough is a stiff, low water one", "reading": "gold", "tags": ["terse"]}
+{"id": "sourdough-03", "utterance": "how likely is the dough to hold its shape?", "reading": "gold", "tags": ["formal"]}
+{"id": "sourdough-03", "utterance": "chance the dough is strong enough to trap gas", "reading": "gold", "tags": ["synonym"]}
+{"id": "sourdough-03", "utterance": "odds the dough keeps its shape", "reading": "gold", "tags": ["terse"]}
+{"id": "sourdough-04", "utterance": "how likely is the fermentation at a normal speed?", "reading": "gold", "tags": ["formal"]}
+{"id": "sourdough-04", "utterance": "chance the ferment runs at a normal pace", "reading": "gold", "tags": ["synonym"]}
+{"id": "sourdough-04", "utterance": "prob normal fermentation", "reading": "gold", "tags": ["terse"]}
+{"id": "sourdough-05", "utterance": "if the dough doesn't hold its shape, how likely is it very wet?", "reading": "gold", "tags": ["negation", "formal"]}
+{"id": "sourdough-05", "utterance": "dough's slack, won't hold shape. chance it's very wet?", "reading": "gold", "tags": ["negation", "statement-first"]}
+{"id": "sourdough-05", "utterance": "given the dough can't keep its shape, what are the odds it's high hydration", "reading": "gold", "tags": ["negation", "synonym"]}
+{"id": "sourdough-06", "utterance": "if fermentation is slow, how likely is the dough underproofed?", "reading": "gold", "tags": ["formal"]}
+{"id": "sourdough-06", "utterance": "slow ferment. chance it's underproofed by morning?", "reading": "gold", "tags": ["statement-first", "synonym"]}
+{"id": "sourdough-06", "utterance": "given a slow fermentation, what's the chance the dough is under-proofed", "reading": "gold", "tags": ["synonym"]}
+{"id": "sourdough-07", "utterance": "if the hydration is medium, how likely is it bread flour?", "reading": "gold", "tags": ["formal"]}
+{"id": "sourdough-07", "utterance": "medium hydration. chance i used bread flour?", "reading": "gold", "tags": ["statement-first"]}
+{"id": "sourdough-07", "utterance": "given medium wetness, how likely is it i used bread flour", "reading": "gold", "tags": ["synonym"]}
+{"id": "sourdough-08", "utterance": "if the proof went over, how likely is the starter established?", "reading": "gold", "tags": ["formal"]}
+{"id": "sourdough-08", "utterance": "dough's overproofed. chance my starter's mature?", "reading": "gold", "tags": ["statement-first", "synonym"]}
+{"id": "sourdough-08", "utterance": "given an over proof, what are the odds the starter's well established", "reading": "gold", "tags": ["synonym"]}
+{"id": "sourdough-09", "utterance": "if I didn't set a reminder, how likely is the kitchen warm?", "reading": "gold", "tags": ["negation"]}
+{"id": "sourdough-09", "utterance": "no reminder set. chance the kitchen gets hot overnight?", "reading": "gold", "tags": ["negation", "statement-first", "synonym"]}
+{"id": "sourdough-09", "utterance": "given I didn't set a phone reminder, what's the probability the kitchen is warm", "reading": "gold", "tags": ["negation"]}
+{"id": "sourdough-10", "utterance": "if the dough is very wet, how likely is normal fermentation?", "reading": "gold", "tags": ["formal"]}
+{"id": "sourdough-10", "utterance": "wet dough. chance fermentation's normal?", "reading": "gold", "tags": ["statement-first", "terse"]}
+{"id": "sourdough-10", "utterance": "given high hydration, how likely is a normal ferment", "reading": "gold", "tags": ["synonym"]}
+{"id": "sourdough-11", "utterance": "what if I force myself to set a reminder, how likely is the kitchen mild?", "reading": "gold", "tags": ["question-word"]}
+{"id": "sourdough-11", "utterance": "suppose the reminder is set no matter what. does the kitchen stay mild?", "reading": "gold", "tags": ["verbose"]}
+{"id": "sourdough-11", "utterance": "if I set a reminder, how likely is the kitchen mild?", "reading": "both", "tags": ["casual"]}
+{"id": "sourdough-12", "utterance": "if we force the fermentation to run normal, how likely is the proof underdone?", "reading": "gold", "tags": ["formal"]}
+{"id": "sourdough-12", "utterance": "what if the ferment is made to run at a normal speed, is the dough underproofed?", "reading": "gold", "tags": ["question-word"]}
+{"id": "sourdough-12", "utterance": "given the fermentation was normal, how likely is the dough underproofed?", "reading": "observe", "tags": ["statement-first"]}
+{"id": "sourdough-13", "utterance": "if I use bread flour no matter what, how likely is the dough overproofed?", "reading": "gold", "tags": ["formal"]}
+{"id": "sourdough-13", "utterance": "what if we make it bread flour, does the dough over proof?", "reading": "gold", "tags": ["question-word", "typo"]}
+{"id": "sourdough-13", "utterance": "if the flour is bread, how likely is the dough overproofed?", "reading": "observe", "tags": ["terse"]}
+{"id": "sourdough-14", "utterance": "if we make the fermentation slow, how likely is all-purpose flour?", "reading": "gold", "tags": ["formal"]}
+{"id": "sourdough-14", "utterance": "suppose the ferment is forced slow, do I end up with all-purpose flour?", "reading": "gold", "tags": ["verbose"]}
+{"id": "sourdough-14", "utterance": "given slow fermentation, how likely is all-purpose flour?", "reading": "observe", "tags": ["terse"]}
+{"id": "sourdough-15", "utterance": "if we make the starter not established, how likely is the ferment slow?", "reading": "gold", "tags": ["negation", "formal"]}
+{"id": "sourdough-15", "utterance": "what if the starter is forced to be immature, does fermentation slow down?", "reading": "gold", "tags": ["negation", "question-word"]}
+{"id": "sourdough-15", "utterance": "given the starter isn't established, how likely is slow fermentation?", "reading": "observe", "tags": ["negation"]}
+{"id": "sourdough-16", "utterance": "The loaf came out flat and the starter was established. Had the starter not been established, would the loaf still have come out flat?", "reading": "gold", "tags": ["formal", "negation"]}
+{"id": "sourdough-16", "utterance": "loaf went flat, starter's mature. if starter wasnt established would the loaf still be flat", "reading": "gold", "tags": ["typo", "statement-first", "negation"]}
+{"id": "sourdough-16", "utterance": "my sourdough came out flat even though the starter was well established. Had the starter been young, would it still have come out flat?", "reading": "gold", "tags": ["verbose", "negation"]}
+{"id": "sourdough-17", "utterance": "The starter was active and I set a reminder. Had I not set a reminder, would the starter still have been active?", "reading": "gold", "tags": ["formal", "negation"]}
+{"id": "sourdough-17", "utterance": "starter's active, i set a reminder. if i hadnt set one would it still be active", "reading": "gold", "tags": ["typo", "negation"]}
+{"id": "sourdough-17", "utterance": "I set a reminder, and the starter was bubbly when I mixed. Without the reminder, would the starter still have been bubbly?", "reading": "gold", "tags": ["verbose", "negation", "synonym"]}
+{"id": "sourdough-18", "utterance": "The loaf rose properly and the starter was active. Had the starter not been active, would the loaf still have risen properly?", "reading": "gold", "tags": ["formal", "negation"]}
+{"id": "sourdough-18", "utterance": "bread rose well, starter was active. if starter wasnt active, would the loaf still rise right?", "reading": "gold", "tags": ["synonym", "negation", "terse"]}
+{"id": "sourdough-18", "utterance": "my sourdough rose properly, and the starter was bubbling. If the starter hadn't been bubbling, would it still have risen properly?", "reading": "gold", "tags": ["statement-first", "negation"]}
+{"id": "sourdough-19", "utterance": "if the dough isn't on the dry side, what kitchen temperature is likely?", "reading": "gold", "tags": ["negation", "question-word"]}
+{"id": "sourdough-19", "utterance": "no low hydration. which kitchen temperature is most likely?", "reading": "gold", "tags": ["negation", "statement-first", "question-word"]}
+{"id": "sourdough-19", "utterance": "when the dough isn't stiff, how warm is the kitchen likely to be?", "reading": "gold", "tags": ["negation", "question-word"]}
+{"id": "sourdough-20", "utterance": "if I use bread flour, which wetness level is likely?", "reading": "gold", "tags": ["question-word"]}
+{"id": "sourdough-20", "utterance": "with bread flour, how wet is the dough likely to be?", "reading": "gold", "tags": ["question-word"]}
+{"id": "sourdough-20", "utterance": "bread flour in use. which hydration is most likely", "reading": "gold", "tags": ["statement-first", "question-word", "synonym"]}
+{"id": "sourdough-21", "utterance": "if the kitchen is cold, what fermentation speed is likely?", "reading": "gold", "tags": ["question-word"]}
+{"id": "sourdough-21", "utterance": "cold kitchen overnight. how fast will the ferment be?", "reading": "gold", "tags": ["statement-first", "synonym", "question-word"]}
+{"id": "sourdough-21", "utterance": "with a cold kitchen, which fermentation speed is most likely?", "reading": "gold", "tags": ["question-word"]}
+{"id": "sourdough-22", "utterance": "why would the starter float if the fermentation is fast?", "reading": "gold", "tags": ["question-word"]}
+{"id": "sourdough-22", "utterance": "explain why fast fermentation would make the starter float", "reading": "gold", "tags": ["formal"]}
+{"id": "sourdough-22", "utterance": "fermentation's fast. why's the starter likely to float?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "sourdough-23", "utterance": "why would the starter be active if I'm using whole wheat?", "reading": "gold", "tags": ["question-word"]}
+{"id": "sourdough-23", "utterance": "explain why whole wheat flour would make the starter active", "reading": "gold", "tags": ["formal"]}
+{"id": "sourdough-23", "utterance": "whole wheat, why's the starter likely active?", "reading": "gold", "tags": ["question-word", "casual"]}

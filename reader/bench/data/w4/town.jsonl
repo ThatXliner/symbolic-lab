@@ -1,0 +1,63 @@
+{"id": "town-00", "utterance": "how likely is the hospital overloaded in the evening?", "reading": "gold", "tags": ["formal"]}
+{"id": "town-00", "utterance": "chance the ER is swamped in the evening", "reading": "gold", "tags": ["synonym"]}
+{"id": "town-00", "utterance": "prob the hospital's overloaded tonight, roughly", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "town-01", "utterance": "how likely is there a road accident in old town in the evening?", "reading": "gold", "tags": ["formal"]}
+{"id": "town-01", "utterance": "chance of a crash in old town in the evening", "reading": "gold", "tags": ["synonym", "terse"]}
+{"id": "town-01", "utterance": "prob old town has an accident in the evening", "reading": "gold", "tags": ["terse"]}
+{"id": "town-02", "utterance": "how likely can I get to the harbor by road in the evening?", "reading": "gold", "tags": ["question-word"]}
+{"id": "town-02", "utterance": "chance i can reach the harbor in the evening", "reading": "gold", "tags": ["casual", "synonym"]}
+{"id": "town-02", "utterance": "prob the harbor is reachable in the evening", "reading": "gold", "tags": ["terse"]}
+{"id": "town-03", "utterance": "how likely can I get to the suburbs in the evening?", "reading": "gold", "tags": ["question-word"]}
+{"id": "town-03", "utterance": "chance i can make it out to the suburbs in the evening", "reading": "gold", "tags": ["synonym"]}
+{"id": "town-03", "utterance": "prob the suburbs is reachable in the evening", "reading": "gold", "tags": ["terse"]}
+{"id": "town-04", "utterance": "how likely is the power line between old town and station working?", "reading": "gold", "tags": ["formal"]}
+{"id": "town-04", "utterance": "chance the line from old town to station is up", "reading": "gold", "tags": ["synonym"]}
+{"id": "town-04", "utterance": "prob the power link old town station is live", "reading": "gold", "tags": ["terse", "synonym"]}
+{"id": "town-05", "utterance": "if there's a jam in market in the morning, how likely is riverside jammed in the morning?", "reading": "gold", "tags": ["formal"]}
+{"id": "town-05", "utterance": "market's jammed in the morning. chance riverside is too?", "reading": "gold", "tags": ["statement-first", "synonym"]}
+{"id": "town-05", "utterance": "given a morning jam in market, what are the odds of one in riverside then", "reading": "gold", "tags": ["synonym"]}
+{"id": "town-06", "utterance": "if market has an accident at midday, how likely is an accident in suburbs in the morning?", "reading": "gold", "tags": ["formal"]}
+{"id": "town-06", "utterance": "accident in market at midday. chance suburbs had one that morning?", "reading": "gold", "tags": ["statement-first", "synonym"]}
+{"id": "town-06", "utterance": "given a crash in market at midday, what's the chance of a morning crash in the suburbs", "reading": "gold", "tags": ["synonym"]}
+{"id": "town-07", "utterance": "if the hospital is in trouble in the morning, how likely is the festival on?", "reading": "gold", "tags": ["formal"]}
+{"id": "town-07", "utterance": "hospital's in trouble this morning. chance the festival goes ahead?", "reading": "gold", "tags": ["statement-first", "synonym"]}
+{"id": "town-07", "utterance": "given the hospital struggles in the morning, what are the odds the festival is on", "reading": "gold", "tags": ["synonym"]}
+{"id": "town-08", "utterance": "if the power line between park and old town isn't down, how likely is a jam in park in the morning?", "reading": "gold", "tags": ["negation", "formal"]}
+{"id": "town-08", "utterance": "park to old town line is fine. chance of a jam in park in the morning?", "reading": "gold", "tags": ["negation", "statement-first"]}
+{"id": "town-08", "utterance": "given that line isn't out, what are the odds park is jammed that morning", "reading": "gold", "tags": ["negation", "synonym"]}
+{"id": "town-09", "utterance": "if harbor is jammed in the morning, how likely can I reach suburbs in the evening?", "reading": "gold", "tags": ["question-word"]}
+{"id": "town-09", "utterance": "harbor jam this morning. chance i can get to the suburbs tonight?", "reading": "gold", "tags": ["statement-first", "casual", "synonym"]}
+{"id": "town-09", "utterance": "given a morning jam in the harbor, what's the chance the suburbs are reachable in the evening", "reading": "gold", "tags": ["synonym"]}
+{"id": "town-10", "utterance": "if harbor's jammed in the evening, how likely can I drive across town at midday?", "reading": "gold", "tags": ["question-word"]}
+{"id": "town-10", "utterance": "harbor jammed in the evening. chance i can cross town at midday?", "reading": "gold", "tags": ["statement-first"]}
+{"id": "town-10", "utterance": "given a jam in the harbor that evening, what are the odds of crossing town at midday", "reading": "gold", "tags": ["synonym"]}
+{"id": "town-11", "utterance": "if we force the line from park to hospital hill down, how likely does the plant trip?", "reading": "gold", "tags": ["formal"]}
+{"id": "town-11", "utterance": "what if the park to hospital hill power line is made to fail, does the plant trip?", "reading": "gold", "tags": ["question-word"]}
+{"id": "town-11", "utterance": "if the power line from park to hospital hill is down, how likely is the plant trip?", "reading": "observe", "tags": ["terse"]}
+{"id": "town-12", "utterance": "if we make sure there's no jam at the station in the evening, how likely is an accident in suburbs in the evening?", "reading": "gold", "tags": ["negation", "formal"]}
+{"id": "town-12", "utterance": "what if the station is forced clear of jams in the evening, does suburbs have an accident?", "reading": "gold", "tags": ["negation", "question-word"]}
+{"id": "town-12", "utterance": "given no jam at the station in the evening, how likely is an accident in suburbs?", "reading": "observe", "tags": ["negation"]}
+{"id": "town-13", "utterance": "if we make university reachable in the morning, is the park to university line up?", "reading": "gold", "tags": ["question-word"]}
+{"id": "town-13", "utterance": "what if we force university to be reachable in the morning, is the line from park up?", "reading": "gold", "tags": ["question-word"]}
+{"id": "town-13", "utterance": "given university is reachable in the morning, how likely is the park-university line working?", "reading": "observe", "tags": ["formal"]}
+{"id": "town-14", "utterance": "if we bring down the line between park and riverside, how likely is an accident in market in the evening?", "reading": "gold", "tags": ["formal"]}
+{"id": "town-14", "utterance": "what if the park-riverside power line is forced down, does market have an accident in the evening?", "reading": "gold", "tags": ["question-word"]}
+{"id": "town-14", "utterance": "if the power line from park to riverside is down, how likely is an accident in market in the evening?", "reading": "observe", "tags": ["terse"]}
+{"id": "town-15", "utterance": "if we make a heatstroke patient show up in the morning, how likely is an accident in riverside in the evening?", "reading": "gold", "tags": ["formal"]}
+{"id": "town-15", "utterance": "what if a heatstroke patient is forced to arrive in the morning, is there an accident in riverside in the evening?", "reading": "gold", "tags": ["question-word"]}
+{"id": "town-15", "utterance": "if a heatstroke patient arrives in the morning, how likely is an accident in riverside in the evening?", "reading": "observe", "tags": ["synonym"]}
+{"id": "town-16", "utterance": "if I can get to the harbor at midday, what weather is likely?", "reading": "gold", "tags": ["question-word"]}
+{"id": "town-16", "utterance": "harbor reachable at midday. which weather is most likely?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "town-16", "utterance": "given I can get to the harbor by midday, what kind of weather is likely", "reading": "gold", "tags": ["question-word"]}
+{"id": "town-17", "utterance": "if the line between hospital hill and university is working, which weather is likely?", "reading": "gold", "tags": ["question-word"]}
+{"id": "town-17", "utterance": "that power line's up. what weather is likely?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "town-17", "utterance": "given the hospital hill to university power link is live, which weather is most likely", "reading": "gold", "tags": ["question-word", "synonym"]}
+{"id": "town-18", "utterance": "if a storm injury patient comes in at midday, which district is likely without power?", "reading": "gold", "tags": ["question-word"]}
+{"id": "town-18", "utterance": "storm injury at midday: which district is most likely to be blacked out?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "town-18", "utterance": "given a storm-related patient shows up at midday, which district is likely dark?", "reading": "gold", "tags": ["question-word", "synonym"]}
+{"id": "town-19", "utterance": "why would I be able to reach the university in the evening if there's an accident in industrial?", "reading": "gold", "tags": ["question-word"]}
+{"id": "town-19", "utterance": "explain why an accident in the industrial district would bear on reaching the university in the evening", "reading": "gold", "tags": ["formal"]}
+{"id": "town-19", "utterance": "accident in industrial in the evening. why can i still get to the university?", "reading": "gold", "tags": ["statement-first", "question-word", "casual"]}
+{"id": "town-20", "utterance": "why would the suburbs be reachable in the morning if hospital hill has power?", "reading": "gold", "tags": ["question-word"]}
+{"id": "town-20", "utterance": "explain why hospital hill having power would affect reaching the suburbs in the morning", "reading": "gold", "tags": ["formal", "synonym"]}
+{"id": "town-20", "utterance": "hospital hill has power. why are the suburbs reachable in the morning?", "reading": "gold", "tags": ["statement-first", "question-word"]}

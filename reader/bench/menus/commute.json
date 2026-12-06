@@ -1,0 +1,151 @@
+[
+ {
+  "id": "commute-00",
+  "world": "commute",
+  "kind": "prob",
+  "gold": "P(set_alarm)"
+ },
+ {
+  "id": "commute-01",
+  "world": "commute",
+  "kind": "prob",
+  "gold": "P(forecast(rain))"
+ },
+ {
+  "id": "commute-02",
+  "world": "commute",
+  "kind": "prob",
+  "gold": "P(overslept)"
+ },
+ {
+  "id": "commute-03",
+  "world": "commute",
+  "kind": "prob",
+  "gold": "P(held_up)"
+ },
+ {
+  "id": "commute-04",
+  "world": "commute",
+  "kind": "prob",
+  "gold": "P(leave_early)"
+ },
+ {
+  "id": "commute-05",
+  "world": "commute",
+  "kind": "observe",
+  "gold": "P(leave_early | late)"
+ },
+ {
+  "id": "commute-06",
+  "world": "commute",
+  "kind": "observe",
+  "gold": "P(take(car) | overslept)"
+ },
+ {
+  "id": "commute-07",
+  "world": "commute",
+  "kind": "observe",
+  "gold": "P(set_alarm | not take(car))"
+ },
+ {
+  "id": "commute-08",
+  "world": "commute",
+  "kind": "observe",
+  "gold": "P(important_meeting | rain)"
+ },
+ {
+  "id": "commute-09",
+  "world": "commute",
+  "kind": "observe",
+  "gold": "P(went_to_bed_late | slow_ride)"
+ },
+ {
+  "id": "commute-10",
+  "world": "commute",
+  "kind": "observe",
+  "gold": "P(set_alarm | flat_tire)"
+ },
+ {
+  "id": "commute-11",
+  "world": "commute",
+  "kind": "do",
+  "gold": "P(set_alarm | do(held_up))",
+  "observe_form": "P(set_alarm | held_up)"
+ },
+ {
+  "id": "commute-12",
+  "world": "commute",
+  "kind": "do",
+  "gold": "P(take(bike) | do(set_alarm))",
+  "observe_form": "P(take(bike) | set_alarm)"
+ },
+ {
+  "id": "commute-13",
+  "world": "commute",
+  "kind": "do",
+  "gold": "P(take(car) | do(leave_early))",
+  "observe_form": "P(take(car) | leave_early)"
+ },
+ {
+  "id": "commute-14",
+  "world": "commute",
+  "kind": "do",
+  "gold": "P(leave_early | do(flat_tire))",
+  "observe_form": "P(leave_early | flat_tire)"
+ },
+ {
+  "id": "commute-15",
+  "world": "commute",
+  "kind": "do",
+  "gold": "P(late | do(accident_on_route))",
+  "observe_form": "P(late | accident_on_route)"
+ },
+ {
+  "id": "commute-16",
+  "world": "commute",
+  "kind": "cf",
+  "gold": "P(traffic_jam @ not accident_on_route | traffic_jam, accident_on_route)"
+ },
+ {
+  "id": "commute-17",
+  "world": "commute",
+  "kind": "cf",
+  "gold": "P(in_trouble @ not train_delayed | in_trouble, train_delayed)"
+ },
+ {
+  "id": "commute-18",
+  "world": "commute",
+  "kind": "cf",
+  "gold": "P(late @ not went_to_bed_late | late, went_to_bed_late)"
+ },
+ {
+  "id": "commute-19",
+  "world": "commute",
+  "kind": "distribution",
+  "gold": "P(take(X) | slow_ride)"
+ },
+ {
+  "id": "commute-20",
+  "world": "commute",
+  "kind": "distribution",
+  "gold": "P(take(X) | rain)"
+ },
+ {
+  "id": "commute-21",
+  "world": "commute",
+  "kind": "distribution",
+  "gold": "P(take(X) | not important_meeting)"
+ },
+ {
+  "id": "commute-22",
+  "world": "commute",
+  "kind": "why",
+  "gold": "why P(train_delayed | slow_ride)"
+ },
+ {
+  "id": "commute-23",
+  "world": "commute",
+  "kind": "why",
+  "gold": "why P(take(train) | train_delayed)"
+ }
+]

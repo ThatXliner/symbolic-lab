@@ -1,0 +1,151 @@
+[
+ {
+  "id": "garden-00",
+  "world": "garden",
+  "kind": "prob",
+  "gold": "P(crop_loss)"
+ },
+ {
+  "id": "garden-01",
+  "world": "garden",
+  "kind": "prob",
+  "gold": "P(vacation)"
+ },
+ {
+  "id": "garden-02",
+  "world": "garden",
+  "kind": "prob",
+  "gold": "P(spot(shade))"
+ },
+ {
+  "id": "garden-03",
+  "world": "garden",
+  "kind": "prob",
+  "gold": "P(neighbour_waters)"
+ },
+ {
+  "id": "garden-04",
+  "world": "garden",
+  "kind": "prob",
+  "gold": "P(good_harvest)"
+ },
+ {
+  "id": "garden-05",
+  "world": "garden",
+  "kind": "observe",
+  "gold": "P(healthy_growth | drip_system)"
+ },
+ {
+  "id": "garden-06",
+  "world": "garden",
+  "kind": "observe",
+  "gold": "P(too_many_tomatoes | water_stress)"
+ },
+ {
+  "id": "garden-07",
+  "world": "garden",
+  "kind": "observe",
+  "gold": "P(spot(part_sun) | crop_loss)"
+ },
+ {
+  "id": "garden-08",
+  "world": "garden",
+  "kind": "observe",
+  "gold": "P(spot(full_sun) | not water_stress)"
+ },
+ {
+  "id": "garden-09",
+  "world": "garden",
+  "kind": "observe",
+  "gold": "P(spot(shade) | blight)"
+ },
+ {
+  "id": "garden-10",
+  "world": "garden",
+  "kind": "observe",
+  "gold": "P(neighbour_waters | spot(full_sun))"
+ },
+ {
+  "id": "garden-11",
+  "world": "garden",
+  "kind": "do",
+  "gold": "P(blight | do(not spot(shade)))",
+  "observe_form": "P(blight | not spot(shade))"
+ },
+ {
+  "id": "garden-12",
+  "world": "garden",
+  "kind": "do",
+  "gold": "P(hornworms | do(spot(full_sun)))",
+  "observe_form": "P(hornworms | spot(full_sun))"
+ },
+ {
+  "id": "garden-13",
+  "world": "garden",
+  "kind": "do",
+  "gold": "P(spot(part_sun) | do(too_many_tomatoes))",
+  "observe_form": "P(spot(part_sun) | too_many_tomatoes)"
+ },
+ {
+  "id": "garden-14",
+  "world": "garden",
+  "kind": "do",
+  "gold": "P(pest_damage | do(not hornworms))",
+  "observe_form": "P(pest_damage | not hornworms)"
+ },
+ {
+  "id": "garden-15",
+  "world": "garden",
+  "kind": "do",
+  "gold": "P(blossom_drop | do(blight))",
+  "observe_form": "P(blossom_drop | blight)"
+ },
+ {
+  "id": "garden-16",
+  "world": "garden",
+  "kind": "cf",
+  "gold": "P(water_stress @ not vacation | water_stress, vacation)"
+ },
+ {
+  "id": "garden-17",
+  "world": "garden",
+  "kind": "cf",
+  "gold": "P(rich_soil @ not compost_added | rich_soil, compost_added)"
+ },
+ {
+  "id": "garden-18",
+  "world": "garden",
+  "kind": "cf",
+  "gold": "P(pest_damage @ not hornworms | pest_damage, hornworms)"
+ },
+ {
+  "id": "garden-19",
+  "world": "garden",
+  "kind": "distribution",
+  "gold": "P(spot(X) | neighbour_waters)"
+ },
+ {
+  "id": "garden-20",
+  "world": "garden",
+  "kind": "distribution",
+  "gold": "P(spot(X) | crop_loss)"
+ },
+ {
+  "id": "garden-21",
+  "world": "garden",
+  "kind": "distribution",
+  "gold": "P(spot(X) | blossom_end_rot)"
+ },
+ {
+  "id": "garden-22",
+  "world": "garden",
+  "kind": "why",
+  "gold": "why P(neighbour_waters | too_many_tomatoes)"
+ },
+ {
+  "id": "garden-23",
+  "world": "garden",
+  "kind": "why",
+  "gold": "why P(blossom_end_rot | not hornworms)"
+ }
+]

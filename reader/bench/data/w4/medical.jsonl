@@ -1,0 +1,72 @@
+{"id": "medical-00", "utterance": "how likely is a cough?", "reading": "gold", "tags": ["terse"]}
+{"id": "medical-00", "utterance": "chance the patient coughs", "reading": "gold", "tags": ["synonym"]}
+{"id": "medical-00", "utterance": "prob they've got a cough", "reading": "gold", "tags": ["casual"]}
+{"id": "medical-01", "utterance": "how likely is the patient exhausted?", "reading": "gold", "tags": ["synonym"]}
+{"id": "medical-01", "utterance": "chance the person is feeling wiped out or tired", "reading": "gold", "tags": ["synonym", "verbose"]}
+{"id": "medical-01", "utterance": "how likely is fatigue for this patient", "reading": "gold", "tags": ["formal"]}
+{"id": "medical-02", "utterance": "how likely is a fever?", "reading": "gold", "tags": ["terse"]}
+{"id": "medical-02", "utterance": "chance the patient has a temperature", "reading": "gold", "tags": ["synonym"]}
+{"id": "medical-02", "utterance": "prob of a fever, roughly", "reading": "gold", "tags": ["formal", "terse"]}
+{"id": "medical-03", "utterance": "how likely is it a cold?", "reading": "gold", "tags": ["terse"]}
+{"id": "medical-03", "utterance": "chance the patient has a cold", "reading": "gold", "tags": ["formal"]}
+{"id": "medical-03", "utterance": "prob they have the common cold", "reading": "gold", "tags": ["synonym"]}
+{"id": "medical-04", "utterance": "how likely is it the patient has the condition?", "reading": "gold", "tags": ["formal"]}
+{"id": "medical-04", "utterance": "chance they're sick at all", "reading": "gold", "tags": ["synonym"]}
+{"id": "medical-04", "utterance": "prob the patient is ill, going in", "reading": "gold", "tags": ["terse"]}
+{"id": "medical-05", "utterance": "if the patient isn't coughing, how likely is test 2 positive?", "reading": "gold", "tags": ["negation", "formal"]}
+{"id": "medical-05", "utterance": "patient doesn't cough. what's the chance test two comes back positive?", "reading": "gold", "tags": ["negation", "statement-first"]}
+{"id": "medical-05", "utterance": "given the patient isn't coughing, how likely is a positive second test", "reading": "gold", "tags": ["negation", "synonym"]}
+{"id": "medical-06", "utterance": "if test 1 is positive, how likely is covid?", "reading": "gold", "tags": ["formal"]}
+{"id": "medical-06", "utterance": "test one came back positive. chance it's covid?", "reading": "gold", "tags": ["statement-first"]}
+{"id": "medical-06", "utterance": "given a positive first test, how likely is it covid", "reading": "gold", "tags": ["formal"]}
+{"id": "medical-07", "utterance": "if they have covid, how likely is a cough?", "reading": "gold", "tags": ["casual"]}
+{"id": "medical-07", "utterance": "covid's the diagnosis. how likely the patient coughs?", "reading": "gold", "tags": ["statement-first"]}
+{"id": "medical-07", "utterance": "given covid, what's the chance of a cough", "reading": "gold", "tags": ["terse"]}
+{"id": "medical-08", "utterance": "if the patient has the condition, how likely is covid?", "reading": "gold", "tags": ["formal"]}
+{"id": "medical-08", "utterance": "patient's sick. chance it's covid specifically?", "reading": "gold", "tags": ["statement-first", "synonym"]}
+{"id": "medical-08", "utterance": "given the condition is there, how likely is covid", "reading": "gold", "tags": ["terse"]}
+{"id": "medical-09", "utterance": "if there's a fever, how likely is fatigue?", "reading": "gold", "tags": ["terse"]}
+{"id": "medical-09", "utterance": "fever present. what's the chance they're exhausted too?", "reading": "gold", "tags": ["statement-first", "synonym"]}
+{"id": "medical-09", "utterance": "given a fever, how likely is the patient tired", "reading": "gold", "tags": ["synonym"]}
+{"id": "medical-10", "utterance": "if test 2 is positive, how likely is flu?", "reading": "gold", "tags": ["formal"]}
+{"id": "medical-10", "utterance": "second test positive. chance it's flu?", "reading": "gold", "tags": ["statement-first", "terse"]}
+{"id": "medical-10", "utterance": "given a positive second test, what are the odds of flu", "reading": "gold", "tags": ["formal"]}
+{"id": "medical-11", "utterance": "if we force test 2 to come back positive, how likely is covid?", "reading": "gold", "tags": ["formal"]}
+{"id": "medical-11", "utterance": "what if I make test two read positive, does that mean covid?", "reading": "gold", "tags": ["question-word"]}
+{"id": "medical-11", "utterance": "given test two is positive, how likely is covid?", "reading": "observe", "tags": ["casual"]}
+{"id": "medical-12", "utterance": "if we make the patient have the condition, how likely is covid?", "reading": "gold", "tags": ["formal"]}
+{"id": "medical-12", "utterance": "what if the patient is forced to be sick, is it covid?", "reading": "gold", "tags": ["question-word"]}
+{"id": "medical-12", "utterance": "if the patient is sick, how likely is covid?", "reading": "observe", "tags": ["terse"]}
+{"id": "medical-13", "utterance": "if we give the patient covid, how likely is a cough?", "reading": "gold", "tags": ["formal"]}
+{"id": "medical-13", "utterance": "what if I infect the patient with covid, do they cough?", "reading": "gold", "tags": ["question-word"]}
+{"id": "medical-13", "utterance": "given the patient has covid, how likely is a cough?", "reading": "observe", "tags": ["synonym"]}
+{"id": "medical-14", "utterance": "if we make the patient feel exhausted, how likely is it a cold?", "reading": "gold", "tags": ["formal"]}
+{"id": "medical-14", "utterance": "what if fatigue is forced on them, is the diagnosis a cold?", "reading": "gold", "tags": ["question-word", "synonym"]}
+{"id": "medical-14", "utterance": "if the patient is fatigued, how likely is it a cold?", "reading": "observe", "tags": ["casual"]}
+{"id": "medical-15", "utterance": "if we make sure the patient doesn't have the condition, how likely is a fever?", "reading": "gold", "tags": ["negation", "formal"]}
+{"id": "medical-15", "utterance": "what if the condition is forced away, does fever still happen?", "reading": "gold", "tags": ["negation", "question-word"]}
+{"id": "medical-15", "utterance": "if the patient doesn't have the condition, how likely is fever?", "reading": "observe", "tags": ["negation"]}
+{"id": "medical-16", "utterance": "The patient coughs and has a cold. Had they not had a cold, would they still cough?", "reading": "gold", "tags": ["formal", "negation"]}
+{"id": "medical-16", "utterance": "cough and a cold, both there. if they didn't have the cold would the cough still be there?", "reading": "gold", "tags": ["statement-first", "negation"]}
+{"id": "medical-16", "utterance": "the patient had a cough, and it was a cold. Had it not been a cold, would the patient still have coughed?", "reading": "gold", "tags": ["verbose", "negation"]}
+{"id": "medical-17", "utterance": "Test 1 came back positive and the patient is sick. Had the patient not been sick, would test 1 still have come back positive?", "reading": "gold", "tags": ["formal", "negation"]}
+{"id": "medical-17", "utterance": "test 1 positive, patient sick. if pt wasnt sick would test1 still be positive?", "reading": "gold", "tags": ["typo", "terse", "negation"]}
+{"id": "medical-17", "utterance": "the first test came back positive for a sick patient. without the condition, would it still have read positive?", "reading": "gold", "tags": ["synonym", "negation"]}
+{"id": "medical-18", "utterance": "The patient had a fever and a cold. If they had not had a cold, would they still have had a fever?", "reading": "gold", "tags": ["formal", "negation"]}
+{"id": "medical-18", "utterance": "fever + cold. if no cold would they still have had the fever?", "reading": "gold", "tags": ["terse", "negation"]}
+{"id": "medical-18", "utterance": "the patient had a fever and a cold. Would the patient still have had the fever if the cold had not been there?", "reading": "gold", "tags": ["verbose"]}
+{"id": "medical-19", "utterance": "if the patient doesn't have covid, which test is likely positive?", "reading": "gold", "tags": ["negation", "question-word"]}
+{"id": "medical-19", "utterance": "without covid, which test comes back positive?", "reading": "gold", "tags": ["negation", "question-word"]}
+{"id": "medical-19", "utterance": "no covid, which of the tests would read positive?", "reading": "gold", "tags": ["negation", "question-word", "terse"]}
+{"id": "medical-20", "utterance": "given test one is positive, which illness is most likely?", "reading": "gold", "tags": ["question-word"]}
+{"id": "medical-20", "utterance": "test one came back positive. which of flu, cold or covid is it?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "medical-20", "utterance": "with a positive first test, which illness is most likely", "reading": "gold", "tags": ["question-word", "synonym"]}
+{"id": "medical-21", "utterance": "if there's a cough, which test is likely positive?", "reading": "gold", "tags": ["question-word"]}
+{"id": "medical-21", "utterance": "patient has a cough. which test comes back positive?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "medical-21", "utterance": "with a cough, which of the tests is likely to come out positive", "reading": "gold", "tags": ["question-word"]}
+{"id": "medical-22", "utterance": "why would the patient have a cold if they're fatigued?", "reading": "gold", "tags": ["question-word"]}
+{"id": "medical-22", "utterance": "explain why tiredness makes a cold more likely", "reading": "gold", "tags": ["formal", "synonym"]}
+{"id": "medical-22", "utterance": "they're exhausted, why's a cold likely?", "reading": "gold", "tags": ["casual", "question-word", "statement-first"]}
+{"id": "medical-23", "utterance": "why would flu make someone fatigued?", "reading": "gold", "tags": ["question-word"]}
+{"id": "medical-23", "utterance": "explain why having flu would lead to fatigue", "reading": "gold", "tags": ["formal"]}
+{"id": "medical-23", "utterance": "they've got the flu. why would they be tired?", "reading": "gold", "tags": ["statement-first", "question-word"]}

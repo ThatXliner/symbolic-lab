@@ -1,0 +1,63 @@
+{"id": "deploy-00", "utterance": "How likely is it that the rollback fails?", "reading": "gold", "tags": []}
+{"id": "deploy-00", "utterance": "what are the odds we can't roll back?", "reading": "gold", "tags": ["synonym", "casual"]}
+{"id": "deploy-00", "utterance": "What is the probability that the rollback does not succeed?", "reading": "gold", "tags": ["formal"]}
+{"id": "deploy-01", "utterance": "Will there be a long outage?", "reading": "gold", "tags": []}
+{"id": "deploy-01", "utterance": "How likely is it that production stays down for hours?", "reading": "gold", "tags": ["synonym"]}
+{"id": "deploy-01", "utterance": "chance of a long outage tbh?", "reading": "gold", "tags": ["typo", "casual", "terse"]}
+{"id": "deploy-02", "utterance": "How likely is it that we deploy on Friday?", "reading": "gold", "tags": []}
+{"id": "deploy-02", "utterance": "What are the odds we ship this release on Friday?", "reading": "gold", "tags": ["synonym"]}
+{"id": "deploy-02", "utterance": "Friday deploy happening?", "reading": "gold", "tags": ["terse"]}
+{"id": "deploy-03", "utterance": "How likely are we to skip the Friday deploy?", "reading": "gold", "tags": []}
+{"id": "deploy-03", "utterance": "What's the chance we hold the release until Monday?", "reading": "gold", "tags": ["synonym"]}
+{"id": "deploy-03", "utterance": "What is the probability that the Friday deployment is postponed?", "reading": "gold", "tags": ["formal"]}
+{"id": "deploy-04", "utterance": "Does the release have a database migration?", "reading": "gold", "tags": []}
+{"id": "deploy-04", "utterance": "How likely is it that this release includes a schema change?", "reading": "gold", "tags": ["synonym"]}
+{"id": "deploy-04", "utterance": "is there a migraton in this one?", "reading": "gold", "tags": ["casual", "typo"]}
+{"id": "deploy-05", "utterance": "We skipped the Friday deploy. Were the tests flaky?", "reading": "gold", "tags": ["statement-first"]}
+{"id": "deploy-05", "utterance": "Given that we waited until Monday, how likely is it that the tests were flaky?", "reading": "gold", "tags": []}
+{"id": "deploy-05", "utterance": "Given that the Friday deploy was skipped, what is the probability that the tests are flaky?", "reading": "gold", "tags": ["formal"]}
+{"id": "deploy-06", "utterance": "If the reviewer is tired, how likely is a bug to slip through?", "reading": "gold", "tags": []}
+{"id": "deploy-06", "utterance": "When the reviewer is exhausted, does a bug get past review?", "reading": "gold", "tags": ["synonym"]}
+{"id": "deploy-06", "utterance": "reviewer's beat, does a bug sneak thru?", "reading": "gold", "tags": ["typo", "casual"]}
+{"id": "deploy-07", "utterance": "If my weekend wasn't ruined, did a bug slip through?", "reading": "gold", "tags": ["negation"]}
+{"id": "deploy-07", "utterance": "The weekend turned out fine. How likely is it that a bug got through anyway?", "reading": "gold", "tags": ["negation", "statement-first"]}
+{"id": "deploy-07", "utterance": "Given that the weekend is not ruined, what is the probability that a bug slipped through?", "reading": "gold", "tags": ["negation", "formal"]}
+{"id": "deploy-08", "utterance": "If there's a migration, how likely is a bug to slip through?", "reading": "gold", "tags": []}
+{"id": "deploy-08", "utterance": "This release changes the database schema. Will a bug get past us?", "reading": "gold", "tags": ["synonym", "statement-first"]}
+{"id": "deploy-08", "utterance": "Bug slipping through, given a migration?", "reading": "gold", "tags": ["terse"]}
+{"id": "deploy-09", "utterance": "If the tests are flaky, how likely is it that the release has a migration?", "reading": "gold", "tags": []}
+{"id": "deploy-09", "utterance": "CI is intermittently failing. Is there a schema migration in this release?", "reading": "gold", "tags": ["statement-first", "synonym"]}
+{"id": "deploy-09", "utterance": "Given flaky tests, what is the probability that the release has a database migration?", "reading": "gold", "tags": ["formal"]}
+{"id": "deploy-10", "utterance": "If the rollback didn't fail, was the reviewer tired?", "reading": "gold", "tags": ["negation"]}
+{"id": "deploy-10", "utterance": "The rollback worked. How likely is it that the reviewer was worn out?", "reading": "gold", "tags": ["negation", "synonym"]}
+{"id": "deploy-10", "utterance": "Given that the rollback does not fail, what is the probability that the reviewer is tired?", "reading": "gold", "tags": ["negation", "formal"]}
+{"id": "deploy-11", "utterance": "If we make sure the weekend isn't ruined, how likely is a bug to slip through?", "reading": "gold", "tags": ["negation"]}
+{"id": "deploy-11", "utterance": "Suppose we force the weekend to stay intact. What is the probability that a bug slips through?", "reading": "gold", "tags": ["negation", "formal"]}
+{"id": "deploy-11", "utterance": "Given that my weekend wasn't ruined, how likely is it a bug slipped through?", "reading": "observe", "tags": ["negation"]}
+{"id": "deploy-12", "utterance": "Suppose we forced the weekend to be ruined. How likely would flaky tests be?", "reading": "gold", "tags": []}
+{"id": "deploy-12", "utterance": "what if something wrecks my weekend on purpose, are the tests flaky?", "reading": "gold", "tags": ["casual"]}
+{"id": "deploy-12", "utterance": "My weekend got ruined. How likely is it that the tests were flaky?", "reading": "observe", "tags": ["statement-first"]}
+{"id": "deploy-13", "utterance": "What if we make the migration break, will a bug slip through?", "reading": "gold", "tags": []}
+{"id": "deploy-13", "utterance": "Suppose the migration is forced to fail. What is the probability that a bug slips through?", "reading": "gold", "tags": ["formal"]}
+{"id": "deploy-13", "utterance": "When the schema migration breaks, how likely is it that a bug also got past review?", "reading": "observe", "tags": ["synonym"]}
+{"id": "deploy-14", "utterance": "If we deliberately make the tests flaky, is the weekend ruined?", "reading": "gold", "tags": []}
+{"id": "deploy-14", "utterance": "Suppose someone forces the test suite to be unreliable. What are the odds I lose my weekend?", "reading": "gold", "tags": ["synonym"]}
+{"id": "deploy-14", "utterance": "The tests are flaky. How likely is my weekend to be ruined?", "reading": "observe", "tags": ["statement-first"]}
+{"id": "deploy-15", "utterance": "Should we deploy on Friday, or will the pager go off?", "reading": "gold", "tags": []}
+{"id": "deploy-15", "utterance": "If we deploy on Friday, will the pager go off?", "reading": "both", "tags": []}
+{"id": "deploy-15", "utterance": "if we ship friday does the pager go off?", "reading": "both", "tags": ["typo", "casual"]}
+{"id": "deploy-16", "utterance": "There was a long outage and the weekend was ruined. Would the weekend have been ruined without the long outage?", "reading": "gold", "tags": ["statement-first"]}
+{"id": "deploy-16", "utterance": "Prod was down for hours and I lost my weekend. If only there'd been no long outage, would I still have lost it?", "reading": "gold", "tags": ["synonym"]}
+{"id": "deploy-16", "utterance": "Given that a long outage occurred and the weekend was ruined, would the weekend have been ruined had there been no long outage?", "reading": "gold", "tags": ["formal"]}
+{"id": "deploy-17", "utterance": "The tests were flaky and we skipped the Friday deploy. Would we have skipped it if the tests hadn't been flaky?", "reading": "gold", "tags": ["statement-first"]}
+{"id": "deploy-17", "utterance": "CI was flaky so we held the release until Monday. Had the tests been reliable, would we still have waited?", "reading": "gold", "tags": ["synonym"]}
+{"id": "deploy-17", "utterance": "tests were flaky n we skipped friday. wouldve we skipped if they werent flaky?", "reading": "gold", "tags": ["typo", "casual"]}
+{"id": "deploy-18", "utterance": "The tests were flaky and there was an incident. Would there have been an incident had the tests not been flaky?", "reading": "gold", "tags": ["statement-first"]}
+{"id": "deploy-18", "utterance": "Production broke and our tests were flaky. If the tests had been solid, would production still have broken?", "reading": "gold", "tags": ["synonym"]}
+{"id": "deploy-18", "utterance": "Given flaky tests and an incident, would the incident have occurred had the tests not been flaky?", "reading": "gold", "tags": ["formal"]}
+{"id": "deploy-19", "utterance": "Why would the rollback fail if we don't deploy on Friday?", "reading": "gold", "tags": ["question-word", "negation"]}
+{"id": "deploy-19", "utterance": "We didn't ship on Friday. Explain how likely a failed rollback is.", "reading": "gold", "tags": ["question-word", "negation"]}
+{"id": "deploy-19", "utterance": "If the Friday release doesn't happen, why might rolling back still not work?", "reading": "gold", "tags": ["question-word", "negation", "synonym"]}
+{"id": "deploy-20", "utterance": "Why would an incident lead to a long outage?", "reading": "gold", "tags": ["question-word"]}
+{"id": "deploy-20", "utterance": "There's an incident. Explain the chance of a long outage.", "reading": "gold", "tags": ["question-word", "statement-first"]}
+{"id": "deploy-20", "utterance": "When production breaks, why might it stay down for a long time?", "reading": "gold", "tags": ["question-word", "synonym"]}

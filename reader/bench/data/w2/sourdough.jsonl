@@ -1,0 +1,72 @@
+{"id": "sourdough-00", "utterance": "starter active?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sourdough-00", "utterance": "how likely is my starter bubbly and ready", "reading": "gold", "tags": ["casual"]}
+{"id": "sourdough-00", "utterance": "what is the probability that the starter is active", "reading": "gold", "tags": ["formal"]}
+{"id": "sourdough-01", "utterance": "using whole wheat?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sourdough-01", "utterance": "prob i use whole wheat flour", "reading": "gold", "tags": ["casual"]}
+{"id": "sourdough-01", "utterance": "how likely is whole wheet flour", "reading": "gold", "tags": ["casual", "typo"]}
+{"id": "sourdough-02", "utterance": "low hydration dough?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sourdough-02", "utterance": "how likely is it the dough is on the dry side", "reading": "gold", "tags": ["casual"]}
+{"id": "sourdough-02", "utterance": "what is the probability that the dough hydration is low", "reading": "gold", "tags": ["formal"]}
+{"id": "sourdough-03", "utterance": "dough holds shape?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sourdough-03", "utterance": "prob the dough is strong enough to keep its shape", "reading": "gold", "tags": ["casual"]}
+{"id": "sourdough-03", "utterance": "how likely is it that the dough holds its shape", "reading": "gold", "tags": ["formal"]}
+{"id": "sourdough-04", "utterance": "normal fermentation?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sourdough-04", "utterance": "how likely is fermentation to go at a normal speed", "reading": "gold", "tags": ["casual"]}
+{"id": "sourdough-04", "utterance": "prob fermantation is normal", "reading": "gold", "tags": ["casual", "typo"]}
+{"id": "sourdough-05", "utterance": "dough slumps. hydration high?", "reading": "gold", "tags": ["negation", "terse"]}
+{"id": "sourdough-05", "utterance": "the dough doesnt hold its shape, how likely is it really wet", "reading": "gold", "tags": ["negation", "casual"]}
+{"id": "sourdough-05", "utterance": "given that the dough does not hold its shape, what is the probability that hydration is high", "reading": "gold", "tags": ["negation", "formal"]}
+{"id": "sourdough-06", "utterance": "slow ferment. underproofed?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sourdough-06", "utterance": "fermentation was slow, how likely is the dough underproofed", "reading": "gold", "tags": ["casual"]}
+{"id": "sourdough-06", "utterance": "slow fermentaton, prob under proofed", "reading": "gold", "tags": ["casual", "typo"]}
+{"id": "sourdough-07", "utterance": "medium hydration. bread flour?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sourdough-07", "utterance": "dough is medium wet, how likely is it that i used bread flour", "reading": "gold", "tags": ["casual"]}
+{"id": "sourdough-07", "utterance": "given that hydration is medium, what is the probability that i use bread flour", "reading": "gold", "tags": ["formal"]}
+{"id": "sourdough-08", "utterance": "overproofed. mature starter?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sourdough-08", "utterance": "the dough overproofed, how likely is it my starter is well established", "reading": "gold", "tags": ["casual"]}
+{"id": "sourdough-08", "utterance": "overproofd dough, prob starter is mature", "reading": "gold", "tags": ["casual", "typo"]}
+{"id": "sourdough-09", "utterance": "no reminder set. kitchen warm?", "reading": "gold", "tags": ["negation", "terse"]}
+{"id": "sourdough-09", "utterance": "i didnt set a reminder, how likely is it the kitchen is warm", "reading": "gold", "tags": ["negation", "casual"]}
+{"id": "sourdough-09", "utterance": "given that i do not set a reminder, what is the probability that the kitchen is warm", "reading": "gold", "tags": ["negation", "formal"]}
+{"id": "sourdough-10", "utterance": "very wet dough. normal ferment?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sourdough-10", "utterance": "hydration is high, how likely is fermentation to be normal", "reading": "gold", "tags": ["casual"]}
+{"id": "sourdough-10", "utterance": "given high hydration, what is the probability that fermentation is normal", "reading": "gold", "tags": ["formal"]}
+{"id": "sourdough-11", "utterance": "set a reminder, kitchen mild?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sourdough-11", "utterance": "if i set a reminder to feed the starter is the kitchen mild", "reading": "both", "tags": ["casual"]}
+{"id": "sourdough-11", "utterance": "what if i make myself set a reminder, is the kitchen mild overnight", "reading": "gold", "tags": ["casual"]}
+{"id": "sourdough-12", "utterance": "force normal ferment, underproofed?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sourdough-12", "utterance": "what if i make fermentation run normal, is the dough underproofed", "reading": "gold", "tags": ["casual"]}
+{"id": "sourdough-12", "utterance": "fermentation normal. underproofed?", "reading": "observe", "tags": ["casual", "terse"]}
+{"id": "sourdough-13", "utterance": "use bread flour, overproofed?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sourdough-13", "utterance": "if i use bread flour is the dough overproofed", "reading": "both", "tags": ["casual"]}
+{"id": "sourdough-13", "utterance": "what if i switch to bread flour, does it overproof", "reading": "gold", "tags": ["casual"]}
+{"id": "sourdough-14", "utterance": "force slow ferment, all purpose flour?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sourdough-14", "utterance": "what if i make fermentation slow, was it all-purpose flour", "reading": "gold", "tags": ["casual"]}
+{"id": "sourdough-14", "utterance": "slow fermentation. all purpose flour?", "reading": "observe", "tags": ["casual", "terse"]}
+{"id": "sourdough-15", "utterance": "make starter not mature, slow ferment?", "reading": "gold", "tags": ["negation", "casual", "terse"]}
+{"id": "sourdough-15", "utterance": "what if i make sure my starter isnt established, is fermentation slow", "reading": "gold", "tags": ["negation", "casual"]}
+{"id": "sourdough-15", "utterance": "starter not established. ferment slow?", "reading": "observe", "tags": ["negation", "terse"]}
+{"id": "sourdough-16", "utterance": "the loaf came out flat and my starter is established. if the starter hadnt been established would it still be flat", "reading": "gold", "tags": ["casual"]}
+{"id": "sourdough-16", "utterance": "flat loaf, mature starter. immature starter - still flat?", "reading": "gold", "tags": ["terse", "typo"]}
+{"id": "sourdough-16", "utterance": "the loaf came out flat and the starter was established. had the starter not been established, would the loaf have come out flat", "reading": "gold", "tags": ["formal"]}
+{"id": "sourdough-17", "utterance": "my starter is active and i set a reminder. if i hadnt set a reminder would it still be active", "reading": "gold", "tags": ["casual"]}
+{"id": "sourdough-17", "utterance": "reminder set, starter active. no reminder - still active?", "reading": "gold", "tags": ["terse", "typo"]}
+{"id": "sourdough-17", "utterance": "the starter is active and i set a reminder. had i not set a reminder, would the starter be active", "reading": "gold", "tags": ["formal"]}
+{"id": "sourdough-18", "utterance": "the loaf rose properly and the starter was active. if the starter hadnt been active would it still have risen", "reading": "gold", "tags": ["casual"]}
+{"id": "sourdough-18", "utterance": "active starter, loaf rose. dead starter - rises anyway?", "reading": "gold", "tags": ["terse", "typo"]}
+{"id": "sourdough-18", "utterance": "the loaf rose properly and the starter was active. had the starter not been active, would the loaf have risen properly", "reading": "gold", "tags": ["formal"]}
+{"id": "sourdough-19", "utterance": "not low hydration. how warm is the kitchen", "reading": "gold", "tags": ["question-word", "negation", "terse"]}
+{"id": "sourdough-19", "utterance": "the dough isnt low hydration, how warm is the kitchen probably", "reading": "gold", "tags": ["question-word", "negation", "casual"]}
+{"id": "sourdough-19", "utterance": "given that hydration is not low, what is the kitchen temperature likely to be", "reading": "gold", "tags": ["question-word", "negation", "formal"]}
+{"id": "sourdough-20", "utterance": "bread flour. what hydration", "reading": "gold", "tags": ["question-word", "terse"]}
+{"id": "sourdough-20", "utterance": "im using bread flour, how wet is the dough gonna be", "reading": "gold", "tags": ["question-word", "casual"]}
+{"id": "sourdough-20", "utterance": "if i use bread flour, which hydration is likely", "reading": "gold", "tags": ["question-word"]}
+{"id": "sourdough-21", "utterance": "cold kitchen. how fast ferment", "reading": "gold", "tags": ["question-word", "terse"]}
+{"id": "sourdough-21", "utterance": "the kitchen is cold, how fast is fermentation gonna go", "reading": "gold", "tags": ["question-word", "casual"]}
+{"id": "sourdough-21", "utterance": "given a cold kitchen, what fermentation speed is likely", "reading": "gold", "tags": ["question-word", "formal"]}
+{"id": "sourdough-22", "utterance": "why does the starter float if fermentation is fast", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sourdough-22", "utterance": "fast fermentation, y does the starter float", "reading": "gold", "tags": ["casual", "question-word", "typo"]}
+{"id": "sourdough-22", "utterance": "explain why the starter is likely to pass the float test given that fermentation is fast", "reading": "gold", "tags": ["formal"]}
+{"id": "sourdough-23", "utterance": "why active starter if i use whole wheat", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sourdough-23", "utterance": "using whole wheat flour, why is the starter active", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "sourdough-23", "utterance": "explain why the starter is likely active given that i use whole wheat flour", "reading": "gold", "tags": ["formal"]}

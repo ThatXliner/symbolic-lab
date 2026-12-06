@@ -1,0 +1,127 @@
+[
+ {
+  "id": "sprinkler-00",
+  "world": "sprinkler",
+  "kind": "prob",
+  "gold": "P(sprinkler)"
+ },
+ {
+  "id": "sprinkler-01",
+  "world": "sprinkler",
+  "kind": "prob",
+  "gold": "P(wet_grass)"
+ },
+ {
+  "id": "sprinkler-02",
+  "world": "sprinkler",
+  "kind": "prob",
+  "gold": "P(cloudy)"
+ },
+ {
+  "id": "sprinkler-03",
+  "world": "sprinkler",
+  "kind": "prob",
+  "gold": "P(rain)"
+ },
+ {
+  "id": "sprinkler-04",
+  "world": "sprinkler",
+  "kind": "observe",
+  "gold": "P(rain | cloudy)"
+ },
+ {
+  "id": "sprinkler-05",
+  "world": "sprinkler",
+  "kind": "observe",
+  "gold": "P(cloudy | not wet_grass)"
+ },
+ {
+  "id": "sprinkler-06",
+  "world": "sprinkler",
+  "kind": "observe",
+  "gold": "P(cloudy | sprinkler)"
+ },
+ {
+  "id": "sprinkler-07",
+  "world": "sprinkler",
+  "kind": "observe",
+  "gold": "P(sprinkler | wet_grass)"
+ },
+ {
+  "id": "sprinkler-08",
+  "world": "sprinkler",
+  "kind": "observe",
+  "gold": "P(sprinkler | not cloudy)"
+ },
+ {
+  "id": "sprinkler-09",
+  "world": "sprinkler",
+  "kind": "observe",
+  "gold": "P(wet_grass | cloudy)"
+ },
+ {
+  "id": "sprinkler-10",
+  "world": "sprinkler",
+  "kind": "do",
+  "gold": "P(rain | do(sprinkler))",
+  "observe_form": "P(rain | sprinkler)"
+ },
+ {
+  "id": "sprinkler-11",
+  "world": "sprinkler",
+  "kind": "do",
+  "gold": "P(cloudy | do(sprinkler))",
+  "observe_form": "P(cloudy | sprinkler)"
+ },
+ {
+  "id": "sprinkler-12",
+  "world": "sprinkler",
+  "kind": "do",
+  "gold": "P(cloudy | do(wet_grass))",
+  "observe_form": "P(cloudy | wet_grass)"
+ },
+ {
+  "id": "sprinkler-13",
+  "world": "sprinkler",
+  "kind": "do",
+  "gold": "P(sprinkler | do(rain))",
+  "observe_form": "P(sprinkler | rain)"
+ },
+ {
+  "id": "sprinkler-14",
+  "world": "sprinkler",
+  "kind": "do",
+  "gold": "P(wet_grass | do(rain))",
+  "observe_form": "P(wet_grass | rain)"
+ },
+ {
+  "id": "sprinkler-15",
+  "world": "sprinkler",
+  "kind": "cf",
+  "gold": "P(rain @ not cloudy | rain, cloudy)"
+ },
+ {
+  "id": "sprinkler-16",
+  "world": "sprinkler",
+  "kind": "cf",
+  "gold": "P(wet_grass @ not cloudy | wet_grass, cloudy)"
+ },
+ {
+  "id": "sprinkler-17",
+  "world": "sprinkler",
+  "kind": "cf",
+  "gold": "P(wet_grass @ not sprinkler | wet_grass, sprinkler)"
+ },
+ {
+  "id": "sprinkler-18",
+  "world": "sprinkler",
+  "kind": "why",
+  "gold": "why P(rain | wet_grass)"
+ },
+ {
+  "id": "sprinkler-19",
+  "world": "sprinkler",
+  "kind": "why",
+  "gold": "why P(cloudy | rain)"
+ }
+]

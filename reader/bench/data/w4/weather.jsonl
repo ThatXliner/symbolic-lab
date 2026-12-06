@@ -1,0 +1,63 @@
+{"id": "weather-00", "utterance": "how likely is sunday good for a picnic?", "reading": "gold", "tags": ["formal"]}
+{"id": "weather-00", "utterance": "chance it's sunny on sunday", "reading": "gold", "tags": ["synonym"]}
+{"id": "weather-00", "utterance": "prob sunday's a picnic day", "reading": "gold", "tags": ["terse"]}
+{"id": "weather-01", "utterance": "how likely is the whole week dry?", "reading": "gold", "tags": ["formal"]}
+{"id": "weather-01", "utterance": "chance it doesn't rain all week", "reading": "gold", "tags": ["synonym"]}
+{"id": "weather-01", "utterance": "prob no rain at all this week", "reading": "gold", "tags": ["terse"]}
+{"id": "weather-02", "utterance": "how likely is thursday cloudy?", "reading": "gold", "tags": ["terse"]}
+{"id": "weather-02", "utterance": "chance thursday's overcast", "reading": "gold", "tags": ["synonym"]}
+{"id": "weather-02", "utterance": "prob it's cloudy on thu", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "weather-03", "utterance": "how likely is it cloudy on tuesday?", "reading": "gold", "tags": ["formal"]}
+{"id": "weather-03", "utterance": "chance tuesday is overcast", "reading": "gold", "tags": ["synonym"]}
+{"id": "weather-03", "utterance": "tuesday cloudy? prob", "reading": "gold", "tags": ["terse"]}
+{"id": "weather-04", "utterance": "how likely is thursday good for a picnic?", "reading": "gold", "tags": ["formal"]}
+{"id": "weather-04", "utterance": "chance thursday's sunny", "reading": "gold", "tags": ["synonym"]}
+{"id": "weather-04", "utterance": "prob thursday is a nice day for a picnic", "reading": "gold", "tags": ["verbose"]}
+{"id": "weather-05", "utterance": "if it rains on tuesday, how likely is wednesday sunny?", "reading": "gold", "tags": ["formal"]}
+{"id": "weather-05", "utterance": "tuesday rain. chance wednesday's sunny?", "reading": "gold", "tags": ["statement-first", "terse"]}
+{"id": "weather-05", "utterance": "given it rained on tuesday, what are the odds of sun on wednesday", "reading": "gold", "tags": ["synonym"]}
+{"id": "weather-06", "utterance": "if friday is sunny, how likely is there rain at some point this week?", "reading": "gold", "tags": ["formal"]}
+{"id": "weather-06", "utterance": "friday's sunny. chance it rains at some point this week?", "reading": "gold", "tags": ["statement-first"]}
+{"id": "weather-06", "utterance": "given friday's sunny, what are the odds we get any rain this week", "reading": "gold", "tags": ["synonym"]}
+{"id": "weather-07", "utterance": "if thursday's rainy, how likely is tuesday a picnic day?", "reading": "gold", "tags": ["question-word"]}
+{"id": "weather-07", "utterance": "thursday rain. was tuesday sunny, how likely?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "weather-07", "utterance": "given rainy thursday, how likely is tuesday good for a picnic", "reading": "gold", "tags": ["synonym"]}
+{"id": "weather-08", "utterance": "if there's rain sometime this week, how likely is sunday rainy?", "reading": "gold", "tags": ["formal"]}
+{"id": "weather-08", "utterance": "some rain this week. chance sunday's rainy?", "reading": "gold", "tags": ["statement-first"]}
+{"id": "weather-08", "utterance": "given it rains at some point this week, what are the odds sunday is wet", "reading": "gold", "tags": ["synonym"]}
+{"id": "weather-09", "utterance": "if tuesday's cloudy, how likely is wednesday a picnic day?", "reading": "gold", "tags": ["formal"]}
+{"id": "weather-09", "utterance": "tuesday overcast. chance wednesday's sunny?", "reading": "gold", "tags": ["statement-first", "synonym"]}
+{"id": "weather-09", "utterance": "given cloudy on tuesday, what's the chance wednesday is good for a picnic", "reading": "gold", "tags": ["synonym"]}
+{"id": "weather-10", "utterance": "if saturday's cloudy, how likely is friday sunny?", "reading": "gold", "tags": ["formal"]}
+{"id": "weather-10", "utterance": "saturday cloudy. chance friday was sunny?", "reading": "gold", "tags": ["statement-first"]}
+{"id": "weather-10", "utterance": "given a cloudy saturday, what are the odds friday was sunny", "reading": "gold", "tags": ["synonym"]}
+{"id": "weather-11", "utterance": "if we make saturday sunny, how likely does it rain on wednesday?", "reading": "gold", "tags": ["formal"]}
+{"id": "weather-11", "utterance": "what if saturday is forced to be sunny, does it rain wednesday?", "reading": "gold", "tags": ["question-word"]}
+{"id": "weather-11", "utterance": "given saturday's sunny, how likely is rain on wednesday?", "reading": "observe", "tags": ["terse"]}
+{"id": "weather-12", "utterance": "if we force monday to be sunny, how likely is it raining wednesday?", "reading": "gold", "tags": ["formal"]}
+{"id": "weather-12", "utterance": "what if monday is made sunny, does wednesday rain?", "reading": "gold", "tags": ["question-word"]}
+{"id": "weather-12", "utterance": "given monday's sunny, how likely is rain on wednesday?", "reading": "observe", "tags": ["statement-first"]}
+{"id": "weather-13", "utterance": "if we make thursday cloudy, how likely is saturday cloudy?", "reading": "gold", "tags": ["formal"]}
+{"id": "weather-13", "utterance": "suppose thursday is forced cloudy, what's the chance saturday is cloudy?", "reading": "gold", "tags": ["verbose"]}
+{"id": "weather-13", "utterance": "given thursday is cloudy, how likely is saturday cloudy?", "reading": "observe", "tags": ["terse"]}
+{"id": "weather-14", "utterance": "if we force friday to rain, how likely is saturday cloudy?", "reading": "gold", "tags": ["formal"]}
+{"id": "weather-14", "utterance": "what if it's made to rain on friday, is saturday cloudy?", "reading": "gold", "tags": ["question-word"]}
+{"id": "weather-14", "utterance": "if it rains on friday, how likely is saturday cloudy?", "reading": "observe", "tags": ["casual"]}
+{"id": "weather-15", "utterance": "if we force sunday to be rainy, how likely is thursday cloudy?", "reading": "gold", "tags": ["formal"]}
+{"id": "weather-15", "utterance": "what if sunday is made rainy, does thursday end up cloudy?", "reading": "gold", "tags": ["question-word"]}
+{"id": "weather-15", "utterance": "given sunday's rainy, how likely is thursday cloudy?", "reading": "observe", "tags": ["synonym"]}
+{"id": "weather-16", "utterance": "if saturday is sunny, which day is likely to rain?", "reading": "gold", "tags": ["question-word"]}
+{"id": "weather-16", "utterance": "saturday's sunny. which day is most likely rainy?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "weather-16", "utterance": "given a sunny saturday, on which day is rain most likely?", "reading": "gold", "tags": ["question-word"]}
+{"id": "weather-17", "utterance": "if monday is cloudy, which day is most likely to rain?", "reading": "gold", "tags": ["question-word"]}
+{"id": "weather-17", "utterance": "cloudy monday. which day is rainy?", "reading": "gold", "tags": ["statement-first", "question-word", "terse"]}
+{"id": "weather-17", "utterance": "with a cloudy monday, which day is the likeliest to rain", "reading": "gold", "tags": ["question-word", "synonym"]}
+{"id": "weather-18", "utterance": "if thursday rains, which day is good for a picnic?", "reading": "gold", "tags": ["question-word"]}
+{"id": "weather-18", "utterance": "rain on thursday. which day is likely sunny?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "weather-18", "utterance": "given it rains on thursday, which day is most likely a nice picnic day", "reading": "gold", "tags": ["question-word", "synonym"]}
+{"id": "weather-19", "utterance": "why would friday be rainy if monday is sunny?", "reading": "gold", "tags": ["question-word"]}
+{"id": "weather-19", "utterance": "explain why a sunny monday would bear on rain on friday", "reading": "gold", "tags": ["formal"]}
+{"id": "weather-19", "utterance": "monday's sunny. why would friday be rainy?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "weather-20", "utterance": "why would friday be a picnic day if it rains saturday?", "reading": "gold", "tags": ["question-word"]}
+{"id": "weather-20", "utterance": "explain why rain on saturday would make friday sunny", "reading": "gold", "tags": ["formal"]}
+{"id": "weather-20", "utterance": "it rains saturday. why's friday likely sunny?", "reading": "gold", "tags": ["statement-first", "question-word"]}

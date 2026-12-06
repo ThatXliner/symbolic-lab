@@ -1,0 +1,72 @@
+{"id": "reliability-00", "utterance": "scrubber 1 fails?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "reliability-00", "utterance": "how likely is oxygen scrubber 1 to go down", "reading": "gold", "tags": ["casual"]}
+{"id": "reliability-00", "utterance": "what is the probability that scrubber 1 fails", "reading": "gold", "tags": ["formal"]}
+{"id": "reliability-01", "utterance": "crew fixes shield gen 2?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "reliability-01", "utterance": "prob shield generator 2 gets repaired", "reading": "gold", "tags": ["casual"]}
+{"id": "reliability-01", "utterance": "how likely is it that shield generator 2 is repaired", "reading": "gold", "tags": ["formal"]}
+{"id": "reliability-02", "utterance": "life support fails?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "reliability-02", "utterance": "how likely is it life support goes down", "reading": "gold", "tags": ["casual"]}
+{"id": "reliability-02", "utterance": "prob life suport fails", "reading": "gold", "tags": ["casual", "typo"]}
+{"id": "reliability-03", "utterance": "coolant b lost?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "reliability-03", "utterance": "how likely is it we lose coolant loop b", "reading": "gold", "tags": ["casual"]}
+{"id": "reliability-03", "utterance": "what is the probability that coolant loop b is lost", "reading": "gold", "tags": ["formal"]}
+{"id": "reliability-04", "utterance": "reactor core wears out?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "reliability-04", "utterance": "prob the reactor core gives out", "reading": "gold", "tags": ["casual"]}
+{"id": "reliability-04", "utterance": "how likely is it that the reactor core wears out", "reading": "gold", "tags": ["formal"]}
+{"id": "reliability-05", "utterance": "scrubber 1 repaired. mission fails?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "reliability-05", "utterance": "the crew fixed scrubber 1, how likely is it the mission fails", "reading": "gold", "tags": ["casual"]}
+{"id": "reliability-05", "utterance": "given that scrubber 1 is repaired, what is the probability that the mission fails", "reading": "gold", "tags": ["formal"]}
+{"id": "reliability-06", "utterance": "shield gen 2 wore out. meteor storm?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "reliability-06", "utterance": "shield generator 2 wears out, how likely is it theres a meteor storm", "reading": "gold", "tags": ["casual"]}
+{"id": "reliability-06", "utterance": "shield gen 2 worn out, prob of a meterorstorm", "reading": "gold", "tags": ["casual", "typo"]}
+{"id": "reliability-07", "utterance": "shield gen 1 worn out. gen 2 repaired?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "reliability-07", "utterance": "shield generator 1 wore out, how likely is it that gen 2 gets repaired", "reading": "gold", "tags": ["casual"]}
+{"id": "reliability-07", "utterance": "given that shield generator 1 wears out, what is the probability that shield generator 2 is repaired", "reading": "gold", "tags": ["formal"]}
+{"id": "reliability-08", "utterance": "shield gen 3 coolant not lost. shields down?", "reading": "gold", "tags": ["negation", "terse"]}
+{"id": "reliability-08", "utterance": "shield gen 3 hasnt lost its coolant, how likely are the shields down", "reading": "gold", "tags": ["negation", "casual"]}
+{"id": "reliability-08", "utterance": "given that shield generator 3 has not lost coolant, what is the probability that the shields are down", "reading": "gold", "tags": ["negation", "formal"]}
+{"id": "reliability-09", "utterance": "coolant a lost. scrubber 2 fails?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "reliability-09", "utterance": "coolant loop a is gone, how likely is scrubber 2 to fail", "reading": "gold", "tags": ["casual"]}
+{"id": "reliability-09", "utterance": "loop a lost, prob scruber 2 fails", "reading": "gold", "tags": ["casual", "typo"]}
+{"id": "reliability-10", "utterance": "scrubber 1 worn out. shield gen 1 fails?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "reliability-10", "utterance": "scrubber 1 wears out, how likely is shield generator 1 to fail", "reading": "gold", "tags": ["casual"]}
+{"id": "reliability-10", "utterance": "given that scrubber 1 wears out, what is the probability that shield generator 1 fails", "reading": "gold", "tags": ["formal"]}
+{"id": "reliability-11", "utterance": "force battery bank to wear out, shield gen 1 repaired?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "reliability-11", "utterance": "what if i make the battery bank wear out, does shield gen 1 get repaired", "reading": "gold", "tags": ["casual"]}
+{"id": "reliability-11", "utterance": "battery bank worn out. gen 1 repaired?", "reading": "observe", "tags": ["casual", "terse"]}
+{"id": "reliability-12", "utterance": "cut the power, shield gen 1 fails?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "reliability-12", "utterance": "what if i force the ship to lose power, does shield generator 1 fail", "reading": "gold", "tags": ["casual"]}
+{"id": "reliability-12", "utterance": "power lost. shield gen 1 failed?", "reading": "observe", "tags": ["casual", "terse"]}
+{"id": "reliability-13", "utterance": "force coolant b lost, reactor down?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "reliability-13", "utterance": "what if i make us lose coolant loop b, does the reactor go down", "reading": "gold", "tags": ["casual"]}
+{"id": "reliability-13", "utterance": "coolant b lost, reactor down?", "reading": "observe", "tags": ["casual", "terse"]}
+{"id": "reliability-14", "utterance": "battery bank loses coolant, power lost?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "reliability-14", "utterance": "what if i force the battery bank to lose its coolant, does the ship lose power", "reading": "gold", "tags": ["casual"]}
+{"id": "reliability-14", "utterance": "battery bank lost coolant. power lost?", "reading": "observe", "tags": ["casual", "terse"]}
+{"id": "reliability-15", "utterance": "shield gen 2 loses coolant, battery bank wears out?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "reliability-15", "utterance": "what if i make shield generator 2 lose its coolant, does the battery bank wear out", "reading": "gold", "tags": ["casual"]}
+{"id": "reliability-15", "utterance": "shield gen 2 lost coolant. battery bank worn out?", "reading": "observe", "tags": ["casual", "terse"]}
+{"id": "reliability-16", "utterance": "the ship lost power and the reactor core wore out. if the core hadnt worn out would we still have lost power", "reading": "gold", "tags": ["casual"]}
+{"id": "reliability-16", "utterance": "power lost, core worn out. core fine - still lose power?", "reading": "gold", "tags": ["terse", "typo"]}
+{"id": "reliability-16", "utterance": "the ship lost power and the reactor core wore out. had the reactor core not worn out, would the ship have lost power", "reading": "gold", "tags": ["formal"]}
+{"id": "reliability-17", "utterance": "we lost power and the coolant was contaminated. no contamination, would we still have lost power", "reading": "gold", "tags": ["casual"]}
+{"id": "reliability-17", "utterance": "power loss + contaminated coolant. clean coolant, still lose power?", "reading": "gold", "tags": ["terse", "typo"]}
+{"id": "reliability-17", "utterance": "the ship lost power and the coolant was contaminated. had the coolant not been contaminated, would the ship have lost power", "reading": "gold", "tags": ["formal"]}
+{"id": "reliability-18", "utterance": "the mission failed and life support failed. if life support hadnt failed would the mission still have failed", "reading": "gold", "tags": ["casual"]}
+{"id": "reliability-18", "utterance": "mission failed, life support failed. life support ok - mission still fails?", "reading": "gold", "tags": ["terse", "typo"]}
+{"id": "reliability-18", "utterance": "the mission failed and life support failed. had life support not failed, would the mission have failed", "reading": "gold", "tags": ["formal"]}
+{"id": "reliability-19", "utterance": "shield gen 1 worn out. what gets repaired", "reading": "gold", "tags": ["question-word", "terse"]}
+{"id": "reliability-19", "utterance": "shield generator 1 wears out, which parts is the crew likely to repair", "reading": "gold", "tags": ["question-word", "casual"]}
+{"id": "reliability-19", "utterance": "given that shield generator 1 wears out, which component is likely to be repaired", "reading": "gold", "tags": ["question-word", "formal"]}
+{"id": "reliability-20", "utterance": "power lost. what gets repaired", "reading": "gold", "tags": ["question-word", "terse"]}
+{"id": "reliability-20", "utterance": "ship lost power, what does the crew fix", "reading": "gold", "tags": ["question-word", "casual"]}
+{"id": "reliability-20", "utterance": "if the ship loses power, which component is repaired", "reading": "gold", "tags": ["question-word"]}
+{"id": "reliability-21", "utterance": "coolant a repaired. what wore out", "reading": "gold", "tags": ["question-word", "terse"]}
+{"id": "reliability-21", "utterance": "coolant loop a got repaired, what probably wore out", "reading": "gold", "tags": ["question-word", "casual"]}
+{"id": "reliability-21", "utterance": "given that coolant loop a is repaired, which component is likely to have worn out", "reading": "gold", "tags": ["question-word", "formal"]}
+{"id": "reliability-22", "utterance": "why would coolant b fail if shield gen 3 is repaired", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "reliability-22", "utterance": "shield gen 3 got repaired, why did coolant b fail", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "reliability-22", "utterance": "explain why coolant loop b is likely to fail given that shield generator 3 is repaired", "reading": "gold", "tags": ["formal"]}
+{"id": "reliability-23", "utterance": "why would the battery bank fail if the reactor is down", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "reliability-23", "utterance": "reactor went down, y did the battery bank fail", "reading": "gold", "tags": ["casual", "question-word", "typo"]}
+{"id": "reliability-23", "utterance": "explain why the battery bank is likely to fail given that the reactor is down", "reading": "gold", "tags": ["formal"]}

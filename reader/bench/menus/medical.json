@@ -1,0 +1,151 @@
+[
+ {
+  "id": "medical-00",
+  "world": "medical",
+  "kind": "prob",
+  "gold": "P(symptom(cough))"
+ },
+ {
+  "id": "medical-01",
+  "world": "medical",
+  "kind": "prob",
+  "gold": "P(symptom(fatigue))"
+ },
+ {
+  "id": "medical-02",
+  "world": "medical",
+  "kind": "prob",
+  "gold": "P(symptom(fever))"
+ },
+ {
+  "id": "medical-03",
+  "world": "medical",
+  "kind": "prob",
+  "gold": "P(ill(cold))"
+ },
+ {
+  "id": "medical-04",
+  "world": "medical",
+  "kind": "prob",
+  "gold": "P(has_condition)"
+ },
+ {
+  "id": "medical-05",
+  "world": "medical",
+  "kind": "observe",
+  "gold": "P(positive(test2) | not symptom(cough))"
+ },
+ {
+  "id": "medical-06",
+  "world": "medical",
+  "kind": "observe",
+  "gold": "P(ill(covid) | positive(test1))"
+ },
+ {
+  "id": "medical-07",
+  "world": "medical",
+  "kind": "observe",
+  "gold": "P(symptom(cough) | ill(covid))"
+ },
+ {
+  "id": "medical-08",
+  "world": "medical",
+  "kind": "observe",
+  "gold": "P(ill(covid) | has_condition)"
+ },
+ {
+  "id": "medical-09",
+  "world": "medical",
+  "kind": "observe",
+  "gold": "P(symptom(fatigue) | symptom(fever))"
+ },
+ {
+  "id": "medical-10",
+  "world": "medical",
+  "kind": "observe",
+  "gold": "P(ill(flu) | positive(test2))"
+ },
+ {
+  "id": "medical-11",
+  "world": "medical",
+  "kind": "do",
+  "gold": "P(ill(covid) | do(positive(test2)))",
+  "observe_form": "P(ill(covid) | positive(test2))"
+ },
+ {
+  "id": "medical-12",
+  "world": "medical",
+  "kind": "do",
+  "gold": "P(ill(covid) | do(has_condition))",
+  "observe_form": "P(ill(covid) | has_condition)"
+ },
+ {
+  "id": "medical-13",
+  "world": "medical",
+  "kind": "do",
+  "gold": "P(symptom(cough) | do(ill(covid)))",
+  "observe_form": "P(symptom(cough) | ill(covid))"
+ },
+ {
+  "id": "medical-14",
+  "world": "medical",
+  "kind": "do",
+  "gold": "P(ill(cold) | do(symptom(fatigue)))",
+  "observe_form": "P(ill(cold) | symptom(fatigue))"
+ },
+ {
+  "id": "medical-15",
+  "world": "medical",
+  "kind": "do",
+  "gold": "P(symptom(fever) | do(not has_condition))",
+  "observe_form": "P(symptom(fever) | not has_condition)"
+ },
+ {
+  "id": "medical-16",
+  "world": "medical",
+  "kind": "cf",
+  "gold": "P(symptom(cough) @ not ill(cold) | symptom(cough), ill(cold))"
+ },
+ {
+  "id": "medical-17",
+  "world": "medical",
+  "kind": "cf",
+  "gold": "P(positive(test1) @ not has_condition | positive(test1), has_condition)"
+ },
+ {
+  "id": "medical-18",
+  "world": "medical",
+  "kind": "cf",
+  "gold": "P(symptom(fever) @ not ill(cold) | symptom(fever), ill(cold))"
+ },
+ {
+  "id": "medical-19",
+  "world": "medical",
+  "kind": "distribution",
+  "gold": "P(positive(X) | not ill(covid))"
+ },
+ {
+  "id": "medical-20",
+  "world": "medical",
+  "kind": "distribution",
+  "gold": "P(ill(X) | positive(test1))"
+ },
+ {
+  "id": "medical-21",
+  "world": "medical",
+  "kind": "distribution",
+  "gold": "P(positive(X) | symptom(cough))"
+ },
+ {
+  "id": "medical-22",
+  "world": "medical",
+  "kind": "why",
+  "gold": "why P(ill(cold) | symptom(fatigue))"
+ },
+ {
+  "id": "medical-23",
+  "world": "medical",
+  "kind": "why",
+  "gold": "why P(symptom(fatigue) | ill(flu))"
+ }
+]

@@ -1,0 +1,133 @@
+[
+ {
+  "id": "weather-00",
+  "world": "weather",
+  "kind": "prob",
+  "gold": "P(picnic_day(6))"
+ },
+ {
+  "id": "weather-01",
+  "world": "weather",
+  "kind": "prob",
+  "gold": "P(dry_week)"
+ },
+ {
+  "id": "weather-02",
+  "world": "weather",
+  "kind": "prob",
+  "gold": "P(weather(3, cloudy))"
+ },
+ {
+  "id": "weather-03",
+  "world": "weather",
+  "kind": "prob",
+  "gold": "P(weather(1, cloudy))"
+ },
+ {
+  "id": "weather-04",
+  "world": "weather",
+  "kind": "prob",
+  "gold": "P(picnic_day(3))"
+ },
+ {
+  "id": "weather-05",
+  "world": "weather",
+  "kind": "observe",
+  "gold": "P(weather(2, sunny) | rains(1))"
+ },
+ {
+  "id": "weather-06",
+  "world": "weather",
+  "kind": "observe",
+  "gold": "P(some_rain_this_week | weather(4, sunny))"
+ },
+ {
+  "id": "weather-07",
+  "world": "weather",
+  "kind": "observe",
+  "gold": "P(picnic_day(1) | weather(3, rainy))"
+ },
+ {
+  "id": "weather-08",
+  "world": "weather",
+  "kind": "observe",
+  "gold": "P(weather(6, rainy) | some_rain_this_week)"
+ },
+ {
+  "id": "weather-09",
+  "world": "weather",
+  "kind": "observe",
+  "gold": "P(picnic_day(2) | weather(1, cloudy))"
+ },
+ {
+  "id": "weather-10",
+  "world": "weather",
+  "kind": "observe",
+  "gold": "P(weather(4, sunny) | weather(5, cloudy))"
+ },
+ {
+  "id": "weather-11",
+  "world": "weather",
+  "kind": "do",
+  "gold": "P(rains(2) | do(weather(5, sunny)))",
+  "observe_form": "P(rains(2) | weather(5, sunny))"
+ },
+ {
+  "id": "weather-12",
+  "world": "weather",
+  "kind": "do",
+  "gold": "P(rains(2) | do(weather(0, sunny)))",
+  "observe_form": "P(rains(2) | weather(0, sunny))"
+ },
+ {
+  "id": "weather-13",
+  "world": "weather",
+  "kind": "do",
+  "gold": "P(weather(5, cloudy) | do(weather(3, cloudy)))",
+  "observe_form": "P(weather(5, cloudy) | weather(3, cloudy))"
+ },
+ {
+  "id": "weather-14",
+  "world": "weather",
+  "kind": "do",
+  "gold": "P(weather(5, cloudy) | do(rains(4)))",
+  "observe_form": "P(weather(5, cloudy) | rains(4))"
+ },
+ {
+  "id": "weather-15",
+  "world": "weather",
+  "kind": "do",
+  "gold": "P(weather(3, cloudy) | do(weather(6, rainy)))",
+  "observe_form": "P(weather(3, cloudy) | weather(6, rainy))"
+ },
+ {
+  "id": "weather-16",
+  "world": "weather",
+  "kind": "distribution",
+  "gold": "P(rains(X) | weather(5, sunny))"
+ },
+ {
+  "id": "weather-17",
+  "world": "weather",
+  "kind": "distribution",
+  "gold": "P(rains(X) | weather(0, cloudy))"
+ },
+ {
+  "id": "weather-18",
+  "world": "weather",
+  "kind": "distribution",
+  "gold": "P(picnic_day(X) | rains(3))"
+ },
+ {
+  "id": "weather-19",
+  "world": "weather",
+  "kind": "why",
+  "gold": "why P(weather(4, rainy) | picnic_day(0))"
+ },
+ {
+  "id": "weather-20",
+  "world": "weather",
+  "kind": "why",
+  "gold": "why P(picnic_day(4) | rains(5))"
+ }
+]

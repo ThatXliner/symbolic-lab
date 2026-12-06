@@ -1,0 +1,151 @@
+[
+ {
+  "id": "reliability-00",
+  "world": "reliability",
+  "kind": "prob",
+  "gold": "P(failed(scrubber_1))"
+ },
+ {
+  "id": "reliability-01",
+  "world": "reliability",
+  "kind": "prob",
+  "gold": "P(repair(shield_gen_2))"
+ },
+ {
+  "id": "reliability-02",
+  "world": "reliability",
+  "kind": "prob",
+  "gold": "P(life_support_fails)"
+ },
+ {
+  "id": "reliability-03",
+  "world": "reliability",
+  "kind": "prob",
+  "gold": "P(coolant_lost(coolant_b))"
+ },
+ {
+  "id": "reliability-04",
+  "world": "reliability",
+  "kind": "prob",
+  "gold": "P(wears_out(reactor_core))"
+ },
+ {
+  "id": "reliability-05",
+  "world": "reliability",
+  "kind": "observe",
+  "gold": "P(mission_fails | repair(scrubber_1))"
+ },
+ {
+  "id": "reliability-06",
+  "world": "reliability",
+  "kind": "observe",
+  "gold": "P(meteor_storm | wears_out(shield_gen_2))"
+ },
+ {
+  "id": "reliability-07",
+  "world": "reliability",
+  "kind": "observe",
+  "gold": "P(repair(shield_gen_2) | wears_out(shield_gen_1))"
+ },
+ {
+  "id": "reliability-08",
+  "world": "reliability",
+  "kind": "observe",
+  "gold": "P(shields_down | not coolant_lost(shield_gen_3))"
+ },
+ {
+  "id": "reliability-09",
+  "world": "reliability",
+  "kind": "observe",
+  "gold": "P(failed(scrubber_2) | coolant_lost(coolant_a))"
+ },
+ {
+  "id": "reliability-10",
+  "world": "reliability",
+  "kind": "observe",
+  "gold": "P(failed(shield_gen_1) | wears_out(scrubber_1))"
+ },
+ {
+  "id": "reliability-11",
+  "world": "reliability",
+  "kind": "do",
+  "gold": "P(repair(shield_gen_1) | do(wears_out(battery_bank)))",
+  "observe_form": "P(repair(shield_gen_1) | wears_out(battery_bank))"
+ },
+ {
+  "id": "reliability-12",
+  "world": "reliability",
+  "kind": "do",
+  "gold": "P(failed(shield_gen_1) | do(power_lost))",
+  "observe_form": "P(failed(shield_gen_1) | power_lost)"
+ },
+ {
+  "id": "reliability-13",
+  "world": "reliability",
+  "kind": "do",
+  "gold": "P(reactor_down | do(coolant_lost(coolant_b)))",
+  "observe_form": "P(reactor_down | coolant_lost(coolant_b))"
+ },
+ {
+  "id": "reliability-14",
+  "world": "reliability",
+  "kind": "do",
+  "gold": "P(power_lost | do(coolant_lost(battery_bank)))",
+  "observe_form": "P(power_lost | coolant_lost(battery_bank))"
+ },
+ {
+  "id": "reliability-15",
+  "world": "reliability",
+  "kind": "do",
+  "gold": "P(wears_out(battery_bank) | do(coolant_lost(shield_gen_2)))",
+  "observe_form": "P(wears_out(battery_bank) | coolant_lost(shield_gen_2))"
+ },
+ {
+  "id": "reliability-16",
+  "world": "reliability",
+  "kind": "cf",
+  "gold": "P(power_lost @ not wears_out(reactor_core) | power_lost, wears_out(reactor_core))"
+ },
+ {
+  "id": "reliability-17",
+  "world": "reliability",
+  "kind": "cf",
+  "gold": "P(power_lost @ not coolant_contamination | power_lost, coolant_contamination)"
+ },
+ {
+  "id": "reliability-18",
+  "world": "reliability",
+  "kind": "cf",
+  "gold": "P(mission_fails @ not life_support_fails | mission_fails, life_support_fails)"
+ },
+ {
+  "id": "reliability-19",
+  "world": "reliability",
+  "kind": "distribution",
+  "gold": "P(repair(X) | wears_out(shield_gen_1))"
+ },
+ {
+  "id": "reliability-20",
+  "world": "reliability",
+  "kind": "distribution",
+  "gold": "P(repair(X) | power_lost)"
+ },
+ {
+  "id": "reliability-21",
+  "world": "reliability",
+  "kind": "distribution",
+  "gold": "P(wears_out(X) | repair(coolant_a))"
+ },
+ {
+  "id": "reliability-22",
+  "world": "reliability",
+  "kind": "why",
+  "gold": "why P(failed(coolant_b) | repair(shield_gen_3))"
+ },
+ {
+  "id": "reliability-23",
+  "world": "reliability",
+  "kind": "why",
+  "gold": "why P(failed(battery_bank) | reactor_down)"
+ }
+]

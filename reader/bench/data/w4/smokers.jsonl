@@ -1,0 +1,72 @@
+{"id": "smokers-00", "utterance": "how likely is ann stressed?", "reading": "gold", "tags": ["terse"]}
+{"id": "smokers-00", "utterance": "chance ann is under stress", "reading": "gold", "tags": ["synonym"]}
+{"id": "smokers-00", "utterance": "prob ann's stressed out", "reading": "gold", "tags": ["casual"]}
+{"id": "smokers-01", "utterance": "how likely is bob's habit to rub off on ann?", "reading": "gold", "tags": ["synonym"]}
+{"id": "smokers-01", "utterance": "chance bob influences ann", "reading": "gold", "tags": ["formal"]}
+{"id": "smokers-01", "utterance": "prob bob sways ann", "reading": "gold", "tags": ["terse", "synonym"]}
+{"id": "smokers-02", "utterance": "how likely is bob stressed?", "reading": "gold", "tags": ["terse"]}
+{"id": "smokers-02", "utterance": "chance bob's under pressure", "reading": "gold", "tags": ["synonym"]}
+{"id": "smokers-02", "utterance": "prob bob's stressed", "reading": "gold", "tags": ["casual"]}
+{"id": "smokers-03", "utterance": "how likely is cal a smoker?", "reading": "gold", "tags": ["terse"]}
+{"id": "smokers-03", "utterance": "chance cal smokes", "reading": "gold", "tags": ["formal"]}
+{"id": "smokers-03", "utterance": "prob cal's a smoker", "reading": "gold", "tags": ["casual"]}
+{"id": "smokers-04", "utterance": "how likely is ann to have asthma?", "reading": "gold", "tags": ["formal"]}
+{"id": "smokers-04", "utterance": "chance ann has asthma", "reading": "gold", "tags": ["terse"]}
+{"id": "smokers-04", "utterance": "prob ann's got asthma", "reading": "gold", "tags": ["casual", "synonym"]}
+{"id": "smokers-05", "utterance": "if ann smokes, how likely is bob stressed?", "reading": "gold", "tags": ["formal"]}
+{"id": "smokers-05", "utterance": "ann smokes. chance bob is stressed?", "reading": "gold", "tags": ["statement-first", "terse"]}
+{"id": "smokers-05", "utterance": "given ann is a smoker, what's the chance bob's under stress", "reading": "gold", "tags": ["synonym"]}
+{"id": "smokers-06", "utterance": "if cal isn't stressed, how likely is bob a smoker?", "reading": "gold", "tags": ["negation"]}
+{"id": "smokers-06", "utterance": "cal's not stressed. chance bob smokes?", "reading": "gold", "tags": ["negation", "statement-first"]}
+{"id": "smokers-06", "utterance": "given cal isn't under stress, what are the odds bob smokes", "reading": "gold", "tags": ["negation", "synonym"]}
+{"id": "smokers-07", "utterance": "if ann has asthma, how likely is cal too?", "reading": "gold", "tags": ["formal"]}
+{"id": "smokers-07", "utterance": "ann's got asthma. chance cal has it too?", "reading": "gold", "tags": ["statement-first"]}
+{"id": "smokers-07", "utterance": "given ann has asthma, what's the chance cal does?", "reading": "gold", "tags": ["synonym"]}
+{"id": "smokers-08", "utterance": "if dee is stressed, how likely is bob influencing cal?", "reading": "gold", "tags": ["formal"]}
+{"id": "smokers-08", "utterance": "dee's stressed. chance bob's habit rubs off on cal?", "reading": "gold", "tags": ["statement-first", "synonym"]}
+{"id": "smokers-08", "utterance": "given dee is under stress, what are the odds bob influences cal", "reading": "gold", "tags": ["synonym"]}
+{"id": "smokers-09", "utterance": "if ann is stressed, how likely does ann influence bob?", "reading": "gold", "tags": ["formal"]}
+{"id": "smokers-09", "utterance": "ann's under stress. chance ann sways bob?", "reading": "gold", "tags": ["statement-first", "synonym"]}
+{"id": "smokers-09", "utterance": "given ann is stressed, how likely is ann's influence on bob", "reading": "gold", "tags": ["formal"]}
+{"id": "smokers-10", "utterance": "if dee smokes, how likely does cal influence eli?", "reading": "gold", "tags": ["formal"]}
+{"id": "smokers-10", "utterance": "dee smokes. chance cal sways eli?", "reading": "gold", "tags": ["statement-first", "synonym"]}
+{"id": "smokers-10", "utterance": "given dee is a smoker, what are the odds cal influences eli", "reading": "gold", "tags": ["synonym"]}
+{"id": "smokers-11", "utterance": "if we make ann influence cal, how likely is dee a smoker?", "reading": "gold", "tags": ["formal"]}
+{"id": "smokers-11", "utterance": "what if ann is forced to sway cal, does dee smoke?", "reading": "gold", "tags": ["question-word", "synonym"]}
+{"id": "smokers-11", "utterance": "if ann influences cal, how likely is dee a smoker?", "reading": "observe", "tags": ["terse"]}
+{"id": "smokers-12", "utterance": "if we force cal to be stressed, how likely is cal influencing bob?", "reading": "gold", "tags": ["formal"]}
+{"id": "smokers-12", "utterance": "what if I make cal stressed, does cal sway bob?", "reading": "gold", "tags": ["question-word"]}
+{"id": "smokers-12", "utterance": "given cal is stressed, how likely is cal influencing bob?", "reading": "observe", "tags": ["statement-first"]}
+{"id": "smokers-13", "utterance": "if we force ann to influence eli, how likely is bob influencing cal?", "reading": "gold", "tags": ["formal"]}
+{"id": "smokers-13", "utterance": "what if ann is made to sway eli, is bob's influence on cal likely?", "reading": "gold", "tags": ["question-word", "synonym"]}
+{"id": "smokers-13", "utterance": "given ann influences eli, how likely is bob influencing cal?", "reading": "observe", "tags": ["terse"]}
+{"id": "smokers-14", "utterance": "if we make bob influence cal, how likely does cal get asthma?", "reading": "gold", "tags": ["formal"]}
+{"id": "smokers-14", "utterance": "what if bob is forced to sway cal, does cal end up with asthma?", "reading": "gold", "tags": ["question-word"]}
+{"id": "smokers-14", "utterance": "if bob influences cal, how likely does cal have asthma?", "reading": "observe", "tags": ["synonym"]}
+{"id": "smokers-15", "utterance": "if we make bob stressed, how likely is cal a smoker?", "reading": "gold", "tags": ["formal"]}
+{"id": "smokers-15", "utterance": "what if I force bob to be stressed, does cal smoke?", "reading": "gold", "tags": ["question-word"]}
+{"id": "smokers-15", "utterance": "given bob is stressed, how likely is cal a smoker?", "reading": "observe", "tags": ["statement-first"]}
+{"id": "smokers-16", "utterance": "eli smokes and ann smokes. Had ann not smoked, would eli still smoke?", "reading": "gold", "tags": ["formal", "negation"]}
+{"id": "smokers-16", "utterance": "eli's a smoker, ann too. if ann hadnt smoked, would eli still smoke?", "reading": "gold", "tags": ["typo", "statement-first", "negation"]}
+{"id": "smokers-16", "utterance": "both ann and eli smoke. If ann had stayed clean, would eli still be smoking?", "reading": "gold", "tags": ["verbose", "negation"]}
+{"id": "smokers-17", "utterance": "ann has asthma and bob influenced ann. Had bob not influenced ann, would ann still have asthma?", "reading": "gold", "tags": ["formal", "negation"]}
+{"id": "smokers-17", "utterance": "ann's got asthma, bob sways ann. if bob hadnt swayed ann would ann still have asthma", "reading": "gold", "tags": ["typo", "negation"]}
+{"id": "smokers-17", "utterance": "We know ann has asthma and that bob's habits rubbed off on ann. Without bob's influence, would ann still have asthma?", "reading": "gold", "tags": ["verbose", "negation"]}
+{"id": "smokers-18", "utterance": "dee's asthmatic and cal sways bob. if cal hadn't swayed bob, would dee still have asthma?", "reading": "gold", "tags": ["synonym", "negation"]}
+{"id": "smokers-18", "utterance": "dee has asthma, and cal was influencing bob. without that influence, would dee still have asthma?", "reading": "gold", "tags": ["statement-first", "negation"]}
+{"id": "smokers-18", "utterance": "Dee has asthma, and cal influences bob. Had cal not influenced bob, would Dee still have asthma?", "reading": "gold", "tags": ["formal", "negation"]}
+{"id": "smokers-19", "utterance": "if ann has asthma, who is likely stressed?", "reading": "gold", "tags": ["question-word"]}
+{"id": "smokers-19", "utterance": "given ann's asthma, which person is probably under stress?", "reading": "gold", "tags": ["question-word"]}
+{"id": "smokers-19", "utterance": "which of the five people is stressed if ann has asthma?", "reading": "gold", "tags": ["question-word"]}
+{"id": "smokers-20", "utterance": "if eli smokes, who is likely stressed?", "reading": "gold", "tags": ["question-word"]}
+{"id": "smokers-20", "utterance": "eli smokes. which person is probably stressed?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "smokers-20", "utterance": "given eli's a smoker, who's most likely under stress?", "reading": "gold", "tags": ["question-word", "synonym"]}
+{"id": "smokers-21", "utterance": "if eli has asthma, who is probably stressed?", "reading": "gold", "tags": ["question-word"]}
+{"id": "smokers-21", "utterance": "eli's asthmatic. which person is likely stressed?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "smokers-21", "utterance": "with eli having asthma, who's likely stressed out", "reading": "gold", "tags": ["question-word", "synonym"]}
+{"id": "smokers-22", "utterance": "why would dee smoke if cal influences bob?", "reading": "gold", "tags": ["question-word"]}
+{"id": "smokers-22", "utterance": "explain why cal influencing bob would make dee a smoker", "reading": "gold", "tags": ["formal"]}
+{"id": "smokers-22", "utterance": "cal sways bob. why's dee likely to smoke?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "smokers-23", "utterance": "why would bob be influencing cal if cal is stressed?", "reading": "gold", "tags": ["question-word"]}
+{"id": "smokers-23", "utterance": "explain why cal being stressed makes bob's influence on cal more likely", "reading": "gold", "tags": ["formal"]}
+{"id": "smokers-23", "utterance": "cal's stressed. why would bob be influencing cal?", "reading": "gold", "tags": ["statement-first", "question-word"]}

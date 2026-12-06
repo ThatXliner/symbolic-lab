@@ -1,0 +1,63 @@
+{"id": "weather-00", "utterance": "picnic day on day 6?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "weather-00", "utterance": "how likely is it that sunday is good for a picnic", "reading": "gold", "tags": ["casual"]}
+{"id": "weather-00", "utterance": "what is the probability that day 6 is good for a picnic", "reading": "gold", "tags": ["formal"]}
+{"id": "weather-01", "utterance": "dry week?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "weather-01", "utterance": "prob it stays dry all week", "reading": "gold", "tags": ["casual"]}
+{"id": "weather-01", "utterance": "how likely is it that the whole week stays dry", "reading": "gold", "tags": ["formal"]}
+{"id": "weather-02", "utterance": "cloudy on day 3?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "weather-02", "utterance": "how likely is it overcast on day 3", "reading": "gold", "tags": ["casual"]}
+{"id": "weather-02", "utterance": "prob day 3 is cloudey", "reading": "gold", "tags": ["casual", "typo"]}
+{"id": "weather-03", "utterance": "tuesday cloudy?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "weather-03", "utterance": "how likely is it cloudy on day 1", "reading": "gold", "tags": ["casual"]}
+{"id": "weather-03", "utterance": "what is the probability that the weather on day 1 is cloudy", "reading": "gold", "tags": ["formal"]}
+{"id": "weather-04", "utterance": "picnic day 3?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "weather-04", "utterance": "prob day 3 is a good picnic day", "reading": "gold", "tags": ["casual"]}
+{"id": "weather-04", "utterance": "how likely is day 3 good for a picnik", "reading": "gold", "tags": ["casual", "typo"]}
+{"id": "weather-05", "utterance": "rains day 1. sunny day 2?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "weather-05", "utterance": "it rains on day 1, how likely is it sunny on day 2", "reading": "gold", "tags": ["casual"]}
+{"id": "weather-05", "utterance": "given that it rains on day 1, what is the probability that day 2 is sunny", "reading": "gold", "tags": ["formal"]}
+{"id": "weather-06", "utterance": "sunny day 4. any rain this week?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "weather-06", "utterance": "day 4 is sunny, how likely is it it rains at some point this week", "reading": "gold", "tags": ["casual"]}
+{"id": "weather-06", "utterance": "sunny on day 4, prob of some rian this week", "reading": "gold", "tags": ["casual", "typo"]}
+{"id": "weather-07", "utterance": "rainy day 3. picnic on day 1?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "weather-07", "utterance": "its rainy on day 3, how likely is day 1 a good picnic day", "reading": "gold", "tags": ["casual"]}
+{"id": "weather-07", "utterance": "given that day 3 is rainy, what is the probability that day 1 is good for a picnic", "reading": "gold", "tags": ["formal"]}
+{"id": "weather-08", "utterance": "some rain this week. rainy on day 6?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "weather-08", "utterance": "it rains at some point this week, how likely is day 6 rainy", "reading": "gold", "tags": ["casual"]}
+{"id": "weather-08", "utterance": "given that it rains at some point this week, what is the probability that it is rainy on day 6", "reading": "gold", "tags": ["formal"]}
+{"id": "weather-09", "utterance": "cloudy day 1. picnic day 2?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "weather-09", "utterance": "day 1 is cloudy, how likely is day 2 good for a picnic", "reading": "gold", "tags": ["casual"]}
+{"id": "weather-09", "utterance": "cloudy on day 1, prob day 2 is picnic wether", "reading": "gold", "tags": ["casual", "typo"]}
+{"id": "weather-10", "utterance": "cloudy day 5. sunny day 4?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "weather-10", "utterance": "day 5 is cloudy, how likely was day 4 sunny", "reading": "gold", "tags": ["casual"]}
+{"id": "weather-10", "utterance": "given that it is cloudy on day 5, what is the probability that it is sunny on day 4", "reading": "gold", "tags": ["formal"]}
+{"id": "weather-11", "utterance": "make day 5 sunny, rain on day 2?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "weather-11", "utterance": "what if i force day 5 to be sunny, does it rain on day 2", "reading": "gold", "tags": ["casual"]}
+{"id": "weather-11", "utterance": "day 5 is sunny. rain day 2?", "reading": "observe", "tags": ["casual", "terse"]}
+{"id": "weather-12", "utterance": "make day 0 sunny, rain day 2?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "weather-12", "utterance": "what if i set monday to sunny, does it rain on day 2", "reading": "gold", "tags": ["casual"]}
+{"id": "weather-12", "utterance": "sunny on day 0. rain on day 2?", "reading": "observe", "tags": ["casual", "terse"]}
+{"id": "weather-13", "utterance": "force cloudy day 3, cloudy day 5?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "weather-13", "utterance": "what if i make day 3 cloudy, is day 5 cloudy too", "reading": "gold", "tags": ["casual"]}
+{"id": "weather-13", "utterance": "day 3 is cloudy. day 5 cloudy?", "reading": "observe", "tags": ["casual", "terse"]}
+{"id": "weather-14", "utterance": "force rain day 4, cloudy day 5?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "weather-14", "utterance": "what if i make it rain on day 4, is day 5 cloudy", "reading": "gold", "tags": ["casual"]}
+{"id": "weather-14", "utterance": "rains on day 4. cloudy day 5?", "reading": "observe", "tags": ["casual", "terse"]}
+{"id": "weather-15", "utterance": "force rainy day 6, cloudy day 3?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "weather-15", "utterance": "what if i make day 6 rainy, was day 3 cloudy", "reading": "gold", "tags": ["casual"]}
+{"id": "weather-15", "utterance": "rainy day 6. cloudy on day 3?", "reading": "observe", "tags": ["casual", "terse"]}
+{"id": "weather-16", "utterance": "day 5 sunny. which days rain", "reading": "gold", "tags": ["question-word", "terse"]}
+{"id": "weather-16", "utterance": "its sunny on day 5, which days is it gonna rain", "reading": "gold", "tags": ["question-word", "casual"]}
+{"id": "weather-16", "utterance": "given that day 5 is sunny, on which day is rain likely", "reading": "gold", "tags": ["question-word", "formal"]}
+{"id": "weather-17", "utterance": "day 0 cloudy. which day rains", "reading": "gold", "tags": ["question-word", "terse"]}
+{"id": "weather-17", "utterance": "monday is cloudy, so which day does it rain", "reading": "gold", "tags": ["question-word", "casual"]}
+{"id": "weather-17", "utterance": "if day 0 is cloudy, on which day is it likely to rain", "reading": "gold", "tags": ["question-word"]}
+{"id": "weather-18", "utterance": "rain on day 3. which day picnic", "reading": "gold", "tags": ["question-word", "terse"]}
+{"id": "weather-18", "utterance": "it rains on day 3, which day is good for a picnic", "reading": "gold", "tags": ["question-word", "casual"]}
+{"id": "weather-18", "utterance": "given that it rains on day 3, which day is likely to be a picnic day", "reading": "gold", "tags": ["question-word", "formal"]}
+{"id": "weather-19", "utterance": "why would day 4 be rainy if day 0 is good for a picnic", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "weather-19", "utterance": "day 0 is a good picnic day, y is day 4 rainy", "reading": "gold", "tags": ["casual", "question-word", "typo"]}
+{"id": "weather-19", "utterance": "explain why day 4 is likely rainy given that day 0 is good for a picnic", "reading": "gold", "tags": ["formal"]}
+{"id": "weather-20", "utterance": "why picnic day 4 if rain on day 5", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "weather-20", "utterance": "it rains on day 5, why is day 4 good for a picnic", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "weather-20", "utterance": "explain why day 4 is likely a picnic day given that it rains on day 5", "reading": "gold", "tags": ["formal"]}

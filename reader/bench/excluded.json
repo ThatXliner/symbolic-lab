@@ -1,0 +1,13 @@
+{
+ "garden-13": "observe form P(spot(part_sun) | too_many_tomatoes) has no answer between 0 and 1",
+ "puzzles-15": "observe form P(born_in(eve, 11) | share_month(ben, ann)) has no answer between 0 and 1",
+ "reliability-14": "observe form P(power_lost | coolant_lost(battery_bank)) has no answer between 0 and 1",
+ "reliability-15": "observe form P(wears_out(battery_bank) | coolant_lost(shield_gen_2)) has no answer between 0 and 1",
+ "simpson-11": "observe form P(takes(a) | not given(a)) has no answer between 0 and 1",
+ "smokers-11": "observe form P(smokes(dee) | influences(ann, cal)) has no answer between 0 and 1",
+ "smokers-13": "observe form P(influences(bob, cal) | influences(ann, eli)) has no answer between 0 and 1",
+ "sprint-15": "observe form P(scope_creep | cause(scope_creep)) has no answer between 0 and 1",
+ "town-11": "observe form P(plant_trips | line_down(park, hospital_hill)) has no answer between 0 and 1",
+ "town-14": "observe form P(accident(market, evening) | line_down(park, riverside)) has no answer between 0 and 1",
+ "town-15": "observe form P(accident(riverside, evening) | patient(heatstroke, morning)) has no answer between 0 and 1"
+}

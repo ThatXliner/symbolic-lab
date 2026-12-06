@@ -1,0 +1,72 @@
+{"id": "sprint-00", "utterance": "The feature has a lot of moving parts, and the estimate may be optimistic. How likely is it that the work falls behind schedule?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "sprint-00", "utterance": "prob we fall behind on the work?", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "sprint-00", "utterance": "What is the chance the implementation runs late against plan?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "sprint-01", "utterance": "We have two weeks for this feature. How likely is it that we ship it by the end of the sprint?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "sprint-01", "utterance": "prob we make the deadline?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sprint-01", "utterance": "Will the feature actually go out this sprint? What are the odds?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "sprint-02", "utterance": "One engineer knows this code better than anyone. How likely is it that this key engineer gets sick?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "sprint-02", "utterance": "chance our key eng is out sick?", "reading": "gold", "tags": ["casual", "terse", "synonym"]}
+{"id": "sprint-02", "utterance": "What is the probability that the crucial team member who knows this code is ill during the sprint?", "reading": "gold", "tags": ["synonym", "formal", "question-word"]}
+{"id": "sprint-03", "utterance": "If the work runs over, the product manager may push extra items to the next sprint. How likely is it that we cut scope?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "sprint-03", "utterance": "prob we push stuff to next sprint?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sprint-03", "utterance": "What are the odds the team ends up trimming the scope or pushing work out?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "sprint-04", "utterance": "Reviewers have been busy with their own tickets all week. How likely is it that code review gets delayed?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "sprint-04", "utterance": "prob the review gets held up?", "reading": "gold", "tags": ["casual", "terse", "synonym"]}
+{"id": "sprint-04", "utterance": "What is the chance the pull request sits waiting for a review longer than it should?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "sprint-05", "utterance": "The feature slipped past the deadline. Given that, how likely is it that the work fell behind?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "sprint-05", "utterance": "feature slipped, prob we were behind on the work?", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "sprint-05", "utterance": "Knowing the feature is late, what are the odds the implementation was behind schedule?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "sprint-06", "utterance": "Code review was not delayed. Given that, how likely is it that the key engineer was sick?", "reading": "gold", "tags": ["negation", "statement-first", "question-word"]}
+{"id": "sprint-06", "utterance": "reviews werent delayed, prob eng was sick?", "reading": "gold", "tags": ["negation", "casual", "terse"]}
+{"id": "sprint-06", "utterance": "If the pull request never sat waiting, what are the odds our key engineer was out?", "reading": "gold", "tags": ["negation", "synonym", "question-word"]}
+{"id": "sprint-07", "utterance": "The ticket left real questions open. Given that, how likely is it that the work falls behind?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "sprint-07", "utterance": "vague ticket, prob we fall behind?", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "sprint-07", "utterance": "Knowing the spec was unclear, what is the chance we are behind schedule?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "sprint-08", "utterance": "We shipped the feature. Given that, how likely is it that code review was delayed?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "sprint-08", "utterance": "we shipped, prob review got delayed anyway?", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "sprint-08", "utterance": "Knowing the feature went out this sprint, what are the odds review was held up?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "sprint-09", "utterance": "A production incident happened. Given that, how likely are the tests to be flaky?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "sprint-09", "utterance": "prod incident, prob tests are flaky?", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "sprint-09", "utterance": "Knowing production went down, what is the chance the test suite is unreliable?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "sprint-10", "utterance": "Code review was delayed. Given that, how likely is the spec to be vague?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "sprint-10", "utterance": "review got delayed, prob the spec was vague?", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "sprint-10", "utterance": "Knowing the pull request waited, what are the odds the ticket had unclear requirements?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "sprint-11", "utterance": "Suppose I make the key engineer sick. How likely is a production incident?", "reading": "gold", "tags": ["formal", "question-word"]}
+{"id": "sprint-11", "utterance": "The key engineer is out sick. Given that, how likely is a production incident?", "reading": "observe", "tags": ["statement-first", "question-word"]}
+{"id": "sprint-11", "utterance": "what if i make our eng sick? prob prod incident", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "sprint-12", "utterance": "Suppose I trigger a production incident. How likely are we to cut scope?", "reading": "gold", "tags": ["formal", "question-word"]}
+{"id": "sprint-12", "utterance": "There is a production incident. Given that, how likely are we to cut scope?", "reading": "observe", "tags": ["statement-first", "question-word"]}
+{"id": "sprint-12", "utterance": "if i cause a prod incident, prob we descope?", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "sprint-13", "utterance": "Suppose I make sure we ship the feature. How likely is the key engineer to be sick?", "reading": "gold", "tags": ["formal", "question-word"]}
+{"id": "sprint-13", "utterance": "We shipped the feature. Given that, how likely is the key engineer sick?", "reading": "observe", "tags": ["statement-first", "question-word"]}
+{"id": "sprint-13", "utterance": "If I get the feature out the door, will the key engineer be sick?", "reading": "both", "tags": ["synonym", "question-word"]}
+{"id": "sprint-14", "utterance": "Suppose I cut scope on purpose. How likely is CI to be blocked?", "reading": "gold", "tags": ["formal", "question-word"]}
+{"id": "sprint-14", "utterance": "We cut scope. Given that, how likely is CI blocked?", "reading": "observe", "tags": ["statement-first", "question-word"]}
+{"id": "sprint-14", "utterance": "should we descope? prob the build is red", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "sprint-15", "utterance": "Suppose I make the scope grow. How likely is scope creep?", "reading": "gold", "tags": ["formal", "question-word"]}
+{"id": "sprint-15", "utterance": "Scope creep has happened. How likely is it that scope creep occurred?", "reading": "observe", "tags": ["statement-first", "question-word"]}
+{"id": "sprint-15", "utterance": "what if stakeholders add more work, prob scope creep?", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "sprint-16", "utterance": "The work fell behind, and there was scope creep. Had there been no scope creep, would the work still have fallen behind?", "reading": "gold", "tags": ["negation", "statement-first", "verbose"]}
+{"id": "sprint-16", "utterance": "work behind n scope crept in. if no scope creep would we still be behind?", "reading": "gold", "tags": ["negation", "casual", "typo"]}
+{"id": "sprint-16", "utterance": "The team fell behind schedule while the scope grew. Had the scope not grown, would the team have fallen behind anyway?", "reading": "gold", "tags": ["negation", "synonym", "verbose"]}
+{"id": "sprint-17", "utterance": "There was scope creep, and the spec was vague. Had the spec not been vague, would there still have been scope creep?", "reading": "gold", "tags": ["negation", "statement-first", "verbose"]}
+{"id": "sprint-17", "utterance": "scope creep happened and spec was vague. if spec wasnt vague would scope still creep?", "reading": "gold", "tags": ["negation", "casual", "typo"]}
+{"id": "sprint-17", "utterance": "The scope grew while the ticket was unclear. Had the ticket been clear, would the scope still have grown?", "reading": "gold", "tags": ["negation", "synonym", "verbose"]}
+{"id": "sprint-18", "utterance": "Scope creep occurred, and the spec was vague. Had the spec not been vague, would scope creep still have occurred?", "reading": "gold", "tags": ["negation", "statement-first", "verbose"]}
+{"id": "sprint-18", "utterance": "creep happened, spec vague. if spec not vague would creep still happen?", "reading": "gold", "tags": ["negation", "casual", "terse"]}
+{"id": "sprint-18", "utterance": "Stakeholders added work on top of a vague ticket. Had the ticket been precise, would the extra work still have been added?", "reading": "gold", "tags": ["negation", "synonym", "verbose"]}
+{"id": "sprint-19", "utterance": "The tests are flaky. Which trouble is most likely to have happened?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "sprint-19", "utterance": "tests flaky, which problem prob happened?", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "sprint-19", "utterance": "Given intermittent test failures, which of the troubles is most probable?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "sprint-20", "utterance": "We quarantined the flaky tests. Which trouble most likely happened?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "sprint-20", "utterance": "quarantined the flaky ones, which problem prob?", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "sprint-20", "utterance": "Knowing we disabled the unreliable tests, which of the problems is most probable?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "sprint-21", "utterance": "The work fell behind schedule. Which trouble most likely caused it?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "sprint-21", "utterance": "behind schedule, which problem prob?", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "sprint-21", "utterance": "Given the implementation is late, which of the troubles is most probable?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "sprint-22", "utterance": "CI is blocked. Why would we still ship the feature?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "sprint-22", "utterance": "ci is blocked, why would we ship anyway", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "sprint-22", "utterance": "Explain why the feature would go out by the deadline even though CI is blocked.", "reading": "gold", "tags": ["formal", "synonym"]}
+{"id": "sprint-23", "utterance": "The key engineer is sick. Why would scope creep happen?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "sprint-23", "utterance": "eng sick, why would scope creep happen", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "sprint-23", "utterance": "Explain why scope creep would come along with a sick key engineer.", "reading": "gold", "tags": ["formal", "synonym"]}

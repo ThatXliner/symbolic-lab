@@ -1,0 +1,66 @@
+{"id": "puzzles-00", "utterance": "how likely is it that at least one child is a boy born on a monday?", "reading": "gold", "tags": ["formal"]}
+{"id": "puzzles-00", "utterance": "odds one of the kids is a boy born monday", "reading": "gold", "tags": ["terse"]}
+{"id": "puzzles-00", "utterance": "chance a boy born on a monday is among the two kids", "reading": "gold", "tags": ["synonym"]}
+{"id": "puzzles-01", "utterance": "how likely is dan born in november?", "reading": "gold", "tags": ["terse"]}
+{"id": "puzzles-01", "utterance": "chance dan's birthday month is 11", "reading": "gold", "tags": ["synonym"]}
+{"id": "puzzles-01", "utterance": "prob dan was born in november, roughly", "reading": "gold", "tags": ["casual"]}
+{"id": "puzzles-02", "utterance": "how likely is one of the children a boy born on a wednesday?", "reading": "gold", "tags": ["formal"]}
+{"id": "puzzles-02", "utterance": "odds that some kid is a boy and was born wednesday", "reading": "gold", "tags": ["synonym"]}
+{"id": "puzzles-02", "utterance": "prob a wednesday boy is in the family", "reading": "gold", "tags": ["terse"]}
+{"id": "puzzles-03", "utterance": "how likely is cat born in july?", "reading": "gold", "tags": ["terse"]}
+{"id": "puzzles-03", "utterance": "what's the chance cat's birthday is in the seventh month", "reading": "gold", "tags": ["synonym"]}
+{"id": "puzzles-03", "utterance": "cat born july? prob", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "puzzles-04", "utterance": "how likely is ann born in may?", "reading": "gold", "tags": ["formal"]}
+{"id": "puzzles-04", "utterance": "odds ann's birth month is 5", "reading": "gold", "tags": ["synonym"]}
+{"id": "puzzles-04", "utterance": "chance ann was born in may", "reading": "gold", "tags": ["terse"]}
+{"id": "puzzles-05", "utterance": "if the prize is behind door 3, how likely is ann born in september?", "reading": "gold", "tags": ["negation"]}
+{"id": "puzzles-05", "utterance": "prize's behind door three. chance ann was born in september?", "reading": "gold", "tags": ["statement-first", "synonym"]}
+{"id": "puzzles-05", "utterance": "given the prize sits behind door 3, what are the odds ann's birthday is in september", "reading": "gold", "tags": ["synonym"]}
+{"id": "puzzles-06", "utterance": "if the host opens door 3, how likely do ben and eve share a birth month?", "reading": "gold", "tags": ["formal"]}
+{"id": "puzzles-06", "utterance": "host opened door three. chance ben and eve have the same birth month?", "reading": "gold", "tags": ["statement-first", "synonym"]}
+{"id": "puzzles-06", "utterance": "given the host shows door 3, what's the probability ben and eve have birthdays in the same month", "reading": "gold", "tags": ["verbose"]}
+{"id": "puzzles-07", "utterance": "if the red die doesn't show 3, how likely is ben born in april?", "reading": "gold", "tags": ["negation"]}
+{"id": "puzzles-07", "utterance": "red die isn't a 3. chance ben's birthday is april?", "reading": "gold", "tags": ["negation", "statement-first"]}
+{"id": "puzzles-07", "utterance": "given the red die is not showing three, what are the odds ben was born in april", "reading": "gold", "tags": ["negation", "synonym"]}
+{"id": "puzzles-08", "utterance": "if you met the older child, how likely is dan born in june?", "reading": "gold", "tags": ["formal"]}
+{"id": "puzzles-08", "utterance": "we met the older kid. prob dan's born in june?", "reading": "gold", "tags": ["statement-first", "casual", "synonym"]}
+{"id": "puzzles-08", "utterance": "given the child you met is the older one, what's the chance dan is a june baby", "reading": "gold", "tags": ["synonym", "verbose"]}
+{"id": "puzzles-09", "utterance": "if ben was born in august, how likely is dan born in september?", "reading": "gold", "tags": ["terse"]}
+{"id": "puzzles-09", "utterance": "ben's an august birthday. chance dan's is september?", "reading": "gold", "tags": ["statement-first", "synonym"]}
+{"id": "puzzles-09", "utterance": "given ben's birth month is 8, what are the odds dan is born in 9", "reading": "gold", "tags": ["formal"]}
+{"id": "puzzles-10", "utterance": "given that dan shares no birth month with himself, how likely is cat born in july?", "reading": "gold", "tags": ["negation", "formal"]}
+{"id": "puzzles-10", "utterance": "since dan can't share a month with himself, how likely is cat in july?", "reading": "gold", "tags": ["negation", "statement-first"]}
+{"id": "puzzles-10", "utterance": "if dan doesn't share a birth month with dan, what's the chance cat's birthday is july", "reading": "gold", "tags": ["negation", "synonym"]}
+{"id": "puzzles-11", "utterance": "if we make cat born in september, how likely is the younger child born on a friday?", "reading": "gold", "tags": ["formal"]}
+{"id": "puzzles-11", "utterance": "suppose cat's birth month is set to september, does the younger kid come on a friday?", "reading": "gold", "tags": ["question-word", "synonym"]}
+{"id": "puzzles-11", "utterance": "given cat was born in september, how likely is the younger child born on a friday?", "reading": "observe", "tags": ["statement-first"]}
+{"id": "puzzles-12", "utterance": "if we force ann into october, how likely is eve born in november?", "reading": "gold", "tags": ["formal"]}
+{"id": "puzzles-12", "utterance": "what if ann is made to be born in month 10, does eve end up in november?", "reading": "gold", "tags": ["question-word"]}
+{"id": "puzzles-12", "utterance": "if ann was born in october, how likely is eve born in november?", "reading": "observe", "tags": ["terse"]}
+{"id": "puzzles-13", "utterance": "if we set dan to be born in august, how likely is the blue die showing 2?", "reading": "gold", "tags": ["formal"]}
+{"id": "puzzles-13", "utterance": "what if we force dan's birth month to august, does the blue die land on 2?", "reading": "gold", "tags": ["question-word"]}
+{"id": "puzzles-13", "utterance": "given dan's born in august, how likely is the blue die a 2?", "reading": "observe", "tags": ["synonym"]}
+{"id": "puzzles-14", "utterance": "if cat is forced to be born in april, how likely is the blue die a 3?", "reading": "gold", "tags": ["formal"]}
+{"id": "puzzles-14", "utterance": "what if cat's birth month is made april, does the blue die show 3?", "reading": "gold", "tags": ["question-word"]}
+{"id": "puzzles-14", "utterance": "given cat's born in april, how likely is the blue die showing three?", "reading": "observe", "tags": ["synonym"]}
+{"id": "puzzles-15", "utterance": "if we make ben and ann share a birth month, how likely is eve born in november?", "reading": "gold", "tags": ["formal"]}
+{"id": "puzzles-15", "utterance": "what if ben and ann are forced to share a birthday month, is eve in november?", "reading": "gold", "tags": ["question-word"]}
+{"id": "puzzles-15", "utterance": "if ben and ann share a birth month, how likely is eve in november?", "reading": "observe", "tags": ["terse"]}
+{"id": "puzzles-16", "utterance": "Two people share a birth month, and ben was born in august. Had ben not been born in august, would two people still share a birth month?", "reading": "gold", "tags": ["formal", "negation"]}
+{"id": "puzzles-16", "utterance": "some pair shares a birth month and ben's born in august. if ben hadn't been born in august would a pair still share one?", "reading": "gold", "tags": ["statement-first", "negation"]}
+{"id": "puzzles-16", "utterance": "we know someone shares a birthday month and that ben was born in august. had ben been born in a different month, would the sharing still have happened?", "reading": "gold", "tags": ["verbose", "negation"]}
+{"id": "puzzles-17", "utterance": "if some pair shares a birth month, which child did I meet?", "reading": "gold", "tags": ["question-word"]}
+{"id": "puzzles-17", "utterance": "given two people share a birthday month, which kid did you meet?", "reading": "gold", "tags": ["question-word"]}
+{"id": "puzzles-17", "utterance": "which child is met when a pair shares a birth month?", "reading": "gold", "tags": ["question-word", "synonym"]}
+{"id": "puzzles-18", "utterance": "if cat is born in august, which door does the host accidentally open?", "reading": "gold", "tags": ["question-word"]}
+{"id": "puzzles-18", "utterance": "with cat born in august, which door falls open?", "reading": "gold", "tags": ["question-word", "terse"]}
+{"id": "puzzles-18", "utterance": "cat's birthday is august. which door would the slip open?", "reading": "gold", "tags": ["statement-first", "question-word", "synonym"]}
+{"id": "puzzles-19", "utterance": "if ben isn't born in february, which child do I meet?", "reading": "gold", "tags": ["negation", "question-word"]}
+{"id": "puzzles-19", "utterance": "no february for ben, which of the children did you meet?", "reading": "gold", "tags": ["negation", "question-word"]}
+{"id": "puzzles-19", "utterance": "given ben isn't born in month two, which child is met?", "reading": "gold", "tags": ["negation", "question-word"]}
+{"id": "puzzles-20", "utterance": "why would the older child be born on a thursday if ann was born in april?", "reading": "gold", "tags": ["question-word"]}
+{"id": "puzzles-20", "utterance": "explain why ann being born in april would bear on the older child's birthday being thursday", "reading": "gold", "tags": ["formal"]}
+{"id": "puzzles-20", "utterance": "ann was born in april. why would the older child's birthday be a thursday?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "puzzles-21", "utterance": "why would eve be born in december if some child is a boy?", "reading": "gold", "tags": ["question-word"]}
+{"id": "puzzles-21", "utterance": "explain why learning a child is a boy would make eve's december birthday more likely", "reading": "gold", "tags": ["formal"]}
+{"id": "puzzles-21", "utterance": "one of the kids is a boy. why would eve be born in december?", "reading": "gold", "tags": ["statement-first", "question-word"]}

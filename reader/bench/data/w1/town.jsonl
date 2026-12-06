@@ -1,0 +1,63 @@
+{"id": "town-00", "utterance": "How likely is the hospital to be overloaded in the evening?", "reading": "gold", "tags": []}
+{"id": "town-00", "utterance": "What are the odds the ER gets swamped tonight?", "reading": "gold", "tags": ["synonym"]}
+{"id": "town-00", "utterance": "is the hospital gonna be slammed this evning?", "reading": "gold", "tags": ["typo", "casual"]}
+{"id": "town-01", "utterance": "How likely is an accident in the old town in the evening?", "reading": "gold", "tags": []}
+{"id": "town-01", "utterance": "What are the chances of a crash in the old town tonight?", "reading": "gold", "tags": ["synonym"]}
+{"id": "town-01", "utterance": "What is the probability of a road accident in the old town during the evening?", "reading": "gold", "tags": ["formal"]}
+{"id": "town-02", "utterance": "Can I get to the harbor by car in the evening?", "reading": "gold", "tags": []}
+{"id": "town-02", "utterance": "How likely is the harbor to be reachable by road from the suburbs tonight?", "reading": "gold", "tags": ["synonym"]}
+{"id": "town-02", "utterance": "Harbor reachable, evening?", "reading": "gold", "tags": ["terse"]}
+{"id": "town-03", "utterance": "How likely is it that the suburbs are reachable in the evening?", "reading": "gold", "tags": []}
+{"id": "town-03", "utterance": "What is the probability that the suburbs are reachable during the evening?", "reading": "gold", "tags": ["formal"]}
+{"id": "town-03", "utterance": "can you even get out of the suburbs tonight?", "reading": "gold", "tags": ["casual"]}
+{"id": "town-04", "utterance": "Is the power line between the old town and the station working?", "reading": "gold", "tags": []}
+{"id": "town-04", "utterance": "How likely is the old town to station power cable to stay up?", "reading": "gold", "tags": ["synonym"]}
+{"id": "town-04", "utterance": "What is the probability that the line from the old town to the station is up?", "reading": "gold", "tags": ["formal"]}
+{"id": "town-05", "utterance": "If there's a traffic jam in the market in the morning, how likely is one in riverside in the morning?", "reading": "gold", "tags": []}
+{"id": "town-05", "utterance": "The market is jammed this morning. Is riverside jammed too?", "reading": "gold", "tags": ["statement-first"]}
+{"id": "town-05", "utterance": "market's gridlocked this am, riverside too?", "reading": "gold", "tags": ["typo", "casual"]}
+{"id": "town-06", "utterance": "If there's an accident in the market at midday, how likely is an accident in the suburbs in the morning?", "reading": "gold", "tags": []}
+{"id": "town-06", "utterance": "There was a crash in the market around noon. Was there one in the suburbs that morning?", "reading": "gold", "tags": ["statement-first", "synonym"]}
+{"id": "town-06", "utterance": "Given an accident in the market at midday, what is the probability of an accident in the suburbs in the morning?", "reading": "gold", "tags": ["formal"]}
+{"id": "town-07", "utterance": "If the hospital is in trouble in the morning, how likely is the festival to go ahead?", "reading": "gold", "tags": []}
+{"id": "town-07", "utterance": "The hospital was struggling this morning. Is the festival still on?", "reading": "gold", "tags": ["statement-first"]}
+{"id": "town-07", "utterance": "Given that the hospital is in trouble in the morning, what is the probability that the festival goes ahead?", "reading": "gold", "tags": ["formal"]}
+{"id": "town-08", "utterance": "If the power line from the park to the old town isn't down, how likely is a jam in the park in the morning?", "reading": "gold", "tags": ["negation"]}
+{"id": "town-08", "utterance": "The park to old town line is still up. Is the park jammed this morning?", "reading": "gold", "tags": ["negation", "statement-first"]}
+{"id": "town-08", "utterance": "Given that the line between the park and the old town is not down, what is the probability of a traffic jam in the park in the morning?", "reading": "gold", "tags": ["negation", "formal"]}
+{"id": "town-09", "utterance": "If the harbor is jammed in the morning, how likely are the suburbs to be reachable in the evening?", "reading": "gold", "tags": []}
+{"id": "town-09", "utterance": "Traffic was backed up at the harbor this morning. Can I still drive to the suburbs tonight?", "reading": "gold", "tags": ["statement-first", "synonym"]}
+{"id": "town-09", "utterance": "Suburbs reachable evening, given harbor jammed morning?", "reading": "gold", "tags": ["terse"]}
+{"id": "town-10", "utterance": "If there's a jam at the harbor in the evening, how likely is it I could drive across town at midday?", "reading": "gold", "tags": []}
+{"id": "town-10", "utterance": "The harbor is gridlocked in the evening. Could I have crossed town at midday?", "reading": "gold", "tags": ["statement-first"]}
+{"id": "town-10", "utterance": "Given a traffic jam at the harbor in the evening, what is the probability that I can drive across town at midday?", "reading": "gold", "tags": ["formal"]}
+{"id": "town-11", "utterance": "Suppose we cut the power line between the park and hospital hill. How likely is the power plant to trip?", "reading": "gold", "tags": []}
+{"id": "town-11", "utterance": "If the line from the park to hospital hill were forced down, what is the probability that the plant trips?", "reading": "gold", "tags": ["formal"]}
+{"id": "town-11", "utterance": "The power line from the park to hospital hill is down. Did the plant trip?", "reading": "observe", "tags": ["statement-first"]}
+{"id": "town-12", "utterance": "What if we make sure there's no jam at the station in the evening, how likely is an accident in the suburbs in the evening?", "reading": "gold", "tags": ["negation"]}
+{"id": "town-12", "utterance": "Suppose we keep the station area clear of traffic tonight. What are the odds of a crash in the suburbs tonight?", "reading": "gold", "tags": ["negation", "synonym"]}
+{"id": "town-12", "utterance": "Given that the station isn't jammed in the evening, how likely is an evening accident in the suburbs?", "reading": "observe", "tags": ["negation"]}
+{"id": "town-13", "utterance": "Suppose we make the university reachable in the morning. How likely is the park to university power line to be up?", "reading": "gold", "tags": []}
+{"id": "town-13", "utterance": "If the university's reachability in the morning were forced, what is the probability that the line between the park and the university is up?", "reading": "gold", "tags": ["formal"]}
+{"id": "town-13", "utterance": "Knowing the university is reachable in the morning, how likely is it that the park to university line is working?", "reading": "observe", "tags": []}
+{"id": "town-14", "utterance": "What if we knock out the power line from the park to riverside, is there an accident in the market in the evening?", "reading": "gold", "tags": []}
+{"id": "town-14", "utterance": "Suppose someone deliberately takes down the park to riverside cable. How likely is a crash in the market tonight?", "reading": "gold", "tags": ["synonym"]}
+{"id": "town-14", "utterance": "The park to riverside line is down. Is there an accident in the market this evening?", "reading": "observe", "tags": ["statement-first"]}
+{"id": "town-15", "utterance": "Suppose a heatstroke patient is made to arrive in the morning. How likely is an accident in riverside in the evening?", "reading": "gold", "tags": []}
+{"id": "town-15", "utterance": "what if we force a heatstroke case in the morning, is there a crash in riverside tonight?", "reading": "gold", "tags": ["casual"]}
+{"id": "town-15", "utterance": "Given that a heatstroke patient arrives in the morning, how likely is an evening accident in riverside?", "reading": "observe", "tags": []}
+{"id": "town-16", "utterance": "If the harbor is reachable at midday, what's the weather?", "reading": "gold", "tags": ["question-word"]}
+{"id": "town-16", "utterance": "I could drive to the harbor at noon. What was the weather like?", "reading": "gold", "tags": ["question-word", "statement-first"]}
+{"id": "town-16", "utterance": "Given that the harbor is reachable at midday, what is the distribution over the weather?", "reading": "gold", "tags": ["question-word", "formal"]}
+{"id": "town-17", "utterance": "If the power line between hospital hill and the university is up, what's the weather?", "reading": "gold", "tags": ["question-word"]}
+{"id": "town-17", "utterance": "The hospital hill to university cable held. Was it clear, rainy, stormy or a heat wave?", "reading": "gold", "tags": ["question-word", "synonym"]}
+{"id": "town-17", "utterance": "hospital hill-university line is up, wat's the weather?", "reading": "gold", "tags": ["question-word", "typo", "casual"]}
+{"id": "town-18", "utterance": "If a storm injury patient arrives at midday, which districts lose power?", "reading": "gold", "tags": ["question-word"]}
+{"id": "town-18", "utterance": "A storm casualty came in around noon. Which districts are dark?", "reading": "gold", "tags": ["question-word", "statement-first"]}
+{"id": "town-18", "utterance": "Given a storm injury at midday, where are the power outages?", "reading": "gold", "tags": ["question-word", "synonym"]}
+{"id": "town-19", "utterance": "Why would the university be reachable in the evening if there's an accident in the industrial district in the evening?", "reading": "gold", "tags": ["question-word"]}
+{"id": "town-19", "utterance": "There was a crash in the industrial district this evening. Explain whether I can still reach the university.", "reading": "gold", "tags": ["question-word", "statement-first"]}
+{"id": "town-19", "utterance": "Explain the probability that the university is reachable in the evening, given an evening accident in the industrial district.", "reading": "gold", "tags": ["question-word", "formal"]}
+{"id": "town-20", "utterance": "Why would the suburbs be reachable in the morning if hospital hill has power?", "reading": "gold", "tags": ["question-word"]}
+{"id": "town-20", "utterance": "Hospital hill has electricity. Why does that change whether I can get to the suburbs this morning?", "reading": "gold", "tags": ["question-word", "synonym"]}
+{"id": "town-20", "utterance": "hospital hill's got power, why would that matter for reaching the suburbs this am?", "reading": "gold", "tags": ["question-word", "casual"]}

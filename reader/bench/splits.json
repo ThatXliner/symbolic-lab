@@ -1,0 +1,27 @@
+{
+ "dev_worlds": [
+  "alarm",
+  "commute",
+  "deploy",
+  "epidemic",
+  "genetics",
+  "medical",
+  "puzzles",
+  "reliability",
+  "simpson",
+  "smokers",
+  "sprinkler",
+  "town",
+  "weather"
+ ],
+ "test_worlds": [
+  "sourdough",
+  "dinner",
+  "garden",
+  "hiking",
+  "sprint"
+ ],
+ "holdout_writers": [
+  "w4"
+ ]
+}

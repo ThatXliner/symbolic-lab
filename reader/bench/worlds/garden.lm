@@ -1,0 +1,140 @@
+%% title: Will my tomato plants give a good harvest this summer?
+%% about: A backyard tomato patch where sun, soil, watering, a holiday away, a heat wave, a wet summer, blight and hornworms all decide whether the plants bear well.
+%% try: P(good_harvest | heat_wave)
+%% try: P(good_harvest | do(drip_system))
+%% try: P(good_harvest @ drip_system | not good_harvest, vacation)
+%% try: why P(crop_loss | vacation, heat_wave)
+%% try: P(spot(S) | good_harvest)
+%% try: P(blight | crop_loss, rainy_summer)
+%% try: P(water_stress | vacation, not drip_system)
+
+% The causal story, top to bottom:
+%
+%   where the bed is (sun) --+
+%   compost / soil ----------+--> healthy growth ------------------+
+%                            |                                     |
+%   vacation --> neighbour waters? --+                             v
+%   drip system ---------------------+--> watered while away   good harvest
+%                                              |                   ^
+%   heat wave, dry summer, no watering --> water stress            | (unless)
+%   water stress, poor soil ------------> blossom-end rot ---+     |
+%   heat wave (worse in full sun) ------> blossom drop ------+--> crop loss
+%   wet summer ------------------------> blight -------------+
+%   hornworms, unchecked while away ---> pest damage --------+
+%
+% Every number below is ILLUSTRATIVE: picked to be plausible for one imaginary
+% backyard gardener, not taken from horticultural data. Change them to describe
+% your own garden and climate.
+%
+% Modeling choices:
+% - A good harvest needs two things: the plants grow well (sun and soil), and
+%   no serious setback wipes out the crop.
+% - Setbacks combine as a noisy-or: each one has its own chance of ruining
+%   the crop, so several small problems add up.
+% - Vacation matters through watering and pest-picking. Observing a drip
+%   system is not quite the same as installing one: compare
+%   P(good_harvest | drip_system) with P(good_harvest | do(drip_system)).
+
+% ---------------------------------------------------------------- the summer
+0.2::heat_wave.                 % a stretch of days above about 32 C (90 F)
+0.3::rainy_summer.              % a wet, humid summer
+
+% ---------------------------------------------------------------- the bed
+% Where the plants are: exactly one of these.
+0.55::spot(full_sun); 0.30::spot(part_sun); 0.15::spot(shade).
+
+0.6::compost_added.
+rich_soil :- compost_added.
+0.25::rich_soil :- \+ compost_added.     % some yards just have good dirt
+
+% How well the plants grow, given their sun and soil.
+0.90::healthy_growth :- spot(full_sun), rich_soil.
+0.70::healthy_growth :- spot(full_sun), \+ rich_soil.
+0.60::healthy_growth :- spot(part_sun), rich_soil.
+0.40::healthy_growth :- spot(part_sun), \+ rich_soil.
+0.15::healthy_growth :- spot(shade), rich_soil.
+0.07::healthy_growth :- spot(shade), \+ rich_soil.
+
+% ---------------------------------------------------------------- watering
+0.4::vacation.                   % away for a week or two in mid-summer
+0.25::drip_system.               % a timer-driven drip line
+
+% A neighbour might water while I'm away.
+0.5::neighbour_waters :- vacation.
+
+watered_while_away :- drip_system.
+watered_while_away :- neighbour_waters.
+
+% Water stress: dry spells, heat, or nobody watering.
+0.08::water_stress.
+0.70::water_stress :- vacation, \+ watered_while_away, \+ rainy_summer.
+0.25::water_stress :- vacation, \+ watered_while_away, rainy_summer.
+0.45::water_stress :- heat_wave, \+ drip_system.
+0.12::water_stress :- heat_wave, drip_system.
+
+% ---------------------------------------------------------------- problems
+% Blossom-end rot: uneven water and poor (calcium-poor) soil.
+0.55::blossom_end_rot :- water_stress.
+0.15::blossom_end_rot :- \+ rich_soil.
+
+% Heat makes tomato flowers drop without setting fruit, worse in full sun.
+0.65::blossom_drop :- heat_wave, spot(full_sun).
+0.40::blossom_drop :- heat_wave, \+ spot(full_sun).
+
+% Blight (early and late blight) loves wet leaves.
+0.08::blight.
+0.40::blight :- rainy_summer.
+
+% Hornworms show up; I pick them off unless I'm away.
+0.30::hornworms.
+0.80::pest_damage :- hornworms, vacation.
+0.25::pest_damage :- hornworms, \+ vacation.
+0.05::pest_damage.                        % squirrels, birds, aphids
+
+% ---------------------------------------------------------------- the harvest
+% Each problem has its own chance of ruining most of the crop.
+0.50::crop_loss :- water_stress.
+0.30::crop_loss :- blossom_end_rot.
+0.40::crop_loss :- blossom_drop.
+0.60::crop_loss :- blight.
+0.50::crop_loss :- pest_damage.
+
+good_harvest :- healthy_growth, \+ crop_loss.
+
+0.8::too_many_tomatoes :- good_harvest, rich_soil, spot(full_sun).
+
+% ---------------------------------------------------------------- words
+describe(heat_wave, "there is a heat wave").
+describe(heat_wave, "it gets very hot").
+describe(rainy_summer, "the summer is rainy").
+describe(rainy_summer, "it is a wet summer").
+describe(spot(S), "the plants are in S").
+describe(spot(full_sun), "the plants get full sun").
+describe(spot(part_sun), "the plants get partial sun").
+describe(spot(shade), "the plants are in the shade").
+describe(compost_added, "i add compost").
+describe(compost_added, "i amend the soil").
+describe(rich_soil, "the soil is rich").
+describe(rich_soil, "the soil is good").
+describe(healthy_growth, "the plants grow well").
+describe(healthy_growth, "the plants are healthy").
+describe(vacation, "i go on vacation").
+describe(vacation, "i am away").
+describe(drip_system, "i install a drip system").
+describe(drip_system, "i have automatic watering").
+describe(neighbour_waters, "the neighbour waters the plants").
+describe(watered_while_away, "the plants get watered while i am away").
+describe(water_stress, "the plants are water stressed").
+describe(water_stress, "the plants dry out").
+describe(blossom_end_rot, "the tomatoes get blossom end rot").
+describe(blossom_drop, "the flowers drop").
+describe(blossom_drop, "the blossoms fall off").
+describe(blight, "the plants get blight").
+describe(hornworms, "there are hornworms").
+describe(hornworms, "pests show up").
+describe(pest_damage, "pests damage the plants").
+describe(crop_loss, "the crop is ruined").
+describe(crop_loss, "most of the crop is lost").
+describe(good_harvest, "i get a good harvest").
+describe(good_harvest, "the tomatoes do well").
+describe(too_many_tomatoes, "i have more tomatoes than i can eat").

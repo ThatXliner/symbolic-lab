@@ -1,0 +1,63 @@
+{"id": "genetics-00", "utterance": "erin has the variant?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "genetics-00", "utterance": "how likely is erin to carry the variant", "reading": "gold", "tags": ["casual"]}
+{"id": "genetics-00", "utterance": "what is the probability that erin carries the variant", "reading": "gold", "tags": ["formal"]}
+{"id": "genetics-01", "utterance": "dave affected?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "genetics-01", "utterance": "prob dave shows the trait", "reading": "gold", "tags": ["casual"]}
+{"id": "genetics-01", "utterance": "how likely is it that dave is affected", "reading": "gold", "tags": ["formal"]}
+{"id": "genetics-02", "utterance": "bob got the trait?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "genetics-02", "utterance": "how likely is bob to be afected", "reading": "gold", "tags": ["casual", "typo"]}
+{"id": "genetics-02", "utterance": "what is the probability that bob is affected", "reading": "gold", "tags": ["formal"]}
+{"id": "genetics-03", "utterance": "erin a carrier?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "genetics-03", "utterance": "is erin gonna be a carrier, how likely", "reading": "gold", "tags": ["casual"]}
+{"id": "genetics-03", "utterance": "how probable is it that erin is a carrier", "reading": "gold", "tags": ["formal"]}
+{"id": "genetics-04", "utterance": "carol carrier?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "genetics-04", "utterance": "prob carol is a carrier", "reading": "gold", "tags": ["casual"]}
+{"id": "genetics-04", "utterance": "how likely is carol a carier", "reading": "gold", "tags": ["casual", "typo"]}
+{"id": "genetics-05", "utterance": "frank affected. alice affected?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "genetics-05", "utterance": "frank has the trait, how likely is it alice does too", "reading": "gold", "tags": ["casual"]}
+{"id": "genetics-05", "utterance": "given that frank is affected, what is the probability that alice is affected", "reading": "gold", "tags": ["formal"]}
+{"id": "genetics-06", "utterance": "dave has the variant. is he affected?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "genetics-06", "utterance": "dave carries the variant, how likely is it he actually has the trait", "reading": "gold", "tags": ["casual"]}
+{"id": "genetics-06", "utterance": "if dave has teh variant prob hes affected", "reading": "gold", "tags": ["casual", "typo"]}
+{"id": "genetics-07", "utterance": "alice not a carrier. dave has variant?", "reading": "gold", "tags": ["negation", "terse"]}
+{"id": "genetics-07", "utterance": "alice isnt a carrier, how likely is it dave carries the variant", "reading": "gold", "tags": ["negation", "casual"]}
+{"id": "genetics-07", "utterance": "given that alice is not a carrier, what is the probability that dave carries the variant", "reading": "gold", "tags": ["negation", "formal"]}
+{"id": "genetics-08", "utterance": "carol has the variant. carrier?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "genetics-08", "utterance": "carol carries the variant, how likely is she a carrier", "reading": "gold", "tags": ["casual"]}
+{"id": "genetics-08", "utterance": "given that carol carries the variant, what is the probability that she is a carrier", "reading": "gold", "tags": ["formal"]}
+{"id": "genetics-09", "utterance": "erin affected. dave carrier?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "genetics-09", "utterance": "erin has the trait, how likely is dave a carrier", "reading": "gold", "tags": ["casual"]}
+{"id": "genetics-09", "utterance": "erin is afected so prob dave is a carrer", "reading": "gold", "tags": ["casual", "typo"]}
+{"id": "genetics-10", "utterance": "erin carrier. alice affected?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "genetics-10", "utterance": "erin is a carrier, how likely is it alice has the trait", "reading": "gold", "tags": ["casual"]}
+{"id": "genetics-10", "utterance": "given that erin is a carrier, what is the probability that alice is affected", "reading": "gold", "tags": ["formal"]}
+{"id": "genetics-11", "utterance": "make bob affected, erin affected?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "genetics-11", "utterance": "what if i force bob to have the trait, does erin get it too", "reading": "gold", "tags": ["casual"]}
+{"id": "genetics-11", "utterance": "bob has the trait. erin too?", "reading": "observe", "tags": ["casual", "terse"]}
+{"id": "genetics-12", "utterance": "force carol affected, frank?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "genetics-12", "utterance": "what if we make carol affected, would frank be affected", "reading": "gold", "tags": ["casual"]}
+{"id": "genetics-12", "utterance": "carol is affected, how likely is frank to be", "reading": "observe", "tags": ["casual"]}
+{"id": "genetics-13", "utterance": "make carol affected, alice affected?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "genetics-13", "utterance": "what if i give carol the trait, does alice have it", "reading": "gold", "tags": ["casual"]}
+{"id": "genetics-13", "utterance": "carol affected, alice too?", "reading": "observe", "tags": ["casual", "terse"]}
+{"id": "genetics-14", "utterance": "make frank a carrier, erin affected?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "genetics-14", "utterance": "what if i turn frank into a carrier, is erin affected", "reading": "gold", "tags": ["casual"]}
+{"id": "genetics-14", "utterance": "frank is a carrier. erin affected?", "reading": "observe", "tags": ["casual", "terse"]}
+{"id": "genetics-15", "utterance": "remove alice's variant, bob carrier?", "reading": "gold", "tags": ["negation", "casual", "terse"]}
+{"id": "genetics-15", "utterance": "what if i make sure alice doesnt carry the variant, is bob a carrier", "reading": "gold", "tags": ["negation", "casual"]}
+{"id": "genetics-15", "utterance": "alice doesnt have the variant. bob carrier?", "reading": "observe", "tags": ["negation", "terse"]}
+{"id": "genetics-16", "utterance": "carol not a carrier. who has the variant", "reading": "gold", "tags": ["question-word", "negation", "terse"]}
+{"id": "genetics-16", "utterance": "carol isnt a carrier, who probably carries the variant", "reading": "gold", "tags": ["question-word", "negation", "casual"]}
+{"id": "genetics-16", "utterance": "given that carol is not a carrier, which person is likely to carry the variant", "reading": "gold", "tags": ["question-word", "negation", "formal"]}
+{"id": "genetics-17", "utterance": "dave carrier. who has the variant", "reading": "gold", "tags": ["question-word", "terse"]}
+{"id": "genetics-17", "utterance": "dave is a carrier so who else carries the variant", "reading": "gold", "tags": ["question-word", "casual"]}
+{"id": "genetics-17", "utterance": "if dave is a carrier, who is likely to have the variant", "reading": "gold", "tags": ["question-word"]}
+{"id": "genetics-18", "utterance": "bob affected. who has variant", "reading": "gold", "tags": ["question-word", "terse"]}
+{"id": "genetics-18", "utterance": "bob has the trait, who carries the variant", "reading": "gold", "tags": ["question-word", "casual"]}
+{"id": "genetics-18", "utterance": "given that bob is affected, which person is likely to carry the variant", "reading": "gold", "tags": ["question-word", "formal"]}
+{"id": "genetics-19", "utterance": "why would erin have the variant if alice is affected", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "genetics-19", "utterance": "alice is afected, y does erin carry the variant", "reading": "gold", "tags": ["casual", "question-word", "typo"]}
+{"id": "genetics-19", "utterance": "explain why erin is likely to carry the variant given that alice is affected", "reading": "gold", "tags": ["formal"]}
+{"id": "genetics-20", "utterance": "why would erin be affected if bob has the variant", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "genetics-20", "utterance": "bob carries the variant, why is erin likely affected", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "genetics-20", "utterance": "why is erin likely to be affected given that bob carries the variant", "reading": "gold", "tags": ["formal"]}

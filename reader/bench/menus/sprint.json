@@ -1,0 +1,151 @@
+[
+ {
+  "id": "sprint-00",
+  "world": "sprint",
+  "kind": "prob",
+  "gold": "P(work_behind)"
+ },
+ {
+  "id": "sprint-01",
+  "world": "sprint",
+  "kind": "prob",
+  "gold": "P(shipped)"
+ },
+ {
+  "id": "sprint-02",
+  "world": "sprint",
+  "kind": "prob",
+  "gold": "P(engineer_sick)"
+ },
+ {
+  "id": "sprint-03",
+  "world": "sprint",
+  "kind": "prob",
+  "gold": "P(descoped)"
+ },
+ {
+  "id": "sprint-04",
+  "world": "sprint",
+  "kind": "prob",
+  "gold": "P(cause(review_delay))"
+ },
+ {
+  "id": "sprint-05",
+  "world": "sprint",
+  "kind": "observe",
+  "gold": "P(work_behind | slipped)"
+ },
+ {
+  "id": "sprint-06",
+  "world": "sprint",
+  "kind": "observe",
+  "gold": "P(cause(engineer_sick) | not review_delay)"
+ },
+ {
+  "id": "sprint-07",
+  "world": "sprint",
+  "kind": "observe",
+  "gold": "P(work_behind | vague_spec)"
+ },
+ {
+  "id": "sprint-08",
+  "world": "sprint",
+  "kind": "observe",
+  "gold": "P(cause(review_delay) | shipped)"
+ },
+ {
+  "id": "sprint-09",
+  "world": "sprint",
+  "kind": "observe",
+  "gold": "P(flaky_tests | cause(prod_incident))"
+ },
+ {
+  "id": "sprint-10",
+  "world": "sprint",
+  "kind": "observe",
+  "gold": "P(vague_spec | review_delay)"
+ },
+ {
+  "id": "sprint-11",
+  "world": "sprint",
+  "kind": "do",
+  "gold": "P(cause(prod_incident) | do(cause(engineer_sick)))",
+  "observe_form": "P(cause(prod_incident) | cause(engineer_sick))"
+ },
+ {
+  "id": "sprint-12",
+  "world": "sprint",
+  "kind": "do",
+  "gold": "P(descoped | do(cause(prod_incident)))",
+  "observe_form": "P(descoped | cause(prod_incident))"
+ },
+ {
+  "id": "sprint-13",
+  "world": "sprint",
+  "kind": "do",
+  "gold": "P(cause(engineer_sick) | do(shipped))",
+  "observe_form": "P(cause(engineer_sick) | shipped)"
+ },
+ {
+  "id": "sprint-14",
+  "world": "sprint",
+  "kind": "do",
+  "gold": "P(ci_blocked | do(descoped))",
+  "observe_form": "P(ci_blocked | descoped)"
+ },
+ {
+  "id": "sprint-15",
+  "world": "sprint",
+  "kind": "do",
+  "gold": "P(scope_creep | do(cause(scope_creep)))",
+  "observe_form": "P(scope_creep | cause(scope_creep))"
+ },
+ {
+  "id": "sprint-16",
+  "world": "sprint",
+  "kind": "cf",
+  "gold": "P(work_behind @ not scope_creep | work_behind, scope_creep)"
+ },
+ {
+  "id": "sprint-17",
+  "world": "sprint",
+  "kind": "cf",
+  "gold": "P(scope_creep @ not vague_spec | scope_creep, vague_spec)"
+ },
+ {
+  "id": "sprint-18",
+  "world": "sprint",
+  "kind": "cf",
+  "gold": "P(cause(scope_creep) @ not vague_spec | cause(scope_creep), vague_spec)"
+ },
+ {
+  "id": "sprint-19",
+  "world": "sprint",
+  "kind": "distribution",
+  "gold": "P(cause(X) | flaky_tests)"
+ },
+ {
+  "id": "sprint-20",
+  "world": "sprint",
+  "kind": "distribution",
+  "gold": "P(cause(X) | quarantined_flaky_tests)"
+ },
+ {
+  "id": "sprint-21",
+  "world": "sprint",
+  "kind": "distribution",
+  "gold": "P(cause(X) | work_behind)"
+ },
+ {
+  "id": "sprint-22",
+  "world": "sprint",
+  "kind": "why",
+  "gold": "why P(shipped | ci_blocked)"
+ },
+ {
+  "id": "sprint-23",
+  "world": "sprint",
+  "kind": "why",
+  "gold": "why P(scope_creep | engineer_sick)"
+ }
+]

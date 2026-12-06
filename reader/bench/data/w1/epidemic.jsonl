@@ -1,0 +1,72 @@
+{"id": "epidemic-00", "utterance": "How likely is it that Cara recovers on day 3?", "reading": "gold", "tags": []}
+{"id": "epidemic-00", "utterance": "What are the odds Cara gets better on the third day?", "reading": "gold", "tags": ["synonym"]}
+{"id": "epidemic-00", "utterance": "What is the probability that Cara recovers on day 3?", "reading": "gold", "tags": ["formal"]}
+{"id": "epidemic-01", "utterance": "Is Bob contagious on day 3?", "reading": "gold", "tags": []}
+{"id": "epidemic-01", "utterance": "How likely is it that Bob can still pass it on during day three?", "reading": "gold", "tags": ["synonym"]}
+{"id": "epidemic-01", "utterance": "chance bob is contagous on day 3?", "reading": "gold", "tags": ["typo", "casual"]}
+{"id": "epidemic-02", "utterance": "How likely is it that Eli recovers on day 5?", "reading": "gold", "tags": []}
+{"id": "epidemic-02", "utterance": "Eli recovering on day 5?", "reading": "gold", "tags": ["terse"]}
+{"id": "epidemic-02", "utterance": "What are the chances Eli gets over it on the fifth day?", "reading": "gold", "tags": ["synonym"]}
+{"id": "epidemic-03", "utterance": "Is Eli infected on day 0?", "reading": "gold", "tags": []}
+{"id": "epidemic-03", "utterance": "How likely is it that Eli already has it at the very start?", "reading": "gold", "tags": ["synonym"]}
+{"id": "epidemic-03", "utterance": "What is the probability that Eli is infected on day zero?", "reading": "gold", "tags": ["formal"]}
+{"id": "epidemic-04", "utterance": "How likely is Eli to be contagious on day 1?", "reading": "gold", "tags": []}
+{"id": "epidemic-04", "utterance": "will eli be spreading it on day one?", "reading": "gold", "tags": ["casual"]}
+{"id": "epidemic-04", "utterance": "Eli infectious day 1?", "reading": "gold", "tags": ["terse"]}
+{"id": "epidemic-05", "utterance": "If Fay is contagious on day 1, how likely is Bob to be contagious on day 4?", "reading": "gold", "tags": []}
+{"id": "epidemic-05", "utterance": "Fay was infectious on day one. Is Bob infectious on day four?", "reading": "gold", "tags": ["statement-first"]}
+{"id": "epidemic-05", "utterance": "Given that Fay is infectious on day 1, what is the probability that Bob is infectious on day 4?", "reading": "gold", "tags": ["formal"]}
+{"id": "epidemic-06", "utterance": "If Bob recovers on day 5, how likely is it that Fay had recovered by day 1?", "reading": "gold", "tags": []}
+{"id": "epidemic-06", "utterance": "Bob got better on day five. Had Fay already gotten over it by day one?", "reading": "gold", "tags": ["statement-first", "synonym"]}
+{"id": "epidemic-06", "utterance": "bob recovers day 5, was fay already recoverd by day 1?", "reading": "gold", "tags": ["typo", "casual"]}
+{"id": "epidemic-07", "utterance": "If the vaccine takes for Alex, how likely is it that Eli has recovered by day 6?", "reading": "gold", "tags": []}
+{"id": "epidemic-07", "utterance": "Alex's vaccine worked. Is Eli over it by day six?", "reading": "gold", "tags": ["statement-first", "synonym"]}
+{"id": "epidemic-07", "utterance": "Given that the vaccine takes in Alex, what is the probability that Eli has recovered by day 6?", "reading": "gold", "tags": ["formal"]}
+{"id": "epidemic-08", "utterance": "If Bob is patient zero, how likely is it that Cara is infected by day 5?", "reading": "gold", "tags": []}
+{"id": "epidemic-08", "utterance": "Bob started the outbreak. Has Cara caught it by day five?", "reading": "gold", "tags": ["statement-first", "synonym"]}
+{"id": "epidemic-08", "utterance": "Cara infected by day 5, given Bob was patient zero?", "reading": "gold", "tags": ["terse"]}
+{"id": "epidemic-09", "utterance": "If Dana has recovered by day 1, how likely is it that Cara is infected by day 2?", "reading": "gold", "tags": []}
+{"id": "epidemic-09", "utterance": "Dana had recovered by day one. Has Cara caught it by day two?", "reading": "gold", "tags": ["statement-first"]}
+{"id": "epidemic-09", "utterance": "Given that Dana has recovered by day 1, what is the probability that Cara is infected by day 2?", "reading": "gold", "tags": ["formal"]}
+{"id": "epidemic-10", "utterance": "If Fay recovers on day 3, how likely is Bob to be infected by day 6?", "reading": "gold", "tags": []}
+{"id": "epidemic-10", "utterance": "Fay got better on the third day. What are the odds Bob gets sick by day six?", "reading": "gold", "tags": ["synonym"]}
+{"id": "epidemic-10", "utterance": "fay recovers on day 3, does bob end up catching it by day 6?", "reading": "gold", "tags": ["casual"]}
+{"id": "epidemic-11", "utterance": "Suppose we make Bob recover on day 6. Has Dana recovered by day 2?", "reading": "gold", "tags": []}
+{"id": "epidemic-11", "utterance": "If Bob's recovery on day 6 were forced, what is the probability that Dana has recovered by day 2?", "reading": "gold", "tags": ["formal"]}
+{"id": "epidemic-11", "utterance": "Given that Bob recovers on day 6, how likely is it Dana had recovered by day 2?", "reading": "observe", "tags": []}
+{"id": "epidemic-12", "utterance": "What if we make sure Dana is protected, will Fay be infected by day 3?", "reading": "gold", "tags": []}
+{"id": "epidemic-12", "utterance": "Suppose Dana is guaranteed immunity from the vaccine. How likely is Fay to catch it by day three?", "reading": "gold", "tags": ["synonym"]}
+{"id": "epidemic-12", "utterance": "Dana is protected by the vaccine. Is Fay infected by day 3?", "reading": "observe", "tags": ["statement-first"]}
+{"id": "epidemic-13", "utterance": "What if we vaccinate Dana, how likely is it that Eli recovers on day 6?", "reading": "gold", "tags": []}
+{"id": "epidemic-13", "utterance": "Suppose Dana is given the vaccine. What is the probability that Eli recovers on day 6?", "reading": "gold", "tags": ["formal"]}
+{"id": "epidemic-13", "utterance": "Knowing that Dana was vaccinated, how likely is Eli to recover on day 6?", "reading": "observe", "tags": []}
+{"id": "epidemic-14", "utterance": "Suppose we ensure Fay is not patient zero. How likely is Alex to be contagious on day 6?", "reading": "gold", "tags": ["negation"]}
+{"id": "epidemic-14", "utterance": "If we rule out Fay starting the outbreak by intervention, will Alex still be spreading it on day six?", "reading": "gold", "tags": ["negation", "synonym"]}
+{"id": "epidemic-14", "utterance": "Given that Fay isn't patient zero, how likely is Alex to be infectious on day 6?", "reading": "observe", "tags": ["negation"]}
+{"id": "epidemic-15", "utterance": "What if we infect Fay by day 3, will Cara be infected by day 3?", "reading": "gold", "tags": []}
+{"id": "epidemic-15", "utterance": "Suppose Fay is forced to be infected by day 3. What is the probability that Cara is infected by day 3?", "reading": "gold", "tags": ["formal"]}
+{"id": "epidemic-15", "utterance": "Fay has caught it by day 3. Has Cara?", "reading": "observe", "tags": ["statement-first"]}
+{"id": "epidemic-16", "utterance": "Cara recovered on day 1 and Bob was contagious on day 4. Would Bob have been contagious on day 4 if Cara hadn't recovered on day 1?", "reading": "gold", "tags": ["statement-first"]}
+{"id": "epidemic-16", "utterance": "Given that Cara recovers on day 1 and Bob is infectious on day 4, would Bob have been infectious on day 4 had Cara not recovered on day 1?", "reading": "gold", "tags": ["formal"]}
+{"id": "epidemic-16", "utterance": "Cara got better on day one, and Bob was still spreading it on day four. Had Cara not gotten better then, would Bob still have been spreading it?", "reading": "gold", "tags": ["synonym"]}
+{"id": "epidemic-17", "utterance": "Cara was contagious on day 3 and had recovered by day 5. Would she have recovered by day 5 if she hadn't been contagious on day 3?", "reading": "gold", "tags": ["statement-first"]}
+{"id": "epidemic-17", "utterance": "Given that Cara is infectious on day 3 and recovered by day 5, would she have been recovered by day 5 had she not been infectious on day 3?", "reading": "gold", "tags": ["formal"]}
+{"id": "epidemic-17", "utterance": "cara was contagious day 3 n recovered by day 5. if she wasnt contagious day 3 wouldve she been recovered by 5?", "reading": "gold", "tags": ["typo", "casual"]}
+{"id": "epidemic-18", "utterance": "Cara was contagious on day 1 and Dana was infected by day 4. Would Dana have been infected if Cara hadn't been contagious on day 1?", "reading": "gold", "tags": ["statement-first"]}
+{"id": "epidemic-18", "utterance": "Cara could spread it on day one and Dana got sick by day four. If only Cara hadn't been contagious then, would Dana still have gotten sick by day 4?", "reading": "gold", "tags": ["synonym"]}
+{"id": "epidemic-18", "utterance": "Given that Cara is infectious on day 1 and Dana is infected by day 4, would Dana have been infected by day 4 had Cara not been infectious on day 1?", "reading": "gold", "tags": ["formal"]}
+{"id": "epidemic-19", "utterance": "If Fay doesn't recover on day 6, who was patient zero?", "reading": "gold", "tags": ["question-word", "negation"]}
+{"id": "epidemic-19", "utterance": "Fay didn't get better on day six. Who started the outbreak?", "reading": "gold", "tags": ["question-word", "negation", "synonym"]}
+{"id": "epidemic-19", "utterance": "Given that Fay does not recover on day 6, which person is most likely patient zero?", "reading": "gold", "tags": ["question-word", "negation", "formal"]}
+{"id": "epidemic-20", "utterance": "If Cara has recovered by day 1, who is protected by the vaccine?", "reading": "gold", "tags": ["question-word"]}
+{"id": "epidemic-20", "utterance": "Cara had already recovered by day one. Which people are protected?", "reading": "gold", "tags": ["question-word", "statement-first"]}
+{"id": "epidemic-20", "utterance": "cara's recovered by day 1, so who's immune from the vaccine?", "reading": "gold", "tags": ["question-word", "casual"]}
+{"id": "epidemic-21", "utterance": "If Fay doesn't recover on day 4, who got vaccinated?", "reading": "gold", "tags": ["question-word", "negation"]}
+{"id": "epidemic-21", "utterance": "Fay didn't get better on the fourth day. Which of the friends got the shot?", "reading": "gold", "tags": ["question-word", "negation", "synonym"]}
+{"id": "epidemic-21", "utterance": "fay doesnt recover on day 4, who got vacinated?", "reading": "gold", "tags": ["question-word", "negation", "typo"]}
+{"id": "epidemic-22", "utterance": "Why would Bob recover on day 3 if Cara was infected on day 0?", "reading": "gold", "tags": ["question-word"]}
+{"id": "epidemic-22", "utterance": "Cara had it on day zero. Explain the chance that Bob recovers on day 3.", "reading": "gold", "tags": ["question-word", "statement-first"]}
+{"id": "epidemic-22", "utterance": "If Cara already had it on day zero, why might Bob get better on day three?", "reading": "gold", "tags": ["question-word", "synonym"]}
+{"id": "epidemic-23", "utterance": "Why would Alex be protected if Fay isn't vaccinated?", "reading": "gold", "tags": ["question-word", "negation"]}
+{"id": "epidemic-23", "utterance": "Fay didn't get the vaccine. Explain how likely Alex is to be protected.", "reading": "gold", "tags": ["question-word", "negation"]}
+{"id": "epidemic-23", "utterance": "Given that Fay is not vaccinated, explain the probability that Alex is protected.", "reading": "gold", "tags": ["question-word", "negation", "formal"]}

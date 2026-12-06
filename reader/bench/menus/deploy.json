@@ -1,0 +1,133 @@
+[
+ {
+  "id": "deploy-00",
+  "world": "deploy",
+  "kind": "prob",
+  "gold": "P(rollback_fails)"
+ },
+ {
+  "id": "deploy-01",
+  "world": "deploy",
+  "kind": "prob",
+  "gold": "P(long_outage)"
+ },
+ {
+  "id": "deploy-02",
+  "world": "deploy",
+  "kind": "prob",
+  "gold": "P(friday_deploy)"
+ },
+ {
+  "id": "deploy-03",
+  "world": "deploy",
+  "kind": "prob",
+  "gold": "P(skip_friday_deploy)"
+ },
+ {
+  "id": "deploy-04",
+  "world": "deploy",
+  "kind": "prob",
+  "gold": "P(has_migration)"
+ },
+ {
+  "id": "deploy-05",
+  "world": "deploy",
+  "kind": "observe",
+  "gold": "P(tests_flaky | skip_friday_deploy)"
+ },
+ {
+  "id": "deploy-06",
+  "world": "deploy",
+  "kind": "observe",
+  "gold": "P(bug_slips_through | reviewer_tired)"
+ },
+ {
+  "id": "deploy-07",
+  "world": "deploy",
+  "kind": "observe",
+  "gold": "P(bug_slips_through | not weekend_ruined)"
+ },
+ {
+  "id": "deploy-08",
+  "world": "deploy",
+  "kind": "observe",
+  "gold": "P(bug_slips_through | has_migration)"
+ },
+ {
+  "id": "deploy-09",
+  "world": "deploy",
+  "kind": "observe",
+  "gold": "P(has_migration | tests_flaky)"
+ },
+ {
+  "id": "deploy-10",
+  "world": "deploy",
+  "kind": "observe",
+  "gold": "P(reviewer_tired | not rollback_fails)"
+ },
+ {
+  "id": "deploy-11",
+  "world": "deploy",
+  "kind": "do",
+  "gold": "P(bug_slips_through | do(not weekend_ruined))",
+  "observe_form": "P(bug_slips_through | not weekend_ruined)"
+ },
+ {
+  "id": "deploy-12",
+  "world": "deploy",
+  "kind": "do",
+  "gold": "P(tests_flaky | do(weekend_ruined))",
+  "observe_form": "P(tests_flaky | weekend_ruined)"
+ },
+ {
+  "id": "deploy-13",
+  "world": "deploy",
+  "kind": "do",
+  "gold": "P(bug_slips_through | do(migration_breaks))",
+  "observe_form": "P(bug_slips_through | migration_breaks)"
+ },
+ {
+  "id": "deploy-14",
+  "world": "deploy",
+  "kind": "do",
+  "gold": "P(weekend_ruined | do(tests_flaky))",
+  "observe_form": "P(weekend_ruined | tests_flaky)"
+ },
+ {
+  "id": "deploy-15",
+  "world": "deploy",
+  "kind": "do",
+  "gold": "P(pager_goes_off | do(friday_deploy))",
+  "observe_form": "P(pager_goes_off | friday_deploy)"
+ },
+ {
+  "id": "deploy-16",
+  "world": "deploy",
+  "kind": "cf",
+  "gold": "P(weekend_ruined @ not long_outage | weekend_ruined, long_outage)"
+ },
+ {
+  "id": "deploy-17",
+  "world": "deploy",
+  "kind": "cf",
+  "gold": "P(skip_friday_deploy @ not tests_flaky | skip_friday_deploy, tests_flaky)"
+ },
+ {
+  "id": "deploy-18",
+  "world": "deploy",
+  "kind": "cf",
+  "gold": "P(incident @ not tests_flaky | incident, tests_flaky)"
+ },
+ {
+  "id": "deploy-19",
+  "world": "deploy",
+  "kind": "why",
+  "gold": "why P(rollback_fails | not friday_deploy)"
+ },
+ {
+  "id": "deploy-20",
+  "world": "deploy",
+  "kind": "why",
+  "gold": "why P(long_outage | incident)"
+ }
+]

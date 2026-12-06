@@ -1,0 +1,151 @@
+[
+ {
+  "id": "alarm-00",
+  "world": "alarm",
+  "kind": "prob",
+  "gold": "P(calls(mary))"
+ },
+ {
+  "id": "alarm-01",
+  "world": "alarm",
+  "kind": "prob",
+  "gold": "P(calls(john))"
+ },
+ {
+  "id": "alarm-02",
+  "world": "alarm",
+  "kind": "prob",
+  "gold": "P(alarm)"
+ },
+ {
+  "id": "alarm-03",
+  "world": "alarm",
+  "kind": "prob",
+  "gold": "P(earthquake)"
+ },
+ {
+  "id": "alarm-04",
+  "world": "alarm",
+  "kind": "prob",
+  "gold": "P(burglary)"
+ },
+ {
+  "id": "alarm-05",
+  "world": "alarm",
+  "kind": "observe",
+  "gold": "P(earthquake | alarm)"
+ },
+ {
+  "id": "alarm-06",
+  "world": "alarm",
+  "kind": "observe",
+  "gold": "P(burglary | calls(john))"
+ },
+ {
+  "id": "alarm-07",
+  "world": "alarm",
+  "kind": "observe",
+  "gold": "P(alarm | burglary)"
+ },
+ {
+  "id": "alarm-08",
+  "world": "alarm",
+  "kind": "observe",
+  "gold": "P(burglary | earthquake)"
+ },
+ {
+  "id": "alarm-09",
+  "world": "alarm",
+  "kind": "observe",
+  "gold": "P(earthquake | not calls(mary))"
+ },
+ {
+  "id": "alarm-10",
+  "world": "alarm",
+  "kind": "observe",
+  "gold": "P(alarm | earthquake)"
+ },
+ {
+  "id": "alarm-11",
+  "world": "alarm",
+  "kind": "do",
+  "gold": "P(calls(mary) | do(earthquake))",
+  "observe_form": "P(calls(mary) | earthquake)"
+ },
+ {
+  "id": "alarm-12",
+  "world": "alarm",
+  "kind": "do",
+  "gold": "P(calls(john) | do(calls(mary)))",
+  "observe_form": "P(calls(john) | calls(mary))"
+ },
+ {
+  "id": "alarm-13",
+  "world": "alarm",
+  "kind": "do",
+  "gold": "P(calls(mary) | do(burglary))",
+  "observe_form": "P(calls(mary) | burglary)"
+ },
+ {
+  "id": "alarm-14",
+  "world": "alarm",
+  "kind": "do",
+  "gold": "P(calls(mary) | do(not alarm))",
+  "observe_form": "P(calls(mary) | not alarm)"
+ },
+ {
+  "id": "alarm-15",
+  "world": "alarm",
+  "kind": "do",
+  "gold": "P(calls(john) | do(earthquake))",
+  "observe_form": "P(calls(john) | earthquake)"
+ },
+ {
+  "id": "alarm-16",
+  "world": "alarm",
+  "kind": "cf",
+  "gold": "P(alarm @ not burglary | alarm, burglary)"
+ },
+ {
+  "id": "alarm-17",
+  "world": "alarm",
+  "kind": "cf",
+  "gold": "P(calls(john) @ not earthquake | calls(john), earthquake)"
+ },
+ {
+  "id": "alarm-18",
+  "world": "alarm",
+  "kind": "cf",
+  "gold": "P(alarm @ not earthquake | alarm, earthquake)"
+ },
+ {
+  "id": "alarm-19",
+  "world": "alarm",
+  "kind": "distribution",
+  "gold": "P(calls(X) | earthquake)"
+ },
+ {
+  "id": "alarm-20",
+  "world": "alarm",
+  "kind": "distribution",
+  "gold": "P(calls(X) | alarm)"
+ },
+ {
+  "id": "alarm-21",
+  "world": "alarm",
+  "kind": "distribution",
+  "gold": "P(calls(X) | not earthquake)"
+ },
+ {
+  "id": "alarm-22",
+  "world": "alarm",
+  "kind": "why",
+  "gold": "why P(earthquake | calls(john))"
+ },
+ {
+  "id": "alarm-23",
+  "world": "alarm",
+  "kind": "why",
+  "gold": "why P(calls(john) | burglary)"
+ }
+]

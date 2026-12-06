@@ -1,0 +1,60 @@
+{"id": "sprinkler-00", "utterance": "The timer for the garden sprinkler might have kicked in this morning. How likely is it that the sprinkler is on?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "sprinkler-00", "utterance": "sprinkler on? prob", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "sprinkler-00", "utterance": "What is the probability the sprinkler runs today?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "sprinkler-01", "utterance": "I have not been out in the yard yet today. How likely is it that the grass is wet?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "sprinkler-01", "utterance": "grass wet prob?", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "sprinkler-01", "utterance": "What are the odds the lawn is damp at the moment?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "sprinkler-02", "utterance": "The sky looks uncertain this morning. How likely is it that it is cloudy?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "sprinkler-02", "utterance": "cloudy out? prob", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "sprinkler-02", "utterance": "What is the probability the sky is overcast today?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "sprinkler-03", "utterance": "It might pour later on. How likely is rain today?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "sprinkler-03", "utterance": "chance it rains? prob", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "sprinkler-03", "utterance": "What is the probability of showers, that is to say rain, on this day?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "sprinkler-04", "utterance": "The sky is overcast. Given that, how likely is it to rain?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "sprinkler-04", "utterance": "if its cloudy, prob it rains?", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "sprinkler-04", "utterance": "Knowing the sky is grey and covered, what is the chance of rain?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "sprinkler-05", "utterance": "The grass is not wet. Given that, how likely is it that the sky is cloudy?", "reading": "gold", "tags": ["negation", "statement-first", "question-word"]}
+{"id": "sprinkler-05", "utterance": "grass isnt wet, prob its cloudy?", "reading": "gold", "tags": ["negation", "casual", "question-word"]}
+{"id": "sprinkler-05", "utterance": "If the lawn is dry, what are the odds the sky is overcast?", "reading": "gold", "tags": ["negation", "synonym", "question-word"]}
+{"id": "sprinkler-06", "utterance": "The sprinkler is on. Given that, how likely is it cloudy?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "sprinkler-06", "utterance": "sprinklers running, prob cloudy?", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "sprinkler-06", "utterance": "Knowing the sprinkler is running, what are the odds the sky is overcast?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "sprinkler-07", "utterance": "The grass is wet. Given that, how likely is the sprinkler on?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "sprinkler-07", "utterance": "grass wet, prob the sprinkler's on?", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "sprinkler-07", "utterance": "Knowing the lawn is damp, what are the chances the sprinkler ran?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "sprinkler-08", "utterance": "It is not cloudy today. Given that, how likely is the sprinkler on?", "reading": "gold", "tags": ["negation", "statement-first", "question-word"]}
+{"id": "sprinkler-08", "utterance": "not cloudy, prob sprinklers on?", "reading": "gold", "tags": ["negation", "casual", "terse", "question-word"]}
+{"id": "sprinkler-08", "utterance": "If the sky is clear, what are the odds the sprinkler is running?", "reading": "gold", "tags": ["negation", "synonym", "question-word"]}
+{"id": "sprinkler-09", "utterance": "It is cloudy. Given that, how likely is the grass to be wet?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "sprinkler-09", "utterance": "cloudy, prob grass is wet?", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "sprinkler-09", "utterance": "Knowing the sky is overcast, what are the chances the lawn is damp?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "sprinkler-10", "utterance": "Suppose I switch the sprinkler on myself. How likely is it to rain?", "reading": "gold", "tags": ["formal", "question-word"]}
+{"id": "sprinkler-10", "utterance": "The sprinkler is on. Given that, how likely is it to rain?", "reading": "observe", "tags": ["statement-first", "question-word"]}
+{"id": "sprinkler-10", "utterance": "If I turn the sprinkler on, will it rain?", "reading": "both", "tags": ["synonym", "question-word"]}
+{"id": "sprinkler-11", "utterance": "Suppose I make the sprinkler run. How likely is the sky to be cloudy?", "reading": "gold", "tags": ["formal", "question-word"]}
+{"id": "sprinkler-11", "utterance": "The sprinkler is running. Given that, how likely is the sky cloudy?", "reading": "observe", "tags": ["statement-first", "question-word"]}
+{"id": "sprinkler-11", "utterance": "what if i turn the sprinkler on, is it cloudy prob?", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "sprinkler-12", "utterance": "Suppose I wet the grass myself. How likely is it that the sky is cloudy?", "reading": "gold", "tags": ["formal", "question-word"]}
+{"id": "sprinkler-12", "utterance": "The grass is wet. Given that, how likely is it that the sky is cloudy?", "reading": "observe", "tags": ["statement-first", "question-word"]}
+{"id": "sprinkler-12", "utterance": "if i hose the lawn down, is it cloudy prob", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "sprinkler-13", "utterance": "Suppose I somehow make it rain. How likely is the sprinkler to be on?", "reading": "gold", "tags": ["formal", "question-word"]}
+{"id": "sprinkler-13", "utterance": "It rains. Given that, how likely is the sprinkler on?", "reading": "observe", "tags": ["statement-first", "question-word"]}
+{"id": "sprinkler-13", "utterance": "if i make it rain, prob sprinklers on?", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "sprinkler-14", "utterance": "Suppose I make it rain. How likely is the grass to be wet?", "reading": "gold", "tags": ["formal", "question-word"]}
+{"id": "sprinkler-14", "utterance": "It is raining. Given that, how likely is the grass wet?", "reading": "observe", "tags": ["statement-first", "question-word"]}
+{"id": "sprinkler-14", "utterance": "what if i make it rain, grass wet prob?", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "sprinkler-15", "utterance": "It rained today, and the sky was cloudy. Had the sky not been cloudy, would it still have rained?", "reading": "gold", "tags": ["negation", "statement-first", "verbose"]}
+{"id": "sprinkler-15", "utterance": "rained and it was cloudy. if it hadnt been cloudy would it still have rained?", "reading": "gold", "tags": ["negation", "casual", "typo"]}
+{"id": "sprinkler-15", "utterance": "The rain came in under an overcast sky. Had the sky been clear instead, would the rain still have come?", "reading": "gold", "tags": ["negation", "synonym", "verbose"]}
+{"id": "sprinkler-16", "utterance": "The grass is wet, and the sky is overcast. Had the sky not been overcast, would the grass still be wet?", "reading": "gold", "tags": ["negation", "statement-first", "verbose"]}
+{"id": "sprinkler-16", "utterance": "grass wet n its cloudy. if it wasnt cloudy would the grass still be wet?", "reading": "gold", "tags": ["negation", "casual", "typo"]}
+{"id": "sprinkler-16", "utterance": "The lawn is damp under cloud cover. Had there been no cloud cover, would the lawn still have been damp?", "reading": "gold", "tags": ["negation", "synonym", "verbose"]}
+{"id": "sprinkler-17", "utterance": "The grass is wet, and the sprinkler was on. Had the sprinkler been off, would the grass still be wet?", "reading": "gold", "tags": ["negation", "statement-first", "verbose"]}
+{"id": "sprinkler-17", "utterance": "grass wet and sprinkler was on. if sprinkler was off would grass still be wet?", "reading": "gold", "tags": ["negation", "casual", "terse"]}
+{"id": "sprinkler-17", "utterance": "The lawn got soaked while the sprinkler ran. Had the sprinkler not been running, would the lawn still be soaked?", "reading": "gold", "tags": ["negation", "synonym", "verbose"]}
+{"id": "sprinkler-18", "utterance": "The grass is wet. Why would it be raining?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "sprinkler-18", "utterance": "why would it rain if the grass is wet", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "sprinkler-18", "utterance": "Explain why wet grass would point to rain.", "reading": "gold", "tags": ["formal", "synonym"]}
+{"id": "sprinkler-19", "utterance": "It is raining. Why would the sky be cloudy?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "sprinkler-19", "utterance": "why would it be cloudy if its raining", "reading": "gold", "tags": ["casual", "typo", "question-word"]}
+{"id": "sprinkler-19", "utterance": "Explain why rain would make the sky overcast.", "reading": "gold", "tags": ["formal", "synonym"]}

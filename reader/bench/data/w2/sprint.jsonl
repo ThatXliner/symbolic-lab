@@ -1,0 +1,72 @@
+{"id": "sprint-00", "utterance": "work falling behind?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sprint-00", "utterance": "how likely is it we fall behind on the work", "reading": "gold", "tags": ["casual"]}
+{"id": "sprint-00", "utterance": "what is the probability that the work falls behind schedule", "reading": "gold", "tags": ["formal"]}
+{"id": "sprint-01", "utterance": "ship by end of sprint?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sprint-01", "utterance": "prob we make the deadline", "reading": "gold", "tags": ["casual"]}
+{"id": "sprint-01", "utterance": "how likely is it that we ship the feature", "reading": "gold", "tags": ["formal"]}
+{"id": "sprint-02", "utterance": "key engineer out sick?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sprint-02", "utterance": "how likely is it our main dev calls in sick", "reading": "gold", "tags": ["casual"]}
+{"id": "sprint-02", "utterance": "prob the key enginer gets sick", "reading": "gold", "tags": ["casual", "typo"]}
+{"id": "sprint-03", "utterance": "descoped?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sprint-03", "utterance": "how likely is it we cut scope", "reading": "gold", "tags": ["casual"]}
+{"id": "sprint-03", "utterance": "what is the probability that the team descopes", "reading": "gold", "tags": ["formal"]}
+{"id": "sprint-04", "utterance": "review delay the cause of trouble?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sprint-04", "utterance": "prob the problem is slow code review", "reading": "gold", "tags": ["casual"]}
+{"id": "sprint-04", "utterance": "how likely is it that code review delay is the cause", "reading": "gold", "tags": ["formal"]}
+{"id": "sprint-05", "utterance": "we slipped. behind on work?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sprint-05", "utterance": "the feature slipped, how likely is it we were behind on the work", "reading": "gold", "tags": ["casual"]}
+{"id": "sprint-05", "utterance": "given that the feature slips, what is the probability that the work is behind", "reading": "gold", "tags": ["formal"]}
+{"id": "sprint-06", "utterance": "no review delay. engineer sick as the cause?", "reading": "gold", "tags": ["negation", "terse"]}
+{"id": "sprint-06", "utterance": "code review wasnt delayed, how likely is it the trouble was the engineer being sick", "reading": "gold", "tags": ["negation", "casual"]}
+{"id": "sprint-06", "utterance": "given that code review is not delayed, what is the probability that the cause is the engineer being sick", "reading": "gold", "tags": ["negation", "formal"]}
+{"id": "sprint-07", "utterance": "spec vague. work behind?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sprint-07", "utterance": "requirements are unclear, how likely is it we fall behind", "reading": "gold", "tags": ["casual"]}
+{"id": "sprint-07", "utterance": "vauge spec, prob work is behind", "reading": "gold", "tags": ["casual", "typo"]}
+{"id": "sprint-08", "utterance": "shipped. cause was review delay?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sprint-08", "utterance": "we shipped it, how likely is it review delay was the problem", "reading": "gold", "tags": ["casual"]}
+{"id": "sprint-08", "utterance": "given that we ship the feature, what is the probability that review delay is the cause", "reading": "gold", "tags": ["formal"]}
+{"id": "sprint-09", "utterance": "prod incident was the cause. tests flaky?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sprint-09", "utterance": "the trouble was a production incident, how likely are the tests flaky", "reading": "gold", "tags": ["casual"]}
+{"id": "sprint-09", "utterance": "prod incidnt caused it, prob flaky tests", "reading": "gold", "tags": ["casual", "typo"]}
+{"id": "sprint-10", "utterance": "review delayed. spec vague?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sprint-10", "utterance": "reviews are slow, how likely is it the spec is vague", "reading": "gold", "tags": ["casual"]}
+{"id": "sprint-10", "utterance": "given that code review is delayed, what is the probability that the spec is vague", "reading": "gold", "tags": ["formal"]}
+{"id": "sprint-11", "utterance": "make engineer sick the cause, prod incident cause?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sprint-11", "utterance": "what if i make a sick engineer be the cause of trouble, is a prod incident the cause too", "reading": "gold", "tags": ["casual"]}
+{"id": "sprint-11", "utterance": "engineer sick was the cause. prod incident?", "reading": "observe", "tags": ["casual", "terse"]}
+{"id": "sprint-12", "utterance": "force prod incident as cause, descoped?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sprint-12", "utterance": "what if i make a production incident the cause, do we cut scope", "reading": "gold", "tags": ["casual"]}
+{"id": "sprint-12", "utterance": "prod incident was the cause. descoped?", "reading": "observe", "tags": ["casual", "terse"]}
+{"id": "sprint-13", "utterance": "force shipping, engineer sick the cause?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sprint-13", "utterance": "if we ship the feature was the engineer being sick the cause", "reading": "both", "tags": ["casual"]}
+{"id": "sprint-13", "utterance": "what if i make sure we ship, is the cause the sick engineer", "reading": "gold", "tags": ["casual"]}
+{"id": "sprint-14", "utterance": "force descoping, ci blocked?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sprint-14", "utterance": "if we cut scope is ci blocked", "reading": "both", "tags": ["casual"]}
+{"id": "sprint-14", "utterance": "what if i make us descope, is the build red", "reading": "gold", "tags": ["casual"]}
+{"id": "sprint-15", "utterance": "force scope creep as the cause, scope creep?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sprint-15", "utterance": "what if i make scope creep the cause of trouble, is there scope creep", "reading": "gold", "tags": ["casual"]}
+{"id": "sprint-15", "utterance": "scope creep caused it. is there scope creep?", "reading": "observe", "tags": ["casual", "terse"]}
+{"id": "sprint-16", "utterance": "the work fell behind and there was scope creep. if there hadnt been scope creep would the work still have fallen behind", "reading": "gold", "tags": ["casual"]}
+{"id": "sprint-16", "utterance": "scope creep + behind schedule. no creep - still behind?", "reading": "gold", "tags": ["terse", "typo"]}
+{"id": "sprint-16", "utterance": "the work fell behind and there was scope creep. had there been no scope creep, would the work have fallen behind", "reading": "gold", "tags": ["formal"]}
+{"id": "sprint-17", "utterance": "there was scope creep and the spec was vague. if the spec hadnt been vague would there still have been scope creep", "reading": "gold", "tags": ["casual"]}
+{"id": "sprint-17", "utterance": "vague spec, scope creep. clear spec - creep anyway?", "reading": "gold", "tags": ["terse", "typo"]}
+{"id": "sprint-17", "utterance": "there was scope creep and the spec was vague. had the spec not been vague, would there have been scope creep", "reading": "gold", "tags": ["formal"]}
+{"id": "sprint-18", "utterance": "scope creep was the cause of trouble and the spec was vague. if the spec hadnt been vague would scope creep still have been the cause", "reading": "gold", "tags": ["casual"]}
+{"id": "sprint-18", "utterance": "creep caused it, spec vague. clear spec - creep still the cause?", "reading": "gold", "tags": ["terse", "typo"]}
+{"id": "sprint-18", "utterance": "scope creep was the cause and the spec was vague. had the spec not been vague, would scope creep have been the cause", "reading": "gold", "tags": ["formal"]}
+{"id": "sprint-19", "utterance": "flaky tests. what was the cause", "reading": "gold", "tags": ["question-word", "terse"]}
+{"id": "sprint-19", "utterance": "the tests are flaky, so whats probably causing the trouble", "reading": "gold", "tags": ["question-word", "casual"]}
+{"id": "sprint-19", "utterance": "given flaky tests, which cause is likely", "reading": "gold", "tags": ["question-word", "formal"]}
+{"id": "sprint-20", "utterance": "flaky tests quarantined. what was the cause", "reading": "gold", "tags": ["question-word", "terse"]}
+{"id": "sprint-20", "utterance": "we disabled the flaky tests, so what was the trouble likely caused by", "reading": "gold", "tags": ["question-word", "casual"]}
+{"id": "sprint-20", "utterance": "given that the flaky tests are quarantined, which cause is likely", "reading": "gold", "tags": ["question-word"]}
+{"id": "sprint-21", "utterance": "work behind. what caused it", "reading": "gold", "tags": ["question-word", "terse"]}
+{"id": "sprint-21", "utterance": "were behind on the work, what's the cause", "reading": "gold", "tags": ["question-word", "casual"]}
+{"id": "sprint-21", "utterance": "given that the work is behind schedule, which cause is likely", "reading": "gold", "tags": ["question-word", "formal"]}
+{"id": "sprint-22", "utterance": "why ship if ci is blocked", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sprint-22", "utterance": "build is red, y would we ship", "reading": "gold", "tags": ["casual", "question-word", "typo"]}
+{"id": "sprint-22", "utterance": "explain why shipping is likely given that ci is blocked", "reading": "gold", "tags": ["formal"]}
+{"id": "sprint-23", "utterance": "why scope creep if engineer sick", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "sprint-23", "utterance": "key engineer is sick, why is there scope creep", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "sprint-23", "utterance": "explain why scope creep is likely given that the key engineer is sick", "reading": "gold", "tags": ["formal"]}

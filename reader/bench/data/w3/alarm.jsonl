@@ -1,0 +1,72 @@
+{"id": "alarm-00", "utterance": "There is a burglar and an earthquake to worry about, and my neighbour Mary is one of the two people who may ring me over the alarm. How likely is it that Mary calls me?", "reading": "gold", "tags": ["verbose", "statement-first", "question-word"]}
+{"id": "alarm-00", "utterance": "what are the odds mary rings me up?", "reading": "gold", "tags": ["terse", "synonym"]}
+{"id": "alarm-00", "utterance": "how likly is it mary phones me about the alarm?", "reading": "gold", "tags": ["casual", "typo", "synonym", "question-word"]}
+{"id": "alarm-01", "utterance": "Two neighbours might phone me about the alarm, John and Mary. Given the whole situation as it stands, how likely is John to phone me?", "reading": "gold", "tags": ["verbose", "statement-first", "question-word"]}
+{"id": "alarm-01", "utterance": "what's the chance john calls me?", "reading": "gold", "tags": ["terse", "casual"]}
+{"id": "alarm-01", "utterance": "Will John ring me at all? Roughly what probability would you put on that?", "reading": "gold", "tags": ["formal", "synonym"]}
+{"id": "alarm-02", "utterance": "The house is quiet tonight, but there is always a chance of trouble. How probable is it that the alarm goes off?", "reading": "gold", "tags": ["verbose", "question-word"]}
+{"id": "alarm-02", "utterance": "how likely is the alarm going off?", "reading": "gold", "tags": ["terse", "question-word"]}
+{"id": "alarm-02", "utterance": "What is the probability that the alarm rings tonight, with no other information?", "reading": "gold", "tags": ["formal", "synonym", "question-word"]}
+{"id": "alarm-03", "utterance": "Please tell me how likely an earthquake is. I have no other information about the house yet.", "reading": "gold", "tags": ["formal", "statement-first", "question-word"]}
+{"id": "alarm-03", "utterance": "whats the chance of an earthquake happening?", "reading": "gold", "tags": ["casual", "typo"]}
+{"id": "alarm-03", "utterance": "What is the probability of a quake shaking things up here?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "alarm-04", "utterance": "A burglar might break in, which would be bad. How likely is it that there is a burglary?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "alarm-04", "utterance": "how probable is a break-in?", "reading": "gold", "tags": ["terse", "synonym", "question-word"]}
+{"id": "alarm-04", "utterance": "Is someone burgling the house? Give me the probability.", "reading": "gold", "tags": ["terse", "synonym"]}
+{"id": "alarm-05", "utterance": "The alarm has gone off. Given that, how likely is it that there was an earthquake?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "alarm-05", "utterance": "If the alarm goes off, what are the odds it was an earthquake?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "alarm-05", "utterance": "knowing the alarm rang, how likly is an earthquake?", "reading": "gold", "tags": ["casual", "typo", "terse"]}
+{"id": "alarm-06", "utterance": "John has phoned me about the alarm. Given that call, how likely is a burglary?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "alarm-06", "utterance": "John rang me; what is the probability that a burglar broke in?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "alarm-06", "utterance": "Given john phoned, how probable is it that someone broke in?", "reading": "gold", "tags": ["terse", "synonym", "question-word"]}
+{"id": "alarm-07", "utterance": "A burglar has broken in. How likely is it that the alarm goes off?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "alarm-07", "utterance": "given a burglary, what's the chance the alarm sounds?", "reading": "gold", "tags": ["terse", "synonym", "question-word"]}
+{"id": "alarm-07", "utterance": "Assuming there was a burglary, how probable is it that the alarm rings?", "reading": "gold", "tags": ["formal", "question-word", "synonym"]}
+{"id": "alarm-08", "utterance": "There has been an earthquake. How likely is it that a burglar also broke in?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "alarm-08", "utterance": "quake in the area, odds of a break-in?", "reading": "gold", "tags": ["terse", "synonym"]}
+{"id": "alarm-08", "utterance": "if theres an earthquake, how likely is a burglary?", "reading": "gold", "tags": ["casual", "typo", "question-word"]}
+{"id": "alarm-09", "utterance": "Mary did not phone me. Given that she stayed silent, how likely is it that there was an earthquake?", "reading": "gold", "tags": ["negation", "statement-first", "question-word"]}
+{"id": "alarm-09", "utterance": "mary never rang, so how likely is an earthquake?", "reading": "gold", "tags": ["negation", "terse", "casual", "question-word"]}
+{"id": "alarm-09", "utterance": "If Mary didn't ring me up, what are the chances of an earthquake?", "reading": "gold", "tags": ["negation", "synonym", "question-word"]}
+{"id": "alarm-10", "utterance": "An earthquake has struck. How likely is it that the alarm goes off?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "alarm-10", "utterance": "quake happened, what are the odds the alarm rings", "reading": "gold", "tags": ["terse", "synonym", "question-word"]}
+{"id": "alarm-10", "utterance": "if there was an earthquake, how likly is the alarm to go off?", "reading": "gold", "tags": ["casual", "typo", "question-word"]}
+{"id": "alarm-11", "utterance": "Suppose I somehow force an earthquake to happen. In that case, how likely is Mary to phone me?", "reading": "gold", "tags": ["formal", "question-word"]}
+{"id": "alarm-11", "utterance": "There is an earthquake. How likely is Mary to call me then?", "reading": "observe", "tags": ["statement-first", "question-word"]}
+{"id": "alarm-11", "utterance": "what if i make an earthquake happen, would mary ring me?", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "alarm-12", "utterance": "Suppose I arrange for Mary to phone me no matter what. How likely is John to phone me too?", "reading": "gold", "tags": ["formal", "question-word"]}
+{"id": "alarm-12", "utterance": "Mary has phoned me. How likely is John to phone me as well?", "reading": "observe", "tags": ["statement-first", "question-word"]}
+{"id": "alarm-12", "utterance": "If I get Mary to call me, what are the odds John calls too?", "reading": "both", "tags": ["synonym", "question-word"]}
+{"id": "alarm-13", "utterance": "What if I staged a burglary in the house? Would Mary phone me?", "reading": "gold", "tags": ["question-word", "formal"]}
+{"id": "alarm-13", "utterance": "Given that a burglar broke in, how likely is Mary to ring me?", "reading": "observe", "tags": ["synonym", "question-word"]}
+{"id": "alarm-13", "utterance": "if i force a burglary to happen, how prob is mary calling?", "reading": "gold", "tags": ["casual", "typo", "question-word"]}
+{"id": "alarm-14", "utterance": "Suppose I make sure the alarm never goes off. How likely is it that Mary calls me?", "reading": "gold", "tags": ["negation", "formal", "question-word"]}
+{"id": "alarm-14", "utterance": "The alarm did not go off. How likely is Mary to call me?", "reading": "observe", "tags": ["negation", "statement-first", "question-word"]}
+{"id": "alarm-14", "utterance": "If I leave the alarm switched off, will Mary ring me?", "reading": "both", "tags": ["negation", "synonym"]}
+{"id": "alarm-15", "utterance": "If I make an earthquake happen on purpose, how likely is John to phone me?", "reading": "gold", "tags": ["formal", "question-word"]}
+{"id": "alarm-15", "utterance": "There was an earthquake. Given that, how likely is John to phone me?", "reading": "observe", "tags": ["statement-first", "question-word"]}
+{"id": "alarm-15", "utterance": "suppose i trigger an earthquake, what are the odds john calls?", "reading": "gold", "tags": ["casual", "synonym", "question-word"]}
+{"id": "alarm-16", "utterance": "The alarm went off, and a burglar broke in. Had there been no burglary, would the alarm still have gone off?", "reading": "gold", "tags": ["negation", "statement-first", "question-word", "formal"]}
+{"id": "alarm-16", "utterance": "the alarm rang and there was a burglary. if the burglary hadnt happened, would the alarm still have gone off?", "reading": "gold", "tags": ["negation", "casual", "typo", "question-word"]}
+{"id": "alarm-16", "utterance": "With the alarm ringing and a break-in having happened, would the alarm have sounded had there been no burglary?", "reading": "gold", "tags": ["negation", "verbose", "synonym"]}
+{"id": "alarm-17", "utterance": "John phoned me, and there was an earthquake. Had there been no earthquake, would John still have called?", "reading": "gold", "tags": ["negation", "statement-first", "question-word"]}
+{"id": "alarm-17", "utterance": "John rang and there was a quake. if there hadnt been a quake would he still have phoned?", "reading": "gold", "tags": ["negation", "casual", "typo", "synonym"]}
+{"id": "alarm-17", "utterance": "An earthquake occurred, and John did ring me. Would he have called had the earthquake not occurred?", "reading": "gold", "tags": ["negation", "verbose", "synonym"]}
+{"id": "alarm-18", "utterance": "The alarm went off during an earthquake. If there had been no earthquake, would the alarm have gone off anyway?", "reading": "gold", "tags": ["negation", "statement-first", "question-word"]}
+{"id": "alarm-18", "utterance": "alarm went off and there was an earthquake. if there wasnt an earthquake would the alarm still go off?", "reading": "gold", "tags": ["negation", "casual", "typo"]}
+{"id": "alarm-18", "utterance": "The earthquake happened and so did the alarm. Had the earthquake not happened, would the alarm still have sounded?", "reading": "gold", "tags": ["negation", "statement-first", "synonym"]}
+{"id": "alarm-19", "utterance": "There has been an earthquake. Which of my neighbours is likely to phone me, and how likely is each one?", "reading": "gold", "tags": ["statement-first", "question-word", "verbose"]}
+{"id": "alarm-19", "utterance": "earthquake! who's gonna call me about it?", "reading": "gold", "tags": ["casual", "question-word", "synonym"]}
+{"id": "alarm-19", "utterance": "Given an earthquake, which neighbour is most likely to ring, and with what chance?", "reading": "gold", "tags": ["formal", "question-word", "synonym"]}
+{"id": "alarm-20", "utterance": "The alarm is going off. Which neighbour is likely to call me about it?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "alarm-20", "utterance": "alarms going off. which neighbour prob calls me?", "reading": "gold", "tags": ["casual", "typo", "question-word"]}
+{"id": "alarm-20", "utterance": "With the alarm sounding, which of my neighbours is most probable to phone me, and how probable is that?", "reading": "gold", "tags": ["formal", "verbose", "question-word"]}
+{"id": "alarm-21", "utterance": "There is no earthquake this time. Which neighbour is likely to phone me about the alarm?", "reading": "gold", "tags": ["negation", "statement-first", "question-word"]}
+{"id": "alarm-21", "utterance": "no quake, so who's most likely to ring me?", "reading": "gold", "tags": ["negation", "terse", "synonym", "question-word"]}
+{"id": "alarm-21", "utterance": "If it was not an earthquake, which of my neighbours would most likely call?", "reading": "gold", "tags": ["negation", "question-word"]}
+{"id": "alarm-22", "utterance": "John has phoned me about the alarm. Why would there be an earthquake, given that call?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "alarm-22", "utterance": "why would there be a quake if john calls?", "reading": "gold", "tags": ["terse", "synonym", "question-word"]}
+{"id": "alarm-22", "utterance": "Explain why an earthquake becomes more likely once John has rung me.", "reading": "gold", "tags": ["formal", "synonym"]}
+{"id": "alarm-23", "utterance": "A burglar has broken in. Why would John phone me?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "alarm-23", "utterance": "why would john ring me if theres a burglary", "reading": "gold", "tags": ["casual", "typo", "synonym", "question-word"]}
+{"id": "alarm-23", "utterance": "Explain why John would call me, given that a burglar got in.", "reading": "gold", "tags": ["formal", "statement-first", "synonym"]}

@@ -1,0 +1,133 @@
+[
+ {
+  "id": "genetics-00",
+  "world": "genetics",
+  "kind": "prob",
+  "gold": "P(has_variant(erin))"
+ },
+ {
+  "id": "genetics-01",
+  "world": "genetics",
+  "kind": "prob",
+  "gold": "P(affected(dave))"
+ },
+ {
+  "id": "genetics-02",
+  "world": "genetics",
+  "kind": "prob",
+  "gold": "P(affected(bob))"
+ },
+ {
+  "id": "genetics-03",
+  "world": "genetics",
+  "kind": "prob",
+  "gold": "P(carrier(erin))"
+ },
+ {
+  "id": "genetics-04",
+  "world": "genetics",
+  "kind": "prob",
+  "gold": "P(carrier(carol))"
+ },
+ {
+  "id": "genetics-05",
+  "world": "genetics",
+  "kind": "observe",
+  "gold": "P(affected(alice) | affected(frank))"
+ },
+ {
+  "id": "genetics-06",
+  "world": "genetics",
+  "kind": "observe",
+  "gold": "P(affected(dave) | has_variant(dave))"
+ },
+ {
+  "id": "genetics-07",
+  "world": "genetics",
+  "kind": "observe",
+  "gold": "P(has_variant(dave) | not carrier(alice))"
+ },
+ {
+  "id": "genetics-08",
+  "world": "genetics",
+  "kind": "observe",
+  "gold": "P(carrier(carol) | has_variant(carol))"
+ },
+ {
+  "id": "genetics-09",
+  "world": "genetics",
+  "kind": "observe",
+  "gold": "P(carrier(dave) | affected(erin))"
+ },
+ {
+  "id": "genetics-10",
+  "world": "genetics",
+  "kind": "observe",
+  "gold": "P(affected(alice) | carrier(erin))"
+ },
+ {
+  "id": "genetics-11",
+  "world": "genetics",
+  "kind": "do",
+  "gold": "P(affected(erin) | do(affected(bob)))",
+  "observe_form": "P(affected(erin) | affected(bob))"
+ },
+ {
+  "id": "genetics-12",
+  "world": "genetics",
+  "kind": "do",
+  "gold": "P(affected(frank) | do(affected(carol)))",
+  "observe_form": "P(affected(frank) | affected(carol))"
+ },
+ {
+  "id": "genetics-13",
+  "world": "genetics",
+  "kind": "do",
+  "gold": "P(affected(alice) | do(affected(carol)))",
+  "observe_form": "P(affected(alice) | affected(carol))"
+ },
+ {
+  "id": "genetics-14",
+  "world": "genetics",
+  "kind": "do",
+  "gold": "P(affected(erin) | do(carrier(frank)))",
+  "observe_form": "P(affected(erin) | carrier(frank))"
+ },
+ {
+  "id": "genetics-15",
+  "world": "genetics",
+  "kind": "do",
+  "gold": "P(carrier(bob) | do(not has_variant(alice)))",
+  "observe_form": "P(carrier(bob) | not has_variant(alice))"
+ },
+ {
+  "id": "genetics-16",
+  "world": "genetics",
+  "kind": "distribution",
+  "gold": "P(has_variant(X) | not carrier(carol))"
+ },
+ {
+  "id": "genetics-17",
+  "world": "genetics",
+  "kind": "distribution",
+  "gold": "P(has_variant(X) | carrier(dave))"
+ },
+ {
+  "id": "genetics-18",
+  "world": "genetics",
+  "kind": "distribution",
+  "gold": "P(has_variant(X) | affected(bob))"
+ },
+ {
+  "id": "genetics-19",
+  "world": "genetics",
+  "kind": "why",
+  "gold": "why P(has_variant(erin) | affected(alice))"
+ },
+ {
+  "id": "genetics-20",
+  "world": "genetics",
+  "kind": "why",
+  "gold": "why P(affected(erin) | has_variant(bob))"
+ }
+]

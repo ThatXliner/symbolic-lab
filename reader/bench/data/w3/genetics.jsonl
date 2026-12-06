@@ -1,0 +1,63 @@
+{"id": "genetics-00", "utterance": "Erin married into the family, and I want to know whether she carries the variant at all. How likely is it that Erin has the variant?", "reading": "gold", "tags": ["statement-first", "question-word", "verbose"]}
+{"id": "genetics-00", "utterance": "does erin carry the gene variant? prob", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "genetics-00", "utterance": "What is the chance that Erin has at least one copy of the recessive allele?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "genetics-01", "utterance": "Dave is a son in this family tree. How likely is it that Dave shows the trait?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "genetics-01", "utterance": "prob dave is affected", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "genetics-01", "utterance": "What are the odds Dave actually has the condition in full, with two recessive copies?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "genetics-02", "utterance": "Bob is one of the founders of this family line. How likely is it that Bob is affected by the trait?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "genetics-02", "utterance": "is bob affected, prob?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "genetics-02", "utterance": "What is the probability that Bob has the trait himself?", "reading": "gold", "tags": ["formal", "question-word"]}
+{"id": "genetics-03", "utterance": "Erin has no visible signs of anything. How likely is it that Erin is a carrier?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "genetics-03", "utterance": "chance erin's a carrier? odds", "reading": "gold", "tags": ["casual", "terse", "synonym"]}
+{"id": "genetics-03", "utterance": "How probable is it that Erin is healthy but still has one recessive copy?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "genetics-04", "utterance": "Carol is Alice and Bob's daughter. How likely is it that Carol is a carrier?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "genetics-04", "utterance": "carol carrier prob?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "genetics-04", "utterance": "What is the chance Carol is healthy but carries one copy of the variant?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "genetics-05", "utterance": "Frank has the trait. Given that, how likely is it that Alice has the trait too?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "genetics-05", "utterance": "if frank is affected, prob alice is too?", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "genetics-05", "utterance": "Knowing Frank shows the trait, what is the chance Alice is also affected?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "genetics-06", "utterance": "Dave carries the variant somewhere in his genes. Given that, how likely is Dave to show the trait?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "genetics-06", "utterance": "dave has a copy of the variant, so is he affected? prob", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "genetics-06", "utterance": "Knowing Dave has at least one recessive allele, what are the odds he shows the condition?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "genetics-07", "utterance": "Alice is not a carrier. Given that, how likely is it that Dave has the variant?", "reading": "gold", "tags": ["negation", "statement-first", "question-word"]}
+{"id": "genetics-07", "utterance": "alice isnt a carrier, prob dave has the variant?", "reading": "gold", "tags": ["negation", "casual", "typo", "question-word"]}
+{"id": "genetics-07", "utterance": "If Alice does not carry the gene, what are the chances Dave carries it?", "reading": "gold", "tags": ["negation", "synonym", "question-word"]}
+{"id": "genetics-08", "utterance": "Carol has at least one copy of the variant. Given that, how likely is she a carrier?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "genetics-08", "utterance": "carol has the variant, prob shes just a carrier not affected?", "reading": "gold", "tags": ["casual", "synonym", "question-word"]}
+{"id": "genetics-08", "utterance": "Knowing Carol has some recessive copy, what is the chance she is a healthy carrier?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "genetics-09", "utterance": "Erin shows the trait. Given that, how likely is Dave to be a carrier?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "genetics-09", "utterance": "erin's affected, so is dave a carrier? odds", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "genetics-09", "utterance": "Given that Erin has the condition, what is the probability Dave is a healthy carrier?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "genetics-10", "utterance": "Erin is a healthy carrier. Given that, how likely is Alice to be affected?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "genetics-10", "utterance": "if erin carries one copy, prob alice shows the trait?", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "genetics-10", "utterance": "Knowing Erin is a carrier, what are the odds Alice has the trait?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "genetics-11", "utterance": "Suppose I make Bob affected. How likely is Erin to be affected?", "reading": "gold", "tags": ["formal", "question-word"]}
+{"id": "genetics-11", "utterance": "Bob is affected. Given that, how likely is Erin affected?", "reading": "observe", "tags": ["statement-first", "question-word"]}
+{"id": "genetics-11", "utterance": "if i force bob to have the trait, does erin prob get it too?", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "genetics-12", "utterance": "Suppose I make Carol affected. How likely is Frank to be affected?", "reading": "gold", "tags": ["formal", "question-word"]}
+{"id": "genetics-12", "utterance": "Carol shows the trait. Given that, how likely is Frank to show it too?", "reading": "observe", "tags": ["statement-first", "question-word"]}
+{"id": "genetics-12", "utterance": "what if i give carol the trait? odds frank is affected", "reading": "gold", "tags": ["casual", "synonym", "question-word"]}
+{"id": "genetics-13", "utterance": "Suppose I cause Carol to be affected. How likely is Alice to be affected?", "reading": "gold", "tags": ["formal", "question-word"]}
+{"id": "genetics-13", "utterance": "Carol is affected. Given that, how likely is Alice affected?", "reading": "observe", "tags": ["statement-first", "question-word"]}
+{"id": "genetics-13", "utterance": "If I make carol have the trait, will alice have it too?", "reading": "both", "tags": ["synonym", "question-word"]}
+{"id": "genetics-14", "utterance": "Suppose I make Frank a carrier. How likely is Erin to be affected?", "reading": "gold", "tags": ["formal", "question-word"]}
+{"id": "genetics-14", "utterance": "Frank is a carrier. Given that, how likely is Erin affected?", "reading": "observe", "tags": ["statement-first", "question-word"]}
+{"id": "genetics-14", "utterance": "if i make frank a carrier, prob erin shows the trait?", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "genetics-15", "utterance": "Suppose I make sure Alice does not have the variant. How likely is Bob to be a carrier?", "reading": "gold", "tags": ["negation", "formal", "question-word"]}
+{"id": "genetics-15", "utterance": "Alice does not have the variant. Given that, how likely is Bob a carrier?", "reading": "observe", "tags": ["negation", "statement-first", "question-word"]}
+{"id": "genetics-15", "utterance": "If I keep alice clear of the variant, will bob be a carrier?", "reading": "both", "tags": ["negation", "synonym", "question-word"]}
+{"id": "genetics-16", "utterance": "Carol is not a carrier. Which of the family members is most likely to have the variant?", "reading": "gold", "tags": ["negation", "statement-first", "question-word"]}
+{"id": "genetics-16", "utterance": "carol aint a carrier, who in the family prob has the variant?", "reading": "gold", "tags": ["negation", "casual", "typo", "question-word"]}
+{"id": "genetics-16", "utterance": "Since Carol does not carry a copy, which person is most probably carrying the allele?", "reading": "gold", "tags": ["negation", "synonym", "question-word"]}
+{"id": "genetics-17", "utterance": "Dave is a carrier. Which person is most likely to have the variant?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "genetics-17", "utterance": "dave's a carrier, who else prob has it?", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "genetics-17", "utterance": "Given that Dave is a healthy carrier, which relative is most likely to carry the allele too?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "genetics-18", "utterance": "Bob has the trait. Which person is most likely to have the variant?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "genetics-18", "utterance": "bob is affected, who prob carries the gene?", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "genetics-18", "utterance": "Given that Bob shows the condition, which family member is most probable to hold a copy of the variant?", "reading": "gold", "tags": ["synonym", "question-word", "verbose"]}
+{"id": "genetics-19", "utterance": "Alice shows the trait. Why would Erin have the variant?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "genetics-19", "utterance": "why would erin have the variant if alice is affected", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "genetics-19", "utterance": "Explain why Erin would carry the variant, given that Alice is affected.", "reading": "gold", "tags": ["formal", "synonym"]}
+{"id": "genetics-20", "utterance": "Bob carries the variant. Why would Erin be affected?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "genetics-20", "utterance": "why would erin show the trait if bob has the variant", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "genetics-20", "utterance": "Explain why Erin would be affected when Bob has a copy of the variant.", "reading": "gold", "tags": ["formal", "synonym"]}

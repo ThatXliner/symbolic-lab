@@ -1,0 +1,133 @@
+[
+ {
+  "id": "town-00",
+  "world": "town",
+  "kind": "prob",
+  "gold": "P(overloaded(evening))"
+ },
+ {
+  "id": "town-01",
+  "world": "town",
+  "kind": "prob",
+  "gold": "P(accident(old_town, evening))"
+ },
+ {
+  "id": "town-02",
+  "world": "town",
+  "kind": "prob",
+  "gold": "P(reachable(harbor, evening))"
+ },
+ {
+  "id": "town-03",
+  "world": "town",
+  "kind": "prob",
+  "gold": "P(reachable(suburbs, evening))"
+ },
+ {
+  "id": "town-04",
+  "world": "town",
+  "kind": "prob",
+  "gold": "P(line_up(old_town, station))"
+ },
+ {
+  "id": "town-05",
+  "world": "town",
+  "kind": "observe",
+  "gold": "P(jam(riverside, morning) | jam(market, morning))"
+ },
+ {
+  "id": "town-06",
+  "world": "town",
+  "kind": "observe",
+  "gold": "P(accident(suburbs, morning) | accident(market, midday))"
+ },
+ {
+  "id": "town-07",
+  "world": "town",
+  "kind": "observe",
+  "gold": "P(festival_on | hospital_in_trouble(morning))"
+ },
+ {
+  "id": "town-08",
+  "world": "town",
+  "kind": "observe",
+  "gold": "P(jam(park, morning) | not line_down(park, old_town))"
+ },
+ {
+  "id": "town-09",
+  "world": "town",
+  "kind": "observe",
+  "gold": "P(reachable(suburbs, evening) | jam(harbor, morning))"
+ },
+ {
+  "id": "town-10",
+  "world": "town",
+  "kind": "observe",
+  "gold": "P(can_cross_town(midday) | jam(harbor, evening))"
+ },
+ {
+  "id": "town-11",
+  "world": "town",
+  "kind": "do",
+  "gold": "P(plant_trips | do(line_down(park, hospital_hill)))",
+  "observe_form": "P(plant_trips | line_down(park, hospital_hill))"
+ },
+ {
+  "id": "town-12",
+  "world": "town",
+  "kind": "do",
+  "gold": "P(accident(suburbs, evening) | do(not jam(station, evening)))",
+  "observe_form": "P(accident(suburbs, evening) | not jam(station, evening))"
+ },
+ {
+  "id": "town-13",
+  "world": "town",
+  "kind": "do",
+  "gold": "P(line_up(park, university) | do(reachable(university, morning)))",
+  "observe_form": "P(line_up(park, university) | reachable(university, morning))"
+ },
+ {
+  "id": "town-14",
+  "world": "town",
+  "kind": "do",
+  "gold": "P(accident(market, evening) | do(line_down(park, riverside)))",
+  "observe_form": "P(accident(market, evening) | line_down(park, riverside))"
+ },
+ {
+  "id": "town-15",
+  "world": "town",
+  "kind": "do",
+  "gold": "P(accident(riverside, evening) | do(patient(heatstroke, morning)))",
+  "observe_form": "P(accident(riverside, evening) | patient(heatstroke, morning))"
+ },
+ {
+  "id": "town-16",
+  "world": "town",
+  "kind": "distribution",
+  "gold": "P(weather(X) | reachable(harbor, midday))"
+ },
+ {
+  "id": "town-17",
+  "world": "town",
+  "kind": "distribution",
+  "gold": "P(weather(X) | line_up(hospital_hill, university))"
+ },
+ {
+  "id": "town-18",
+  "world": "town",
+  "kind": "distribution",
+  "gold": "P(dark(X) | patient(storm_injury, midday))"
+ },
+ {
+  "id": "town-19",
+  "world": "town",
+  "kind": "why",
+  "gold": "why P(reachable(university, evening) | accident(industrial, evening))"
+ },
+ {
+  "id": "town-20",
+  "world": "town",
+  "kind": "why",
+  "gold": "why P(reachable(suburbs, morning) | powered(hospital_hill))"
+ }
+]

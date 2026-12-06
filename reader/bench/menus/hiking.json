@@ -1,0 +1,151 @@
+[
+ {
+  "id": "hiking-00",
+  "world": "hiking",
+  "kind": "prob",
+  "gold": "P(brought_map)"
+ },
+ {
+  "id": "hiking-01",
+  "world": "hiking",
+  "kind": "prob",
+  "gold": "P(weather(storm))"
+ },
+ {
+  "id": "hiking-02",
+  "world": "hiking",
+  "kind": "prob",
+  "gold": "P(forecast(bad))"
+ },
+ {
+  "id": "hiking-03",
+  "world": "hiking",
+  "kind": "prob",
+  "gold": "P(poor_visibility)"
+ },
+ {
+  "id": "hiking-04",
+  "world": "hiking",
+  "kind": "prob",
+  "gold": "P(slow_pace)"
+ },
+ {
+  "id": "hiking-05",
+  "world": "hiking",
+  "kind": "observe",
+  "gold": "P(forecast(bad) | got_lost)"
+ },
+ {
+  "id": "hiking-06",
+  "world": "hiking",
+  "kind": "observe",
+  "gold": "P(brought_rain_gear | not turned_back_early)"
+ },
+ {
+  "id": "hiking-07",
+  "world": "hiking",
+  "kind": "observe",
+  "gold": "P(slow_pace | not out_after_dark)"
+ },
+ {
+  "id": "hiking-08",
+  "world": "hiking",
+  "kind": "observe",
+  "gold": "P(weather(showers) | brought_rain_gear)"
+ },
+ {
+  "id": "hiking-09",
+  "world": "hiking",
+  "kind": "observe",
+  "gold": "P(injured | not slow_carpool)"
+ },
+ {
+  "id": "hiking-10",
+  "world": "hiking",
+  "kind": "observe",
+  "gold": "P(injured | rained_overnight)"
+ },
+ {
+  "id": "hiking-11",
+  "world": "hiking",
+  "kind": "do",
+  "gold": "P(brought_map | do(late_start))",
+  "observe_form": "P(brought_map | late_start)"
+ },
+ {
+  "id": "hiking-12",
+  "world": "hiking",
+  "kind": "do",
+  "gold": "P(late_start | do(group_fit))",
+  "observe_form": "P(late_start | group_fit)"
+ },
+ {
+  "id": "hiking-13",
+  "world": "hiking",
+  "kind": "do",
+  "gold": "P(slow_carpool | do(forecast(bad)))",
+  "observe_form": "P(slow_carpool | forecast(bad))"
+ },
+ {
+  "id": "hiking-14",
+  "world": "hiking",
+  "kind": "do",
+  "gold": "P(turned_back_early | do(late_start))",
+  "observe_form": "P(turned_back_early | late_start)"
+ },
+ {
+  "id": "hiking-15",
+  "world": "hiking",
+  "kind": "do",
+  "gold": "P(went_well | do(brought_map))",
+  "observe_form": "P(went_well | brought_map)"
+ },
+ {
+  "id": "hiking-16",
+  "world": "hiking",
+  "kind": "cf",
+  "gold": "P(reached_summit @ not brought_map | reached_summit, brought_map)"
+ },
+ {
+  "id": "hiking-17",
+  "world": "hiking",
+  "kind": "cf",
+  "gold": "P(poor_visibility @ not weather(storm) | poor_visibility, weather(storm))"
+ },
+ {
+  "id": "hiking-18",
+  "world": "hiking",
+  "kind": "cf",
+  "gold": "P(injured @ not weather(showers) | injured, weather(showers))"
+ },
+ {
+  "id": "hiking-19",
+  "world": "hiking",
+  "kind": "distribution",
+  "gold": "P(weather(X) | got_lost)"
+ },
+ {
+  "id": "hiking-20",
+  "world": "hiking",
+  "kind": "distribution",
+  "gold": "P(weather(X) | group_fit)"
+ },
+ {
+  "id": "hiking-21",
+  "world": "hiking",
+  "kind": "distribution",
+  "gold": "P(weather(X) | not forecast(bad))"
+ },
+ {
+  "id": "hiking-22",
+  "world": "hiking",
+  "kind": "why",
+  "gold": "why P(went_well | reached_summit)"
+ },
+ {
+  "id": "hiking-23",
+  "world": "hiking",
+  "kind": "why",
+  "gold": "why P(got_lost | not injured)"
+ }
+]

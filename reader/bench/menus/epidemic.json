@@ -1,0 +1,151 @@
+[
+ {
+  "id": "epidemic-00",
+  "world": "epidemic",
+  "kind": "prob",
+  "gold": "P(recovers(cara, 3))"
+ },
+ {
+  "id": "epidemic-01",
+  "world": "epidemic",
+  "kind": "prob",
+  "gold": "P(infectious(bob, 3))"
+ },
+ {
+  "id": "epidemic-02",
+  "world": "epidemic",
+  "kind": "prob",
+  "gold": "P(recovers(eli, 5))"
+ },
+ {
+  "id": "epidemic-03",
+  "world": "epidemic",
+  "kind": "prob",
+  "gold": "P(infected(eli, 0))"
+ },
+ {
+  "id": "epidemic-04",
+  "world": "epidemic",
+  "kind": "prob",
+  "gold": "P(infectious(eli, 1))"
+ },
+ {
+  "id": "epidemic-05",
+  "world": "epidemic",
+  "kind": "observe",
+  "gold": "P(infectious(bob, 4) | infectious(fay, 1))"
+ },
+ {
+  "id": "epidemic-06",
+  "world": "epidemic",
+  "kind": "observe",
+  "gold": "P(recovered(fay, 1) | recovers(bob, 5))"
+ },
+ {
+  "id": "epidemic-07",
+  "world": "epidemic",
+  "kind": "observe",
+  "gold": "P(recovered(eli, 6) | vaccine_takes(alex))"
+ },
+ {
+  "id": "epidemic-08",
+  "world": "epidemic",
+  "kind": "observe",
+  "gold": "P(infected(cara, 5) | patient_zero(bob))"
+ },
+ {
+  "id": "epidemic-09",
+  "world": "epidemic",
+  "kind": "observe",
+  "gold": "P(infected(cara, 2) | recovered(dana, 1))"
+ },
+ {
+  "id": "epidemic-10",
+  "world": "epidemic",
+  "kind": "observe",
+  "gold": "P(infected(bob, 6) | recovers(fay, 3))"
+ },
+ {
+  "id": "epidemic-11",
+  "world": "epidemic",
+  "kind": "do",
+  "gold": "P(recovered(dana, 2) | do(recovers(bob, 6)))",
+  "observe_form": "P(recovered(dana, 2) | recovers(bob, 6))"
+ },
+ {
+  "id": "epidemic-12",
+  "world": "epidemic",
+  "kind": "do",
+  "gold": "P(infected(fay, 3) | do(protected(dana)))",
+  "observe_form": "P(infected(fay, 3) | protected(dana))"
+ },
+ {
+  "id": "epidemic-13",
+  "world": "epidemic",
+  "kind": "do",
+  "gold": "P(recovers(eli, 6) | do(vaccinated(dana)))",
+  "observe_form": "P(recovers(eli, 6) | vaccinated(dana))"
+ },
+ {
+  "id": "epidemic-14",
+  "world": "epidemic",
+  "kind": "do",
+  "gold": "P(infectious(alex, 6) | do(not patient_zero(fay)))",
+  "observe_form": "P(infectious(alex, 6) | not patient_zero(fay))"
+ },
+ {
+  "id": "epidemic-15",
+  "world": "epidemic",
+  "kind": "do",
+  "gold": "P(infected(cara, 3) | do(infected(fay, 3)))",
+  "observe_form": "P(infected(cara, 3) | infected(fay, 3))"
+ },
+ {
+  "id": "epidemic-16",
+  "world": "epidemic",
+  "kind": "cf",
+  "gold": "P(infectious(bob, 4) @ not recovers(cara, 1) | infectious(bob, 4), recovers(cara, 1))"
+ },
+ {
+  "id": "epidemic-17",
+  "world": "epidemic",
+  "kind": "cf",
+  "gold": "P(recovered(cara, 5) @ not infectious(cara, 3) | recovered(cara, 5), infectious(cara, 3))"
+ },
+ {
+  "id": "epidemic-18",
+  "world": "epidemic",
+  "kind": "cf",
+  "gold": "P(infected(dana, 4) @ not infectious(cara, 1) | infected(dana, 4), infectious(cara, 1))"
+ },
+ {
+  "id": "epidemic-19",
+  "world": "epidemic",
+  "kind": "distribution",
+  "gold": "P(patient_zero(X) | not recovers(fay, 6))"
+ },
+ {
+  "id": "epidemic-20",
+  "world": "epidemic",
+  "kind": "distribution",
+  "gold": "P(protected(X) | recovered(cara, 1))"
+ },
+ {
+  "id": "epidemic-21",
+  "world": "epidemic",
+  "kind": "distribution",
+  "gold": "P(vaccinated(X) | not recovers(fay, 4))"
+ },
+ {
+  "id": "epidemic-22",
+  "world": "epidemic",
+  "kind": "why",
+  "gold": "why P(recovers(bob, 3) | infected(cara, 0))"
+ },
+ {
+  "id": "epidemic-23",
+  "world": "epidemic",
+  "kind": "why",
+  "gold": "why P(protected(alex) | not vaccinated(fay))"
+ }
+]

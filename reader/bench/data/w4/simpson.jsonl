@@ -1,0 +1,72 @@
+{"id": "simpson-00", "utterance": "how likely is a patient to get treatment A?", "reading": "gold", "tags": ["formal"]}
+{"id": "simpson-00", "utterance": "chance someone gets treatment a", "reading": "gold", "tags": ["synonym"]}
+{"id": "simpson-00", "utterance": "prob a patient ends up on A", "reading": "gold", "tags": ["terse"]}
+{"id": "simpson-01", "utterance": "how likely is a patient given treatment A?", "reading": "gold", "tags": ["formal"]}
+{"id": "simpson-01", "utterance": "chance the patient receives A", "reading": "gold", "tags": ["synonym"]}
+{"id": "simpson-01", "utterance": "prob patient gets A, roughly", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "simpson-02", "utterance": "how likely are the stones small?", "reading": "gold", "tags": ["terse"]}
+{"id": "simpson-02", "utterance": "chance the patient has small kidney stones", "reading": "gold", "tags": ["formal"]}
+{"id": "simpson-02", "utterance": "prob stones are small", "reading": "gold", "tags": ["synonym", "terse"]}
+{"id": "simpson-03", "utterance": "how likely is a recovery?", "reading": "gold", "tags": ["terse"]}
+{"id": "simpson-03", "utterance": "chance the patient recovers", "reading": "gold", "tags": ["formal"]}
+{"id": "simpson-03", "utterance": "prob a patient gets better", "reading": "gold", "tags": ["synonym"]}
+{"id": "simpson-04", "utterance": "how likely is it the stones are large?", "reading": "gold", "tags": ["formal"]}
+{"id": "simpson-04", "utterance": "chance the patient has large stones", "reading": "gold", "tags": ["synonym"]}
+{"id": "simpson-04", "utterance": "prob large stones", "reading": "gold", "tags": ["terse"]}
+{"id": "simpson-05", "utterance": "if the patient got treatment A, how likely are the stones small?", "reading": "gold", "tags": ["formal"]}
+{"id": "simpson-05", "utterance": "patient got A. chance stones are small?", "reading": "gold", "tags": ["statement-first", "terse"]}
+{"id": "simpson-05", "utterance": "given the patient took treatment A, how likely the stones are small?", "reading": "gold", "tags": ["synonym"]}
+{"id": "simpson-06", "utterance": "if the stones are large, how likely is treatment A?", "reading": "gold", "tags": ["formal"]}
+{"id": "simpson-06", "utterance": "large stones. chance they got A?", "reading": "gold", "tags": ["statement-first", "terse"]}
+{"id": "simpson-06", "utterance": "given large kidney stones, what's the chance the patient was treated with A?", "reading": "gold", "tags": ["synonym"]}
+{"id": "simpson-07", "utterance": "if the patient didn't get treatment A, how likely are the stones large?", "reading": "gold", "tags": ["negation"]}
+{"id": "simpson-07", "utterance": "no A for this patient. prob stones are large?", "reading": "gold", "tags": ["negation", "statement-first", "terse"]}
+{"id": "simpson-07", "utterance": "given the patient wasn't on A, what are the odds the stones are large", "reading": "gold", "tags": ["negation"]}
+{"id": "simpson-08", "utterance": "if the stones are large, how likely is treatment B?", "reading": "gold", "tags": ["formal"]}
+{"id": "simpson-08", "utterance": "large stones. chance the patient gets B?", "reading": "gold", "tags": ["statement-first", "terse"]}
+{"id": "simpson-08", "utterance": "given the stones are large, how likely is B?", "reading": "gold", "tags": ["terse"]}
+{"id": "simpson-09", "utterance": "if the patient got B, how likely are the stones large?", "reading": "gold", "tags": ["formal"]}
+{"id": "simpson-09", "utterance": "patient received B. prob stones are large?", "reading": "gold", "tags": ["statement-first"]}
+{"id": "simpson-09", "utterance": "given B was given, what's the chance the stones are large", "reading": "gold", "tags": ["synonym"]}
+{"id": "simpson-10", "utterance": "if the patient recovered, how likely are the stones large?", "reading": "gold", "tags": ["formal"]}
+{"id": "simpson-10", "utterance": "patient recovered. chance stones were large?", "reading": "gold", "tags": ["statement-first"]}
+{"id": "simpson-10", "utterance": "given a recovery, what are the odds of large stones?", "reading": "gold", "tags": ["synonym"]}
+{"id": "simpson-11", "utterance": "if we make sure the patient is not given treatment A, how likely are they still on treatment A?", "reading": "gold", "tags": ["negation", "formal"]}
+{"id": "simpson-11", "utterance": "what if I stop A from being given, would they still take A?", "reading": "gold", "tags": ["question-word", "negation"]}
+{"id": "simpson-11", "utterance": "given the patient isn't given A, how likely is it they got A?", "reading": "observe", "tags": ["negation"]}
+{"id": "simpson-12", "utterance": "what if I assign treatment A to the patient, are the stones large?", "reading": "gold", "tags": ["question-word"]}
+{"id": "simpson-12", "utterance": "if we give the patient treatment A, how likely are the stones large?", "reading": "gold", "tags": ["formal"]}
+{"id": "simpson-12", "utterance": "given the patient got A, how likely are the stones large?", "reading": "observe", "tags": ["synonym"]}
+{"id": "simpson-13", "utterance": "if the patient is made to take treatment A, how likely are the stones large?", "reading": "gold", "tags": ["formal"]}
+{"id": "simpson-13", "utterance": "suppose I give someone A regardless, do the stones end up large?", "reading": "gold", "tags": ["verbose"]}
+{"id": "simpson-13", "utterance": "if the patient takes A, how likely are the stones large?", "reading": "observe", "tags": ["terse"]}
+{"id": "simpson-14", "utterance": "if we make the stones large, how likely is the patient given B?", "reading": "gold", "tags": ["formal"]}
+{"id": "simpson-14", "utterance": "what if the stones are made large, does the patient end up on B?", "reading": "gold", "tags": ["question-word"]}
+{"id": "simpson-14", "utterance": "given the stones are large, how likely is B?", "reading": "observe", "tags": ["synonym"]}
+{"id": "simpson-15", "utterance": "if we make the stones large, how likely is treatment A?", "reading": "gold", "tags": ["formal"]}
+{"id": "simpson-15", "utterance": "what if the patient is forced to have large stones, is treatment A given?", "reading": "gold", "tags": ["question-word"]}
+{"id": "simpson-15", "utterance": "if the stones are large, how likely is treatment A?", "reading": "observe", "tags": ["terse"]}
+{"id": "simpson-16", "utterance": "The patient recovered after getting treatment A. Had they not taken A, would they still have recovered?", "reading": "gold", "tags": ["formal", "negation"]}
+{"id": "simpson-16", "utterance": "recovered, took A. if they hadn't taken A would they still have recovered?", "reading": "gold", "tags": ["statement-first", "negation"]}
+{"id": "simpson-16", "utterance": "the patient took treatment A and recovered. If that patient had not taken A, would the recovery still have happened?", "reading": "gold", "tags": ["verbose", "negation"]}
+{"id": "simpson-17", "utterance": "The patient got A and had large stones. Had the stones not been large, would the patient still have got A?", "reading": "gold", "tags": ["formal", "negation"]}
+{"id": "simpson-17", "utterance": "got A, large stones. if the stones hadnt been large would they still have got A", "reading": "gold", "tags": ["typo", "statement-first"]}
+{"id": "simpson-17", "utterance": "We know the patient received A and had large stones. Had the stones been small, would the patient still have been given A?", "reading": "gold", "tags": ["formal"]}
+{"id": "simpson-18", "utterance": "The patient recovered and got treatment B. Had they not got B, would they still have recovered?", "reading": "gold", "tags": ["negation"]}
+{"id": "simpson-18", "utterance": "recovered on B. if they hadnt got B would they still have recovered?", "reading": "gold", "tags": ["terse", "negation", "typo"]}
+{"id": "simpson-18", "utterance": "after treatment B, the patient recovered. Would that patient still have recovered if they hadn't had B?", "reading": "gold", "tags": ["synonym", "negation"]}
+{"id": "simpson-19", "utterance": "if the patient gets treatment A, which stone size is likely?", "reading": "gold", "tags": ["question-word"]}
+{"id": "simpson-19", "utterance": "given the patient got A, what size are the stones likely to be?", "reading": "gold", "tags": ["question-word"]}
+{"id": "simpson-19", "utterance": "for someone on A, what size stones are most likely?", "reading": "gold", "tags": ["question-word"]}
+{"id": "simpson-20", "utterance": "if a patient was given A, which treatment did they take?", "reading": "gold", "tags": ["question-word"]}
+{"id": "simpson-20", "utterance": "when treatment A was given, which treatment was taken?", "reading": "gold", "tags": ["question-word"]}
+{"id": "simpson-20", "utterance": "given A, which treatment did the patient end up with?", "reading": "gold", "tags": ["question-word", "synonym"]}
+{"id": "simpson-21", "utterance": "if the stones aren't large, which treatment is likely?", "reading": "gold", "tags": ["negation", "question-word"]}
+{"id": "simpson-21", "utterance": "stones that aren't large, which treatment did they get?", "reading": "gold", "tags": ["negation", "question-word"]}
+{"id": "simpson-21", "utterance": "if the stones aren't large, which treatment do they likely get?", "reading": "gold", "tags": ["negation", "question-word"]}
+{"id": "simpson-22", "utterance": "why would treatment A be linked to recovery?", "reading": "gold", "tags": ["question-word"]}
+{"id": "simpson-22", "utterance": "explain why a recovery would make treatment A more likely", "reading": "gold", "tags": ["formal"]}
+{"id": "simpson-22", "utterance": "they recovered. why would they have had treatment A?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "simpson-23", "utterance": "why would small stones make treatment A likely?", "reading": "gold", "tags": ["question-word"]}
+{"id": "simpson-23", "utterance": "explain why small stones would point to treatment A", "reading": "gold", "tags": ["formal"]}
+{"id": "simpson-23", "utterance": "stones are small, why's treatment A likely?", "reading": "gold", "tags": ["statement-first", "question-word"]}

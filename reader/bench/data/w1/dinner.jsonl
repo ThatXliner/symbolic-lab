@@ -1,0 +1,72 @@
+{"id": "dinner-00", "utterance": "How likely is it that someone goes hungry at the dinner?", "reading": "gold", "tags": []}
+{"id": "dinner-00", "utterance": "What are the odds a guest can't eat anything on the menu?", "reading": "gold", "tags": ["synonym"]}
+{"id": "dinner-00", "utterance": "will somebody end up starving lol", "reading": "gold", "tags": ["typo", "casual"]}
+{"id": "dinner-01", "utterance": "Does Ben have a dietary restriction?", "reading": "gold", "tags": []}
+{"id": "dinner-01", "utterance": "How likely is it that Ben can't eat everything, like an allergy or being vegetarian?", "reading": "gold", "tags": ["synonym"]}
+{"id": "dinner-01", "utterance": "What is the probability that Ben has a dietary restriction?", "reading": "gold", "tags": ["formal"]}
+{"id": "dinner-02", "utterance": "How likely is it that Alice has a dietary restriction?", "reading": "gold", "tags": []}
+{"id": "dinner-02", "utterance": "Alice allergic to something?", "reading": "gold", "tags": ["terse", "synonym"]}
+{"id": "dinner-02", "utterance": "is alice gonna be one of those people who can't eat stuff", "reading": "gold", "tags": ["casual"]}
+{"id": "dinner-03", "utterance": "How likely am I to prepare things ahead?", "reading": "gold", "tags": []}
+{"id": "dinner-03", "utterance": "Will I get the prep done in advance?", "reading": "gold", "tags": ["synonym"]}
+{"id": "dinner-03", "utterance": "What is the probability that I prepare ahead of time?", "reading": "gold", "tags": ["formal"]}
+{"id": "dinner-04", "utterance": "Is the oven faulty?", "reading": "gold", "tags": []}
+{"id": "dinner-04", "utterance": "How likely is it that my oven runs hot?", "reading": "gold", "tags": ["synonym"]}
+{"id": "dinner-04", "utterance": "chances teh oven is busted?", "reading": "gold", "tags": ["typo", "casual"]}
+{"id": "dinner-05", "utterance": "If Ben has a dietary restriction, how likely is it that I asked about it ahead?", "reading": "gold", "tags": []}
+{"id": "dinner-05", "utterance": "Ben is vegetarian. Did I ask guests about allergies beforehand?", "reading": "gold", "tags": ["statement-first", "synonym"]}
+{"id": "dinner-05", "utterance": "Given that Ben has a dietary restriction, what is the probability that I asked about dietary needs in advance?", "reading": "gold", "tags": ["formal"]}
+{"id": "dinner-06", "utterance": "If the menu suits everyone, how likely is it that Ben arrives late?", "reading": "gold", "tags": []}
+{"id": "dinner-06", "utterance": "Everyone could eat what I made. Was Ben late?", "reading": "gold", "tags": ["statement-first"]}
+{"id": "dinner-06", "utterance": "Given that the menu accommodates every guest, what is the probability that Ben is late?", "reading": "gold", "tags": ["formal"]}
+{"id": "dinner-07", "utterance": "The main dish burned. Is the oven faulty?", "reading": "gold", "tags": ["statement-first"]}
+{"id": "dinner-07", "utterance": "If the main course is burnt, how likely is it that the oven is to blame?", "reading": "gold", "tags": []}
+{"id": "dinner-07", "utterance": "main got charred, is the oven runing hot?", "reading": "gold", "tags": ["typo", "casual", "synonym"]}
+{"id": "dinner-08", "utterance": "Someone went hungry. Does Ben have a dietary restriction?", "reading": "gold", "tags": ["statement-first"]}
+{"id": "dinner-08", "utterance": "Given that a guest couldn't eat the food, how likely is it that Ben has a restriction?", "reading": "gold", "tags": []}
+{"id": "dinner-08", "utterance": "If somebody left without eating, how likely is it that Ben is the one with special dietary needs?", "reading": "gold", "tags": ["synonym"]}
+{"id": "dinner-09", "utterance": "If dinner is served late, how likely is it that the menu suits everyone?", "reading": "gold", "tags": []}
+{"id": "dinner-09", "utterance": "We ate late. Could everyone eat the food?", "reading": "gold", "tags": ["statement-first", "synonym"]}
+{"id": "dinner-09", "utterance": "Menu fits everyone, given a late dinner?", "reading": "gold", "tags": ["terse"]}
+{"id": "dinner-10", "utterance": "If the menu suits everyone, is Chloe late?", "reading": "gold", "tags": []}
+{"id": "dinner-10", "utterance": "Given that the menu accommodates all guests, what is the probability that Chloe arrives late?", "reading": "gold", "tags": ["formal"]}
+{"id": "dinner-10", "utterance": "when the food works for everybody, does chloe tend to show up late?", "reading": "gold", "tags": ["casual", "synonym"]}
+{"id": "dinner-11", "utterance": "What if I'm forced to rush, will the main dish burn?", "reading": "gold", "tags": []}
+{"id": "dinner-11", "utterance": "If I'm stressed in the kitchen, how likely is the main course to burn?", "reading": "both", "tags": ["synonym"]}
+{"id": "dinner-11", "utterance": "I was rushed in the kitchen. How likely is it that the main dish burned?", "reading": "observe", "tags": ["statement-first"]}
+{"id": "dinner-12", "utterance": "Should I prep in advance? How likely is the oven to be faulty then?", "reading": "gold", "tags": []}
+{"id": "dinner-12", "utterance": "If I prepare ahead, is the oven faulty?", "reading": "both", "tags": []}
+{"id": "dinner-12", "utterance": "Knowing that I prepared things ahead, how likely is it that the oven is faulty?", "reading": "observe", "tags": []}
+{"id": "dinner-13", "utterance": "Suppose we make Chloe arrive late. How likely is it that Ben has a dietary restriction?", "reading": "gold", "tags": []}
+{"id": "dinner-13", "utterance": "If Chloe is forced to be late, what is the probability that Ben has a dietary restriction?", "reading": "gold", "tags": ["formal"]}
+{"id": "dinner-13", "utterance": "Chloe is late. Does Ben have a dietary restriction?", "reading": "observe", "tags": ["statement-first"]}
+{"id": "dinner-14", "utterance": "What if we make Alice show up late, will someone go hungry?", "reading": "gold", "tags": []}
+{"id": "dinner-14", "utterance": "Suppose Alice is made to arrive late. What is the probability that a guest cannot eat the food?", "reading": "gold", "tags": ["formal"]}
+{"id": "dinner-14", "utterance": "Given that Alice is late, how likely is someone to go hungry?", "reading": "observe", "tags": []}
+{"id": "dinner-15", "utterance": "If we forced the party to go well, how likely is it that the oven is faulty?", "reading": "gold", "tags": []}
+{"id": "dinner-15", "utterance": "Suppose we guarantee the evening is a success. Does the oven run hot?", "reading": "gold", "tags": ["synonym"]}
+{"id": "dinner-15", "utterance": "The dinner party went well. How likely is it that the oven was faulty?", "reading": "observe", "tags": ["statement-first"]}
+{"id": "dinner-16", "utterance": "Dinner was late and the evening was spoiled. Would it have been spoiled if dinner had been on time?", "reading": "gold", "tags": ["statement-first"]}
+{"id": "dinner-16", "utterance": "We ate late and the night was ruined. Had dinner not been late, would the night still have been ruined?", "reading": "gold", "tags": ["synonym"]}
+{"id": "dinner-16", "utterance": "Given that dinner was served late and the evening was spoiled, would the evening have been spoiled had dinner not been late?", "reading": "gold", "tags": ["formal"]}
+{"id": "dinner-17", "utterance": "The oven was faulty and dinner was late. Would dinner have been late if the oven had worked?", "reading": "gold", "tags": ["statement-first"]}
+{"id": "dinner-17", "utterance": "My oven ran hot and we ate late. If only the oven had been fine, would dinner still have been late?", "reading": "gold", "tags": ["synonym"]}
+{"id": "dinner-17", "utterance": "oven was broken n dinner was late. wouldve it been late w a working oven?", "reading": "gold", "tags": ["typo", "casual"]}
+{"id": "dinner-18", "utterance": "Alice arrived late and the main dish burned. Would it have burned if Alice hadn't been late?", "reading": "gold", "tags": ["statement-first"]}
+{"id": "dinner-18", "utterance": "Alice showed up late and the main course got burnt. Had Alice been on time, would it still have burnt?", "reading": "gold", "tags": ["synonym"]}
+{"id": "dinner-18", "utterance": "Given that Alice was late and the main dish burned, would the main dish have burned had Alice not been late?", "reading": "gold", "tags": ["formal"]}
+{"id": "dinner-19", "utterance": "If dinner is late, which guests have dietary restrictions?", "reading": "gold", "tags": ["question-word"]}
+{"id": "dinner-19", "utterance": "Dinner was served late. Who has a dietary restriction?", "reading": "gold", "tags": ["question-word", "statement-first"]}
+{"id": "dinner-19", "utterance": "When dinner runs late, which of my guests can't eat everything?", "reading": "gold", "tags": ["question-word", "synonym"]}
+{"id": "dinner-20", "utterance": "If guests arrive late, who has a dietary restriction?", "reading": "gold", "tags": ["question-word"]}
+{"id": "dinner-20", "utterance": "Given that some guest is late, which guests are likely to have dietary restrictions?", "reading": "gold", "tags": ["question-word", "formal"]}
+{"id": "dinner-20", "utterance": "someone's late, so which of them has food restrictions?", "reading": "gold", "tags": ["question-word", "casual"]}
+{"id": "dinner-21", "utterance": "Knowing that I didn't ask about dietary needs ahead, which guests are late?", "reading": "gold", "tags": ["question-word", "negation"]}
+{"id": "dinner-21", "utterance": "I never asked anyone about allergies. Who arrives late?", "reading": "gold", "tags": ["question-word", "negation", "statement-first"]}
+{"id": "dinner-21", "utterance": "given i didnt ask about diets beforehand, who shows up late?", "reading": "gold", "tags": ["question-word", "negation", "typo"]}
+{"id": "dinner-22", "utterance": "Why would Alice have a dietary restriction if she arrives late?", "reading": "gold", "tags": ["question-word"]}
+{"id": "dinner-22", "utterance": "Alice is late. Explain the chance that she has a dietary restriction.", "reading": "gold", "tags": ["question-word", "statement-first"]}
+{"id": "dinner-22", "utterance": "If Alice shows up late, why might she be someone who can't eat everything?", "reading": "gold", "tags": ["question-word", "synonym"]}
+{"id": "dinner-23", "utterance": "Why would Ben be late if someone goes hungry?", "reading": "gold", "tags": ["question-word"]}
+{"id": "dinner-23", "utterance": "Explain the probability that Ben arrives late, given that a guest cannot eat the food.", "reading": "gold", "tags": ["question-word", "formal"]}
+{"id": "dinner-23", "utterance": "someone went hungry, why does that say anything about ben being late?", "reading": "gold", "tags": ["question-word", "casual"]}

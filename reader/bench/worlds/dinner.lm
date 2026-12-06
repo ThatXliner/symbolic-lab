@@ -1,0 +1,115 @@
+%% title: Will my dinner party go well?
+%% about: A dinner party with three guests where late arrivals, a temperamental oven, a dietary restriction nobody mentioned and how much you prepared ahead all decide whether the evening works.
+%% try: P(goes_well | oven_faulty, guests_late)
+%% try: P(goes_well | do(prepare_ahead))
+%% try: P(goes_well @ prepare_ahead | main_burns, not goes_well)
+%% try: why P(not goes_well | main_burns)
+%% try: P(late_guest(G) | dinner_late)
+%% try: P(main_burns | guests_late, not prepare_ahead)
+%% try: P(someone_hungry | do(not asked_ahead))
+
+% The causal story, top to bottom:
+%
+%   prepare ahead? --> rushed host --------+
+%        |                  \              |
+%        |                   +--> main dish burns --> dinner is late
+%   oven is faulty ------------/       ^                    ^
+%                                      |                    |
+%   guests arrive late ----------------+--------------------+
+%     (late guests keep the dish waiting in the oven, unless it was
+%      prepared ahead and can be held)
+%
+%   guest has a restriction + did I ask ahead? --> menu fits? --> someone goes hungry
+%
+%   burnt dish, hungry guest, late dinner, stressed host --> the evening is spoiled
+%   goes_well = the evening is not spoiled
+%
+% Every number below is ILLUSTRATIVE, picked to seem plausible for one
+% imaginary host. None of them are measured. Change them to fit your own kitchen.
+%
+% Modeling choices:
+% - Each probability-annotated rule is an independent cause (noisy-or), so
+%   several causes of the same effect combine as 1 - (1-p1)(1-p2)...
+% - prepare_ahead and asked_ahead are your choices, so do() on them answers
+%   "what if I do this?" Observing them is not the same thing, because the
+%   other evidence could also explain the outcome.
+
+% ---------------------------------------------------------------- the guests
+guest(alice). guest(ben). guest(chloe).
+
+% Each guest is independently late (traffic, babysitter, "on my way!").
+0.3::late_guest(G) :- guest(G).
+guests_late :- guest(G), late_guest(G).
+
+% Each guest may have a dietary restriction (vegetarian, allergy, gluten...).
+0.2::has_restriction(G) :- guest(G).
+
+% ---------------------------------------------------------------- my choices
+0.5::prepare_ahead.        % sauces, chopping and the table done before 5pm
+0.6::asked_ahead.          % I asked everyone about dietary needs in the invite
+
+% ---------------------------------------------------------------- the kitchen
+% The oven runs hot or its thermostat lies.
+0.1::oven_faulty.
+
+% With no prep done ahead I end up juggling everything at once.
+0.1::rushed.
+0.55::rushed :- \+ prepare_ahead.
+
+% The main dish burns from independent causes.
+0.04::main_burns.                                  % plain bad luck
+0.35::main_burns :- oven_faulty.
+0.25::main_burns :- rushed.
+% Late guests mean the dish sits in the oven waiting. A dish prepared ahead
+% can be held or reheated, so this mostly hurts the unprepared host.
+0.3::main_burns :- guests_late, \+ prepare_ahead.
+0.05::main_burns :- guests_late, prepare_ahead.
+
+% ---------------------------------------------------------------- the menu
+% Asking ahead nearly always lets me plan a dish everyone can eat.
+% Without asking, the menu might still happen to fit.
+0.9::menu_accommodates :- asked_ahead.
+0.35::menu_accommodates :- \+ asked_ahead.
+
+someone_hungry :- guest(G), has_restriction(G), \+ menu_accommodates.
+
+% ---------------------------------------------------------------- timing
+0.6::dinner_late :- guest(G), late_guest(G).        % each late guest pushes it back
+0.7::dinner_late :- main_burns.                      % plan B takes time
+0.3::dinner_late :- rushed.
+
+% ---------------------------------------------------------------- the evening
+% Things that can spoil the evening, each independently.
+0.6::spoiled :- main_burns.
+0.5::spoiled :- someone_hungry.
+0.25::spoiled :- dinner_late.
+0.2::spoiled :- rushed.            % a frazzled host makes for a tense table
+0.05::spoiled.                     % an argument about politics, a spilled red wine
+
+goes_well :- \+ spoiled.
+
+% ---------------------------------------------------------------- words
+describe(guest(G), "G is a guest").
+describe(late_guest(G), "G arrives late").
+describe(late_guest(G), "G is late").
+describe(guests_late, "guests arrive late").
+describe(guests_late, "someone is late").
+describe(has_restriction(G), "G has a dietary restriction").
+describe(has_restriction(G), "G cannot eat everything").
+describe(prepare_ahead, "i prepare things ahead").
+describe(prepare_ahead, "i prep in advance").
+describe(asked_ahead, "i ask about dietary needs ahead").
+describe(asked_ahead, "i ask guests about allergies").
+describe(oven_faulty, "the oven is faulty").
+describe(oven_faulty, "the oven runs hot").
+describe(rushed, "i am rushed").
+describe(rushed, "i am stressed in the kitchen").
+describe(main_burns, "the main dish burns").
+describe(main_burns, "the main course is burnt").
+describe(menu_accommodates, "the menu suits everyone").
+describe(someone_hungry, "a guest cannot eat the food").
+describe(someone_hungry, "someone goes hungry").
+describe(dinner_late, "dinner is served late").
+describe(spoiled, "the evening is spoiled").
+describe(goes_well, "the dinner party goes well").
+describe(goes_well, "the party is a success").

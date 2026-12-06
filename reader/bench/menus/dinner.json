@@ -1,0 +1,151 @@
+[
+ {
+  "id": "dinner-00",
+  "world": "dinner",
+  "kind": "prob",
+  "gold": "P(someone_hungry)"
+ },
+ {
+  "id": "dinner-01",
+  "world": "dinner",
+  "kind": "prob",
+  "gold": "P(has_restriction(ben))"
+ },
+ {
+  "id": "dinner-02",
+  "world": "dinner",
+  "kind": "prob",
+  "gold": "P(has_restriction(alice))"
+ },
+ {
+  "id": "dinner-03",
+  "world": "dinner",
+  "kind": "prob",
+  "gold": "P(prepare_ahead)"
+ },
+ {
+  "id": "dinner-04",
+  "world": "dinner",
+  "kind": "prob",
+  "gold": "P(oven_faulty)"
+ },
+ {
+  "id": "dinner-05",
+  "world": "dinner",
+  "kind": "observe",
+  "gold": "P(asked_ahead | has_restriction(ben))"
+ },
+ {
+  "id": "dinner-06",
+  "world": "dinner",
+  "kind": "observe",
+  "gold": "P(late_guest(ben) | menu_accommodates)"
+ },
+ {
+  "id": "dinner-07",
+  "world": "dinner",
+  "kind": "observe",
+  "gold": "P(oven_faulty | main_burns)"
+ },
+ {
+  "id": "dinner-08",
+  "world": "dinner",
+  "kind": "observe",
+  "gold": "P(has_restriction(ben) | someone_hungry)"
+ },
+ {
+  "id": "dinner-09",
+  "world": "dinner",
+  "kind": "observe",
+  "gold": "P(menu_accommodates | dinner_late)"
+ },
+ {
+  "id": "dinner-10",
+  "world": "dinner",
+  "kind": "observe",
+  "gold": "P(late_guest(chloe) | menu_accommodates)"
+ },
+ {
+  "id": "dinner-11",
+  "world": "dinner",
+  "kind": "do",
+  "gold": "P(main_burns | do(rushed))",
+  "observe_form": "P(main_burns | rushed)"
+ },
+ {
+  "id": "dinner-12",
+  "world": "dinner",
+  "kind": "do",
+  "gold": "P(oven_faulty | do(prepare_ahead))",
+  "observe_form": "P(oven_faulty | prepare_ahead)"
+ },
+ {
+  "id": "dinner-13",
+  "world": "dinner",
+  "kind": "do",
+  "gold": "P(has_restriction(ben) | do(late_guest(chloe)))",
+  "observe_form": "P(has_restriction(ben) | late_guest(chloe))"
+ },
+ {
+  "id": "dinner-14",
+  "world": "dinner",
+  "kind": "do",
+  "gold": "P(someone_hungry | do(late_guest(alice)))",
+  "observe_form": "P(someone_hungry | late_guest(alice))"
+ },
+ {
+  "id": "dinner-15",
+  "world": "dinner",
+  "kind": "do",
+  "gold": "P(oven_faulty | do(goes_well))",
+  "observe_form": "P(oven_faulty | goes_well)"
+ },
+ {
+  "id": "dinner-16",
+  "world": "dinner",
+  "kind": "cf",
+  "gold": "P(spoiled @ not dinner_late | spoiled, dinner_late)"
+ },
+ {
+  "id": "dinner-17",
+  "world": "dinner",
+  "kind": "cf",
+  "gold": "P(dinner_late @ not oven_faulty | dinner_late, oven_faulty)"
+ },
+ {
+  "id": "dinner-18",
+  "world": "dinner",
+  "kind": "cf",
+  "gold": "P(main_burns @ not late_guest(alice) | main_burns, late_guest(alice))"
+ },
+ {
+  "id": "dinner-19",
+  "world": "dinner",
+  "kind": "distribution",
+  "gold": "P(has_restriction(X) | dinner_late)"
+ },
+ {
+  "id": "dinner-20",
+  "world": "dinner",
+  "kind": "distribution",
+  "gold": "P(has_restriction(X) | guests_late)"
+ },
+ {
+  "id": "dinner-21",
+  "world": "dinner",
+  "kind": "distribution",
+  "gold": "P(late_guest(X) | not asked_ahead)"
+ },
+ {
+  "id": "dinner-22",
+  "world": "dinner",
+  "kind": "why",
+  "gold": "why P(has_restriction(alice) | late_guest(alice))"
+ },
+ {
+  "id": "dinner-23",
+  "world": "dinner",
+  "kind": "why",
+  "gold": "why P(late_guest(ben) | someone_hungry)"
+ }
+]

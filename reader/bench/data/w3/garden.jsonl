@@ -1,0 +1,72 @@
+{"id": "garden-00", "utterance": "Plenty of things can go wrong in a backyard summer. How likely is it that most of the tomato crop is lost?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "garden-00", "utterance": "chance i lose most the crop?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "garden-00", "utterance": "What is the probability that the tomato harvest is ruined this year?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "garden-01", "utterance": "I have a holiday planned for mid-summer. How likely is it that I go away?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "garden-01", "utterance": "prob im away for vacay in summer?", "reading": "gold", "tags": ["casual", "typo", "terse"]}
+{"id": "garden-01", "utterance": "What is the chance I am off on holiday for a week or two this summer?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "garden-02", "utterance": "The tomato patch sits somewhere in the yard. How likely is it that the plants are in the shade?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "garden-02", "utterance": "shade spot prob?", "reading": "gold", "tags": ["terse"]}
+{"id": "garden-02", "utterance": "How probable is it that the bed gets no direct sun and sits in shade?", "reading": "gold", "tags": ["formal", "question-word", "synonym"]}
+{"id": "garden-03", "utterance": "My neighbour might come over with a watering can. How likely is it that the neighbour waters the plants?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "garden-03", "utterance": "odds neighbor waters my tomatoes?", "reading": "gold", "tags": ["casual", "typo", "terse"]}
+{"id": "garden-03", "utterance": "What is the chance a neighbour takes care of the watering while I am gone?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "garden-04", "utterance": "This summer I am hoping for a decent crop. How likely is it that I get a good harvest?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "garden-04", "utterance": "prob the tomatoes do well this year?", "reading": "gold", "tags": ["synonym", "terse", "casual"]}
+{"id": "garden-04", "utterance": "Will the plants bear well this summer? What are the odds?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "garden-05", "utterance": "The bed has a timer-driven drip line running to it. Given that, how likely are the plants to grow well?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "garden-05", "utterance": "if i have automatic watering, how likely are the plants growing well?", "reading": "gold", "tags": ["casual", "synonym", "question-word"]}
+{"id": "garden-05", "utterance": "Knowing the bed has a drip system, what are the odds the plants grow healthily?", "reading": "gold", "tags": ["formal", "synonym", "question-word"]}
+{"id": "garden-06", "utterance": "The plants are drying out. Given that, how likely is it that I end up with more tomatoes than I can eat?", "reading": "gold", "tags": ["statement-first", "question-word", "verbose"]}
+{"id": "garden-06", "utterance": "plants r dry, so prob i got way too many tomatoes?", "reading": "gold", "tags": ["casual", "typo", "question-word"]}
+{"id": "garden-06", "utterance": "Knowing the plants are water stressed, what is the chance of a glut of tomatoes?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "garden-07", "utterance": "The crop was ruined. Given that, how likely is it that the plants sit in partial sun?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "garden-07", "utterance": "crop's gone. prob the spot is partial sun?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "garden-07", "utterance": "If most of the harvest was lost, what are the odds the bed gets part sun?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "garden-08", "utterance": "The plants are not water stressed. Given that, how likely is it that they get full sun?", "reading": "gold", "tags": ["negation", "statement-first", "question-word"]}
+{"id": "garden-08", "utterance": "no water stress, so are they in full sun prob?", "reading": "gold", "tags": ["negation", "casual", "terse"]}
+{"id": "garden-08", "utterance": "If the plants are not drying out, what are the odds they get full sun?", "reading": "gold", "tags": ["negation", "synonym", "question-word"]}
+{"id": "garden-09", "utterance": "The plants have blight. Given that, how likely is it that they are shaded?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "garden-09", "utterance": "blight on the tomatoes, odds it's a shady spot?", "reading": "gold", "tags": ["casual", "synonym", "terse"]}
+{"id": "garden-09", "utterance": "Knowing blight has hit the patch, how probable is it that the spot is in shade?", "reading": "gold", "tags": ["formal", "question-word"]}
+{"id": "garden-10", "utterance": "The plants get full sun. Given that, how likely is it that the neighbour waters them?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "garden-10", "utterance": "bed is in full sun, prob neighbour waters?", "reading": "gold", "tags": ["casual", "terse"]}
+{"id": "garden-10", "utterance": "If the tomatoes sit in full sun, what are the odds the neighbour waters them?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "garden-11", "utterance": "Suppose I make sure the plants are not in the shade. How likely is blight?", "reading": "gold", "tags": ["negation", "formal", "question-word"]}
+{"id": "garden-11", "utterance": "The plants are not in the shade. Given that, how likely is blight?", "reading": "observe", "tags": ["negation", "statement-first", "question-word"]}
+{"id": "garden-11", "utterance": "if i shift the plants out of the shade, prob of blight?", "reading": "gold", "tags": ["negation", "casual", "question-word"]}
+{"id": "garden-12", "utterance": "Suppose I put the plants in full sun. How likely are hornworms?", "reading": "gold", "tags": ["formal", "question-word"]}
+{"id": "garden-12", "utterance": "The plants are in full sun. Given that, how likely are hornworms?", "reading": "observe", "tags": ["statement-first", "question-word"]}
+{"id": "garden-12", "utterance": "If I plant the tomatoes in full sun, will hornworms show up?", "reading": "both", "tags": ["synonym", "question-word"]}
+{"id": "garden-13", "utterance": "Suppose I somehow force a glut of tomatoes. How likely is the bed to be in partial sun?", "reading": "gold", "tags": ["formal", "question-word"]}
+{"id": "garden-13", "utterance": "I have too many tomatoes. Given that, how likely is the bed in partial sun?", "reading": "observe", "tags": ["statement-first", "question-word"]}
+{"id": "garden-13", "utterance": "what if i make too many tomatoes? odds the spot is part sun?", "reading": "gold", "tags": ["casual", "question-word"]}
+{"id": "garden-14", "utterance": "Suppose I make sure there are no hornworms. How likely is pest damage?", "reading": "gold", "tags": ["negation", "formal", "question-word"]}
+{"id": "garden-14", "utterance": "There are no hornworms. How likely is there pest damage?", "reading": "observe", "tags": ["negation", "statement-first", "question-word"]}
+{"id": "garden-14", "utterance": "if i get rid of all the hornworms, odds of pest damage?", "reading": "gold", "tags": ["negation", "synonym", "question-word"]}
+{"id": "garden-15", "utterance": "Suppose I cause blight on the plants. How likely are the flowers to drop?", "reading": "gold", "tags": ["formal", "question-word"]}
+{"id": "garden-15", "utterance": "The plants have blight. Given that, how likely is blossom drop?", "reading": "observe", "tags": ["statement-first", "question-word"]}
+{"id": "garden-15", "utterance": "if i infect the plants with blight, prob the blossoms fall off?", "reading": "gold", "tags": ["casual", "synonym", "question-word"]}
+{"id": "garden-16", "utterance": "The plants are water stressed, and I was away on vacation. Had I not gone on vacation, would the plants still be water stressed?", "reading": "gold", "tags": ["negation", "statement-first", "verbose"]}
+{"id": "garden-16", "utterance": "plants dried out and i was on vacay. if i hadnt gone away would they still be stressed?", "reading": "gold", "tags": ["negation", "casual", "typo"]}
+{"id": "garden-16", "utterance": "Water stress hit the plants while I was on holiday. Had I not been away, would they still have dried out?", "reading": "gold", "tags": ["negation", "synonym"]}
+{"id": "garden-17", "utterance": "The soil is rich, and I added compost. Had I not added compost, would the soil still be rich?", "reading": "gold", "tags": ["negation", "statement-first", "question-word"]}
+{"id": "garden-17", "utterance": "soils rich and i put compost in. if i hadnt added compost, would it still be rich?", "reading": "gold", "tags": ["negation", "casual", "typo"]}
+{"id": "garden-17", "utterance": "I amended the soil with compost and it turned out rich. Had I not added the compost, would the soil have been rich anyway?", "reading": "gold", "tags": ["negation", "synonym", "verbose"]}
+{"id": "garden-18", "utterance": "Pests damaged the plants, and hornworms were there. Had there been no hornworms, would the pests still have damaged the plants?", "reading": "gold", "tags": ["negation", "statement-first", "verbose"]}
+{"id": "garden-18", "utterance": "pest dmg and hornworms both. if no hornworms, would there still be pest damage?", "reading": "gold", "tags": ["negation", "casual", "terse"]}
+{"id": "garden-18", "utterance": "The bugs chewed up the crop while hornworms were present. Had the hornworms not been around, would the bugs have chewed the plants anyway?", "reading": "gold", "tags": ["negation", "synonym", "verbose"]}
+{"id": "garden-19", "utterance": "The neighbour is watering the plants. Which spot in the yard are they most likely in?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "garden-19", "utterance": "neighbours watering, which spot prob?", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "garden-19", "utterance": "Given that a neighbour takes care of the watering, which bed position is most probable?", "reading": "gold", "tags": ["synonym", "formal", "question-word"]}
+{"id": "garden-20", "utterance": "The crop was ruined. Which sun exposure is most likely for the bed?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "garden-20", "utterance": "crops toast, which spot is most likely?", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "garden-20", "utterance": "If most of the tomatoes were lost, which spot is the bed most likely in?", "reading": "gold", "tags": ["synonym", "question-word"]}
+{"id": "garden-21", "utterance": "The tomatoes have blossom end rot. Which spot is the patch most likely in?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "garden-21", "utterance": "blossom end rot happening, which spot? prob", "reading": "gold", "tags": ["casual", "terse", "question-word"]}
+{"id": "garden-21", "utterance": "With blossom-end rot showing up, which placement of the plants is most probable?", "reading": "gold", "tags": ["synonym", "formal", "question-word"]}
+{"id": "garden-22", "utterance": "I have more tomatoes than I can eat. Why would the neighbour be watering the plants?", "reading": "gold", "tags": ["statement-first", "question-word"]}
+{"id": "garden-22", "utterance": "why would neighbor water if i got too many tomatoes", "reading": "gold", "tags": ["casual", "typo", "question-word"]}
+{"id": "garden-22", "utterance": "Explain why a neighbour's watering would go along with a glut of tomatoes.", "reading": "gold", "tags": ["formal", "synonym"]}
+{"id": "garden-23", "utterance": "There are no hornworms. Why would the tomatoes get blossom end rot?", "reading": "gold", "tags": ["negation", "statement-first", "question-word"]}
+{"id": "garden-23", "utterance": "no hornworms, why blossom end rot tho", "reading": "gold", "tags": ["negation", "casual", "terse", "question-word"]}
+{"id": "garden-23", "utterance": "Explain why blossom-end rot becomes likely when there are no hornworms.", "reading": "gold", "tags": ["negation", "formal", "synonym"]}

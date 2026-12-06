@@ -1,0 +1,151 @@
+%% title: Will our day hike go well?
+%% about: A day hike in the hills where the weather, a muddy trail, the group's fitness, a late start, getting lost and an injury combine to decide whether we get home safe, dry and before dark.
+%% try: P(went_well | forecast(bad))
+%% try: P(out_after_dark | do(not late_start))
+%% try: P(out_after_dark @ turned_back_early | out_after_dark, late_start)
+%% try: why P(injured | muddy_trail, not group_fit)
+%% try: P(weather(W) | forecast(bad))
+%% try: P(got_lost | do(not brought_map))
+%% try: P(went_well | late_start, not group_fit)
+
+% The causal story, top to bottom:
+%
+%   weather ------> forecast                (the forecast is a noisy reading of the weather)
+%      |  \
+%      |   +------> poor visibility -----> getting lost  <---- no map
+%      |                                        |
+%   overnight rain, weather -> muddy trail -> slow pace <---- group not fit
+%                                   |           |
+%                                   |           +--> we turn back early? <-- bad forecast
+%                                   |           |
+%   slow carpool, unfit group -> late start --> out after dark <-- getting lost
+%                                   |                  |
+%                                   +----> injury <----+   (mud, tiredness, stumbling in the dark)
+%
+%   weather, rain gear ------> soaked and cold
+%
+%   the hike went well = nobody hurt, home before dark, not soaked and cold.
+%
+% Every number below is ILLUSTRATIVE: an estimate for one imaginary group on a
+% moderate 15 km hill trail, picked to be plausible, not measured.
+%
+% Modeling choices:
+% - Rules with a probability are independent causes that combine as noisy-or.
+% - `turned_back_early` is a choice the group makes for a reason (a bad
+%   forecast, a slow pace), so observing it is not the same as forcing it.
+%   Compare P(out_after_dark | turned_back_early) with
+%   P(out_after_dark | do(turned_back_early)).
+
+% ---------------------------------------------------------------- the weather
+0.6::weather(clear) ; 0.3::weather(showers) ; 0.1::weather(storm).
+
+% We read the forecast the night before. It is often right, with false alarms.
+0.85::forecast(bad) :- weather(storm).
+0.5::forecast(bad)  :- weather(showers).
+0.1::forecast(bad)  :- weather(clear).
+
+% Cloud and rain on the ridge hide the trail markers.
+0.05::poor_visibility.
+0.4::poor_visibility :- weather(showers).
+0.9::poor_visibility :- weather(storm).
+
+% ---------------------------------------------------------------- the trail
+0.3::rained_overnight.
+
+0.05::muddy_trail.
+0.7::muddy_trail :- rained_overnight.
+0.6::muddy_trail :- weather(showers).
+0.9::muddy_trail :- weather(storm).
+
+% ---------------------------------------------------------------- the group
+0.7::group_fit.                    % everyone can keep up a steady pace
+0.8::brought_map.                  % a paper map or an offline map app
+0.75::brought_rain_gear.           % proper jackets for everyone
+
+% A late start: the carpool is slow, or someone less keen is slow to get going.
+0.25::slow_carpool.
+0.05::late_start.
+0.8::late_start :- slow_carpool.
+0.2::late_start :- \+ group_fit.
+
+% Slow pace on the trail.
+0.05::slow_pace.
+0.7::slow_pace :- \+ group_fit.
+0.4::slow_pace :- muddy_trail.
+
+% ---------------------------------------------------------------- decisions on the trail
+% We cut the route short and skip the summit loop if the forecast was bad or we are slow.
+0.4::turned_back_early :- forecast(bad).
+0.3::turned_back_early :- slow_pace.
+0.05::turned_back_early.
+
+% ---------------------------------------------------------------- getting lost
+0.04::got_lost.
+0.25::got_lost :- poor_visibility.
+0.2::got_lost  :- \+ brought_map.
+
+% ---------------------------------------------------------------- running out of daylight
+% Turning back early leaves a buffer that absorbs most of the delays.
+0.6::out_after_dark  :- late_start, slow_pace, \+ turned_back_early.
+0.2::out_after_dark  :- late_start, \+ turned_back_early.
+0.2::out_after_dark  :- slow_pace, \+ turned_back_early.
+0.4::out_after_dark  :- got_lost.
+0.1::out_after_dark  :- late_start, turned_back_early.
+0.02::out_after_dark.
+
+% ---------------------------------------------------------------- injury
+% A twisted ankle, a bad fall, a knee that gives out.
+0.02::injured.
+0.08::injured :- muddy_trail.
+0.08::injured :- \+ group_fit.      % tired legs make clumsy feet
+0.15::injured :- out_after_dark.     % stumbling down by headlamp
+0.05::injured :- got_lost.           % off-trail scrambling
+
+% ---------------------------------------------------------------- comfort
+0.5::soaked_and_cold  :- weather(showers), \+ brought_rain_gear.
+0.1::soaked_and_cold  :- weather(showers), brought_rain_gear.
+0.95::soaked_and_cold :- weather(storm), \+ brought_rain_gear.
+0.4::soaked_and_cold  :- weather(storm), brought_rain_gear.
+
+% ---------------------------------------------------------------- outcomes
+reached_summit :- \+ turned_back_early, \+ got_lost.
+
+went_well :- \+ injured, \+ out_after_dark, \+ soaked_and_cold.
+
+% ---------------------------------------------------------------- words
+describe(weather(W), "the weather is W").
+describe(weather(clear), "the weather is clear").
+describe(weather(clear), "it is sunny").
+describe(weather(showers), "there are showers").
+describe(weather(showers), "it rains").
+describe(weather(storm), "there is a storm").
+describe(forecast(bad), "the forecast is bad").
+describe(forecast(bad), "the forecast says rain").
+describe(poor_visibility, "visibility is poor").
+describe(poor_visibility, "it is foggy on the ridge").
+describe(rained_overnight, "it rained overnight").
+describe(muddy_trail, "the trail is muddy").
+describe(muddy_trail, "trail conditions are bad").
+describe(group_fit, "the group is fit").
+describe(group_fit, "everyone is in good shape").
+describe(brought_map, "we bring a map").
+describe(brought_map, "we brought a map").
+describe(brought_rain_gear, "we bring rain gear").
+describe(brought_rain_gear, "we brought rain jackets").
+describe(slow_carpool, "the carpool is slow").
+describe(late_start, "we start late").
+describe(late_start, "we got a late start").
+describe(slow_pace, "we hike slowly").
+describe(slow_pace, "the pace is slow").
+describe(turned_back_early, "we turn back early").
+describe(turned_back_early, "we cut the hike short").
+describe(got_lost, "we get lost").
+describe(got_lost, "we got lost").
+describe(out_after_dark, "we are out after dark").
+describe(out_after_dark, "we finish in the dark").
+describe(injured, "someone gets injured").
+describe(injured, "someone gets hurt").
+describe(soaked_and_cold, "we get soaked and cold").
+describe(reached_summit, "we reach the summit").
+describe(went_well, "the hike goes well").
+describe(went_well, "the hike went well").
