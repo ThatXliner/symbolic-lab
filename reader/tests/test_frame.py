@@ -1,0 +1,68 @@
+"""What the `frame` reader makes of plain English, on a world small enough to read at a glance."""
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from reader import Context, WorldInfo  # noqa: E402
+from reader.frame import read  # noqa: E402
+
+INFO = WorldInfo.from_dict({
+    "predicates": [{"name": n, "arity": a, "probabilistic": True}
+                   for n, a in [("rain", 0), ("late", 0), ("set_alarm", 0), ("take", 1)]],
+    "domains": {"take/1/0": ["bike", "car", "train"]},
+    "atoms": ["rain", "late", "set_alarm", "take(bike)", "take(car)", "take(train)"],
+    "describe": [],
+})
+
+
+def readings(text: str) -> list[str]:
+    return read(text, Context(INFO)).readings
+
+
+def test_bare_probability():
+    assert readings("How likely is it that I am late?") == ["P(late)"]
+    assert readings("late?") == ["P(late)"]
+
+
+def test_a_condition_about_the_world_is_an_observation():
+    assert readings("If it rains, will I be late?") == ["P(late | rain)"]
+    assert readings("It is raining. What are the odds I'm late?") == ["P(late | rain)"]
+    assert readings("how likely am i to be late when it rains") == ["P(late | rain)"]
+
+
+def test_negation():
+    assert readings("Given that it does not rain, how likely am I to be late?") == ["P(late | not rain)"]
+
+
+def test_a_hypothetical_choice_is_an_intervention():
+    assert readings("What if I take the car, will I be late?") == ["P(late | do(take(car)))"]
+    assert readings("Suppose I make sure it rains. Will I be late?") == ["P(late | do(rain))"]
+
+
+def test_if_i_act_is_read_both_ways():
+    assert readings("If I take the car, will I be late?") == ["P(late | do(take(car)))", "P(late | take(car))"]
+
+
+def test_given_that_i_act_is_an_observation():
+    assert readings("Given that I take the car, how likely am I to be late?") == ["P(late | take(car))"]
+
+
+def test_counterfactual_keeps_the_stated_facts_as_evidence():
+    assert readings("It rained and I was late. Had it not rained, would I have been late?") == [
+        "P(late @ not rain | late, rain)"]
+    assert readings("rain, late. no rain - still late?") == ["P(late @ not rain | late, rain)"]
+
+
+def test_which_asks_for_a_distribution():
+    assert readings("If it rains, which do I take?") == ["P(take(X) | rain)"]
+
+
+def test_why_asks_for_an_explanation():
+    assert readings("Why would I be late if it rains?") == ["why P(late | rain)"]
+
+
+def test_unknown_words_are_not_guessed_at():
+    assert readings("Will the stock market crash?") == []
+    assert readings("If the bridge is closed, will I be late?") == []
