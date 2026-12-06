@@ -21,7 +21,7 @@ CONTRACTIONS = {
 }
 CHAT = {
     "u": "you", "ur": "your", "r": "are", "y": "why", "wat": "what", "wut": "what", "whats": "what is",
-    "hows": "how is", "thats": "that is", "im": "i am", "ill": "i will", "ive": "i have", "id": "i would",
+    "hows": "how is", "thats": "that is", "im": "i am", "ive": "i have", "id": "i would",
     "dont": "do not", "doesnt": "does not", "didnt": "did not", "isnt": "is not", "wasnt": "was not",
     "wont": "will not", "cant": "can not", "wouldnt": "would not", "couldnt": "could not", "hadnt": "had not",
     "havent": "have not", "arent": "are not", "werent": "were not", "shouldnt": "should not",
@@ -45,15 +45,31 @@ turns turned out had would've have, without unless
 """.split())
 
 
+# "ill" is the adjective after a linking word or before a preposition ("fell ill", "ill with flu"),
+# and an apostrophe-less "i'll" otherwise ("ill take the car").
+_ILL_ADJECTIVE_BEFORE = set("am is are was were be been being get gets got getting fall falls fell falling feel feels felt "
+                            "feeling become becomes became seem seems seemed look looks looked very so too really more "
+                            "less critically seriously gravely mentally terminally chronically probably".split())
+_ILL_ADJECTIVE_AFTER = set("with from of for and or but in at to today tomorrow now again".split())
+
+
+def _ill(prev: str | None, nxt: str | None) -> str:
+    if nxt is None or prev in _ILL_ADJECTIVE_BEFORE or nxt in _ILL_ADJECTIVE_AFTER:
+        return "ill"
+    return "i will"
+
+
 def normalize(text: str) -> str:
     t = text.lower().replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
     for k, v in CONTRACTIONS.items():
         if k.startswith("'") or k == "n't":
             t = t.replace(k, v)
     t = re.sub(r"[^\w'\s/%-]", " ", t)
+    raw = [w.strip("'-") for w in t.split()]
     words = []
-    for w in t.split():
-        w = w.strip("'-")
+    for i, w in enumerate(raw):
+        if w == "ill":
+            w = _ill(raw[i - 1] if i else None, raw[i + 1] if i + 1 < len(raw) else None)
         w = CONTRACTIONS.get(w, CHAT.get(w, w))
         if w:
             words.append(w)
@@ -72,23 +88,54 @@ def wordnet() -> dict:
     return json.loads(gzip.decompress(path.read_bytes()))
 
 
+@lru_cache(maxsize=1)
+def paraphrases() -> dict[str, frozenset[str]]:
+    """Everyday stand-ins WordNet misses (damp/wet, crash/accident), from data/paraphrases.txt."""
+    out: dict[str, set[str]] = {}
+    for line in (DATA / "paraphrases.txt").read_text().splitlines():
+        group = line.split("#")[0].split()
+        for w in group:
+            out.setdefault(w, set()).update(group)
+    return {w: frozenset(g - {w}) for w, g in out.items()}
+
+
 def known_word(w: str) -> bool:
     return w in FUNCTION or w in wordnet()["index"] or w in wordnet()["links"]
 
 
+_IRREGULAR = """wear wore worn|take took taken|give gave given|get got gotten|ring rang rung|go went gone|run ran|
+sleep slept|oversleep overslept|catch caught|break broke broken|fall fell fallen|lose lost|leave left|make made|
+meet met|drive drove driven|ride rode ridden|come came|see saw seen|be was were been|have had|do did done|
+know knew known|grow grew grown|throw threw thrown|blow blew blown|fly flew flown|steal stole stolen|
+wake woke woken|forget forgot forgotten|choose chose chosen|freeze froze frozen|speak spoke spoken|
+write wrote written|send sent|spend spent|build built|hold held|keep kept|feel felt|stand stood|sit sat|pay paid|
+say said|tell told|think thought|bring brought|buy bought|fight fought|teach taught|sell sold|shake shook shaken|
+lead led|feed fed|bleed bled|light lit|shoot shot|stick stuck|strike struck|sweep swept|deal dealt|mean meant|
+hear heard|win won|sink sank sunk|sing sang sung|begin began begun|drink drank drunk|swim swam swum|rise rose risen|
+bite bit bitten|hide hid hidden|tear tore torn|swear swore sworn|bear bore born|find found|eat ate eaten|
+show showed shown|draw drew drawn|withdraw withdrew withdrawn|shrink shrank shrunk|spread spread|dry dried|
+die died|lie lay lain|lay laid|rain rained|slip slipped|skip skipped|stop stopped|trip tripped|ship shipped"""
+IRREGULAR = {form: forms.split()[0] for forms in _IRREGULAR.replace("\n", "").split("|") for form in forms.split()[1:]}
+
 _SUFFIXES = (("ies", "y"), ("ied", "y"), ("ying", "ie"), ("ves", "f"), ("sses", "ss"), ("ses", "s"), ("es", "e"),
              ("es", ""), ("s", ""), ("ed", "e"), ("ed", ""), ("ing", "e"), ("ing", ""), ("er", ""), ("est", ""),
              ("ly", ""), ("ness", ""), ("iness", "y"))
+# A word the dictionary lists is its own entry, not a comparative: trigger, corner, summer.
+_COMPARATIVE = {"er", "est"}
 
 
 @lru_cache(maxsize=100_000)
 def stem(w: str) -> str:
-    """The dictionary form of w when a suffix rule finds one, else w."""
+    """The dictionary form of w when an irregular form or a suffix rule finds one, else w."""
+    if w in IRREGULAR:
+        return IRREGULAR[w]
     if len(w) <= 3:
         return w
     index = wordnet()["index"]
     for suf, rep in _SUFFIXES:
         if w.endswith(suf) and len(w) - len(suf) >= 2:
+            if suf in _COMPARATIVE and w in index:
+                break
             base = w[: len(w) - len(suf)] + rep
             if base in index or base in FUNCTION:
                 return base
@@ -108,6 +155,7 @@ def related(w: str) -> frozenset[str]:
         out.add(other)
         for i in wn["index"].get(other, [])[:2]:
             out.update(wn["synsets"][i])
+    out |= paraphrases().get(w, frozenset())
     out.discard(w)
     return frozenset(x for x in out if " " not in x)
 

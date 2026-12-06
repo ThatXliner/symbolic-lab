@@ -69,25 +69,6 @@ MONTH_ABBR = {"jan": "1", "feb": "2", "mar": "3", "apr": "4", "jun": "6", "jul":
               "sep": "9", "sept": "9", "oct": "10", "nov": "11", "dec": "12"}
 ONE_BLOCKERS = {"at", "least", "the", "which", "no", "any", "some", "every", "each", "this", "that", "only"}
 
-_IRREGULAR = """wear wore worn|take took taken|give gave given|get got gotten|ring rang rung|go went gone|run ran|
-sleep slept|oversleep overslept|catch caught|break broke broken|fall fell fallen|lose lost|leave left|make made|
-meet met|drive drove driven|ride rode ridden|come came|see saw seen|be was were been|have had|do did done|
-know knew known|grow grew grown|throw threw thrown|blow blew blown|fly flew flown|steal stole stolen|
-wake woke woken|forget forgot forgotten|choose chose chosen|freeze froze frozen|speak spoke spoken|
-write wrote written|send sent|spend spent|build built|hold held|keep kept|feel felt|stand stood|sit sat|pay paid|
-say said|tell told|think thought|bring brought|buy bought|fight fought|teach taught|sell sold|shake shook shaken|
-lead led|feed fed|bleed bled|light lit|shoot shot|stick stuck|strike struck|sweep swept|deal dealt|mean meant|
-hear heard|win won|sink sank sunk|sing sang sung|begin began begun|drink drank drunk|swim swam swum|rise rose risen|
-bite bit bitten|hide hid hidden|tear tore torn|swear swore sworn|bear bore born|find found|eat ate eaten|
-show showed shown|draw drew drawn|withdraw withdrew withdrawn|shrink shrank shrunk|spread spread|dry dried|
-die died|lie lay lain|lay laid|rain rained|slip slipped|skip skipped|stop stopped|trip tripped|ship shipped"""
-LEMMA = {form: forms.split()[0] for forms in _IRREGULAR.replace("\n", "").split("|") for form in forms.split()[1:]}
-
-
-def lemma(w: str) -> str:
-    return LEMMA.get(w) or L.stem(w)
-
-
 # Opposites that are two sides of one event or two kinds of one thing, not a thing and its absence.
 CONVERSES = set("""give take buy sell lend borrow send receive come go push pull teach learn boy girl son
 daughter man woman male female brother sister husband wife mother father parent child day night first last
@@ -322,12 +303,8 @@ class World:
     def _expand(self, w: str):
         s = L.stem(w)
         self.reverse.setdefault(w, []).append((w, 1.0, False))
-        for form in {s, lemma(w)} - {w}:
-            self.reverse.setdefault(form, []).append((w, 0.92, False))
-        if lemma(w) != s:
-            for r in L.related(lemma(w)):
-                for form in {r, L.stem(r)}:
-                    self.reverse.setdefault(form, []).append((w, 0.7, False))
+        if s != w:
+            self.reverse.setdefault(s, []).append((w, 0.92, False))
         for r in L.related(w) | L.related(s):
             for form in {r, L.stem(r)}:
                 self.reverse.setdefault(form, []).append((w, 0.7, False))
@@ -346,9 +323,8 @@ class World:
             if word not in best or best[word][0] < strength:
                 best[word] = (strength, flip)
 
-        s = L.stem(w)
-        base = lemma(w)
-        for form in dict.fromkeys((w, s, base)):
+        s = base = L.stem(w)
+        for form in dict.fromkeys((w, s)):
             for word, strength, flip in self.reverse.get(form, ()):
                 if word == w:
                     add(word, 1.0, flip)
