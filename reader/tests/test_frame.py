@@ -72,6 +72,11 @@ def test_why_asks_for_an_explanation():
     assert readings("Why would I be late if it rains?") == ["why P(late | rain)"]
 
 
+def test_point_to_and_follow_from_name_the_condition():
+    assert readings("Explain why being late would point to rain.") == ["why P(rain | late)"]
+    assert readings("Explain why being late would follow from rain.") == ["why P(late | rain)"]
+
+
 def test_unknown_words_are_not_guessed_at():
     assert readings("Will the stock market crash?") == []
     assert readings("If the bridge is closed, will I be late?") == []
