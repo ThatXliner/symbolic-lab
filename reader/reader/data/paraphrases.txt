@@ -1,0 +1,19 @@
+# Everyday English words that stand in for each other in casual speech but that
+# WordNet's first senses do not connect. One group per line, dictionary forms.
+damp wet soaked soggy moist drenched
+rain pour drizzle shower downpour
+crash accident collision wreck
+burglary robbery break-in burglar thief rob burgle
+overloaded swamped overwhelmed
+sick ill unwell
+late tardy
+cloudy overcast
+earthquake quake tremor
+tired exhausted fatigued drained
+contagious infectious
+fix repair mend
+outage blackout
+small tiny
+large big huge
+flat puncture
+jam gridlock congestion

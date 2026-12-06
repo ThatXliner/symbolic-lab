@@ -31,6 +31,15 @@ def test_a_machine_that_dies_fails():
     assert "fail" in related("die")
 
 
+
+def test_everyday_stand_ins_wordnet_misses_are_related():
+    assert "wet" in related("damp")
+    assert "accident" in related("crash")
+    assert "burglary" in related("rob")
+    assert "late" in related("tardy")
+    assert "rain" not in related("wet")
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

@@ -88,6 +88,17 @@ def wordnet() -> dict:
     return json.loads(gzip.decompress(path.read_bytes()))
 
 
+@lru_cache(maxsize=1)
+def paraphrases() -> dict[str, frozenset[str]]:
+    """Everyday stand-ins WordNet misses (damp/wet, crash/accident), from data/paraphrases.txt."""
+    out: dict[str, set[str]] = {}
+    for line in (DATA / "paraphrases.txt").read_text().splitlines():
+        group = line.split("#")[0].split()
+        for w in group:
+            out.setdefault(w, set()).update(group)
+    return {w: frozenset(g - {w}) for w, g in out.items()}
+
+
 def known_word(w: str) -> bool:
     return w in FUNCTION or w in wordnet()["index"] or w in wordnet()["links"]
 
@@ -144,6 +155,7 @@ def related(w: str) -> frozenset[str]:
         out.add(other)
         for i in wn["index"].get(other, [])[:2]:
             out.update(wn["synsets"][i])
+    out |= paraphrases().get(w, frozenset())
     out.discard(w)
     return frozenset(x for x in out if " " not in x)
 
