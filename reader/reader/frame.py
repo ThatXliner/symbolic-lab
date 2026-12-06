@@ -1240,9 +1240,10 @@ class Builder:
                 return None
             frame.cf = [(got.atom, got.neg)]
             evidence = {target.atom: False, got.atom: not got.neg}
-            for idx, (m, other, _) in enumerate(literals):
-                if idx != antecedent and other.atom not in evidence:
-                    evidence[other.atom] = other.neg
+            if any(other.atom not in evidence for _, other, _ in literals):
+                # a third stated fact is nearly always the outcome or the premise said again in other
+                # words and grounded to another atom; keeping or dropping it would be a guess
+                return None
             frame.evidence = [(a, n) for a, n in evidence.items()]
         else:
             for mode, got, it in literals:

@@ -55,6 +55,10 @@ def test_counterfactual_keeps_the_stated_facts_as_evidence():
     assert readings("rain, late. no rain - still late?") == ["P(late @ not rain | late, rain)"]
 
 
+def test_a_counterfactual_with_a_third_stated_fact_is_not_guessed_at():
+    assert readings("It rained, I set the alarm, and I was late. Had it not rained, would I have been late?") == []
+
+
 def test_had_after_the_question_marks_the_counterfactual():
     assert readings("Given that rain fell and I was late, would I have been late had rain not fallen?") == [
         "P(late @ not rain | late, rain)"]
