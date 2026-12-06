@@ -167,6 +167,7 @@ STATE_WORDS = {"by", "already"}
 EVENT_WORDS = {"on", "during"}
 INACTIVE = {"silent", "quiet", "inactive", "dormant"}   # `the alarm stays silent`: the thing is not happening
 KEEP_LOSE = {"keep", "retain"}
+LOSE = {"lose", "loses", "losing", "lost"}
 PERFECT_AUX = {"has", "have", "had", "having", "hasnt", "havent", "hadnt"}
 QSTART = {"QP", "AUX", "WH", "WOULD", "WHY", "EXPLAIN"}
 COND_MARKS = {"IF": "if", "IFONLY": "cf", "GIVEN": "obs", "WHEN": "obs", "WITH": "obs", "SUPPOSE": "sup",
@@ -279,6 +280,7 @@ class World:
             elif all(str(i) in self.const_words for i in range(1, 8)):
                 self.weekday_base = 1
         self.aspect = self._aspects()
+        self.says_lose = bool(LOSE & self.vocab)
         self.by_pred_templates: dict[str, list[int]] = {}
         for ti, t in enumerate(self.templates):
             self.by_pred_templates.setdefault(t.pred, []).append(ti)
@@ -837,7 +839,8 @@ class Grounder:
         negations = sum(1 for k in span if toks[k].w in NEGATORS or toks[k].cat in ("WITHOUT", "DOVN")
                         or (toks[k].w == "off" and "off" not in world.vocab and k > start
                             and toks[k - 1].w not in OFF_VERBS)
-                        or (toks[k].w in DO_VERBS_NEG and toks[k].cat == "" and toks[k].w not in world.vocab))
+                        or (toks[k].w in DO_VERBS_NEG and toks[k].cat == "" and toks[k].w not in world.vocab)
+                        or (toks[k].w in LOSE and not world.says_lose))
         mentions = [m for m in self.mentions if all(start <= k < end and k not in skip for k in m[1])]
         exact_const = {next(iter(m[1])) for m in mentions if len(m[1]) == 1 and m[2] >= 1.0
                        and toks[next(iter(m[1]))].w in world.const_words}

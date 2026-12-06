@@ -116,3 +116,18 @@ def test_a_silent_alarm_or_kept_power_is_a_denial():
     assert read_alarm("Suppose the alarm is forced to stay silent. Does Mary call?") == [
         "P(calls(mary) | do(not alarm))"]
     assert read_alarm("We kept our power. Does John call?") == ["P(calls(john) | not power_lost)"]
+
+
+GRID = WorldInfo.from_dict({
+    "predicates": [{"name": "powered", "arity": 1, "probabilistic": True}],
+    "domains": {"powered/1/0": ["north", "south"]},
+    "atoms": ["powered(north)", "powered(south)"],
+    "describe": [],
+})
+
+
+def test_losing_something_denies_it():
+    def read_grid(text):
+        return read(text, Context(GRID)).readings
+    assert read_grid("If the north loses power, is the south powered?") == ["P(powered(south) | not powered(north))"]
+    assert read_grid("Which district loses power?") == []
