@@ -868,7 +868,7 @@ class Grounder:
         context_consts = [c for a in context for c in parse_atom(a)[1]]
         units = {}
         for m in mentions:
-            if len(m[1]) == 1 and m[0].isdigit():
+            if len(m[1]) == 1 and m[0].isdigit() and toks[min(m[1])].w not in world.pred_words:
                 k = min(m[1])
                 if k - 1 in content and not toks[k - 1].w.isdigit():
                     units[k - 1] = m[1]

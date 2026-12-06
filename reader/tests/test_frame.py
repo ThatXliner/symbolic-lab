@@ -144,3 +144,21 @@ LOOPS = WorldInfo.from_dict({
 def test_an_ordinal_names_a_lettered_constant():
     assert read("The first pump leaks. Does the second pump leak?", Context(LOOPS)).readings == [
         "P(leaks(pump_b) | leaks(pump_a))"]
+||||||| parent of 98cdbdd (reader: a number word inside a predicate name is not a unit)
+
+
+
+
+OUTBREAK = WorldInfo.from_dict({
+    "predicates": [{"name": n, "arity": a, "probabilistic": True}
+                   for n, a in [("patient_zero", 1), ("recovers", 2)]],
+    "domains": {"patient_zero/1/0": ["ann", "bob"], "recovers/2/0": ["ann", "bob"], "recovers/2/1": ["0", "6"]},
+    "atoms": ["patient_zero(ann)", "patient_zero(bob)", "recovers(ann, 0)", "recovers(ann, 6)",
+              "recovers(bob, 0)", "recovers(bob, 6)"],
+    "describe": [],
+})
+
+
+def test_a_number_word_inside_a_name_is_part_of_the_name():
+    assert read("If Ann does not recover on day 6, who was patient zero?", Context(OUTBREAK)).readings == [
+        "P(patient_zero(X) | not recovers(ann, 6))"]
