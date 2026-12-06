@@ -1,0 +1,11 @@
+# source: semi-major axis and sidereal period of the six planets known before 1781, modern values at full precision; at this precision the six do not share one value of a^3/T^2, because each planet's own mass shifts its period slightly
+# units: a=AU, T=day, e=1, incl=1
+# label: body
+# group: primary
+body,primary,a,T,e,incl
+Mercury,Sun,0.3871,87.97,0.2056,7.00
+Venus,Sun,0.7233,224.70,0.0068,3.39
+Earth,Sun,1.0000,365.26,0.0167,0.00
+Mars,Sun,1.5237,686.98,0.0934,1.85
+Jupiter,Sun,5.2029,4332.6,0.0489,1.30
+Saturn,Sun,9.537,10759,0.0565,2.49

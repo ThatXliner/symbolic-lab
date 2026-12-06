@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "discovery"
+version = "0.1.0"
+description = "Classical scientific theory discovery: formula search, units, MDL, and contradiction repair, with no neural networks."
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["sympy>=1.12"]
+
+[project.urls]
+Homepage = "https://github.com/ThatXliner/symbolic-lab/tree/main/discovery"
+
+[tool.setuptools.packages.find]
+include = ["discovery*"]
+
+[tool.setuptools.package-data]
+discovery = ["data/*.csv"]

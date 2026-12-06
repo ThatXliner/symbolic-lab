@@ -1,0 +1,9 @@
+# source: semi-major axis and sidereal period of the four moons Galileo found in 1610, modern values rounded to 3 figures for distance and 4 for period
+# units: a=km, T=day
+# label: body
+# group: primary
+body,primary,a,T
+Io,Jupiter,4.22e5,1.769
+Europa,Jupiter,6.71e5,3.551
+Ganymede,Jupiter,1.07e6,7.155
+Callisto,Jupiter,1.88e6,16.69
