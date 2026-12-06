@@ -102,6 +102,9 @@ PASSIVE_BEFORE = {"is", "was", "are", "were", "be", "been", "being", "gets", "go
 IMPERATIVE_OBJECT = set("the a an my our your his her their them him out".split())
 AUX = set("will is are am was were do does did has have can could should might may shall must".split())
 WH = {"which", "who", "whom", "what", "how", "where", "whose"}
+MOTION_VERBS = set("get go travel commute come head journey getting going traveling travelling".split())
+MEANS_NOUNS = set("way route mode means transport transportation option vehicle".split())
+CHOICE_WORDS = set("take use ride choose pick select mode route means transport".split())
 SEPS = {",", ".", "?"}
 
 PHRASES = [  # (words, category), longest first after sorting
@@ -1201,6 +1204,8 @@ class Builder:
             if target is None:
                 target = self.only_predicate_over(t_start, t_end)
             if target is None:
+                target = self.means_target(t_start, t_end)
+            if target is None:
                 return None
         elif "or" in self.words[t_start:t_end]:
             target = self.alternatives(t_start, t_end, context)
@@ -1338,6 +1343,21 @@ class Builder:
             return None
         world = self.world
         preds = [p for (p, slot), dom in world.slot_domain.items() if len(world.by_pred[p][0]) == 1 and dom <= values]
+        if len(preds) != 1:
+            return None
+        return Ground(f"{preds[0]}(X)", False, 0.6, preds[0], ("X",))
+
+    def means_target(self, start: int, end: int) -> Ground | None:
+        """`how do I get to work` asks what I take: the one predicate over several choices named by a
+        verb of choosing."""
+        ws = [lemma(w) for w in self.words[start:end]]
+        k = next(j for j, t in enumerate(self.toks[start:end]) if t.cat == "WH")
+        after = set(ws[k + 1:k + 5])
+        if not (ws[k] == "how" and after & MOTION_VERBS or ws[k] in ("which", "what") and after & MEANS_NOUNS):
+            return None
+        world = self.world
+        preds = [p for p, rows in world.by_pred.items() if len(rows[0]) == 1 and len(rows) >= 2
+                 and CHOICE_WORDS & {lemma(w) for w in L.name_words(p)}]
         if len(preds) != 1:
             return None
         return Ground(f"{preds[0]}(X)", False, 0.6, preds[0], ("X",))
