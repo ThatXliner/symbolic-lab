@@ -61,9 +61,10 @@ def read_header(path: Path) -> dict:
 
 
 class Session:
-    def __init__(self, st: Style, out=None):
+    def __init__(self, st: Style, out=None, choose=None):
         self.st = st
         self.out = out or (lambda s: print(s))
+        self.choose = choose
         self.world = World(output=lambda s: sys.stdout.write(s))
         self.loaded: list[Path] = []
 
@@ -98,29 +99,62 @@ class Session:
             self.out(st.dim("ok."))
             return
         else:
-            q = self._english(text)
-            if q is None:
-                return
+            for q in self._english(text):
+                self._answer(q, timing)
+            return
+        self._answer(q, timing)
+
+    def _answer(self, q, timing: bool):
         t0 = time.perf_counter()
         ans = self.world.ask(q)
         dt = time.perf_counter() - t0
-        self.out(render_answer(ans, st))
+        self.out(render_answer(ans, self.st))
         if timing and ans.solutions is None:
-            self.out(st.dim(f"  {dt * 1000:.0f} ms"))
+            self.out(self.st.dim(f"  {dt * 1000:.0f} ms"))
+
+    def _clarify(self, tr) -> list:
+        """Ask whether "if I X" means finding out X or making X happen, when the answers differ."""
+        st = self.st
+        said = ", ".join(f'"{re.sub(r"\bi\b", "I", c)}"' for c in tr.ambiguous)
+        if not _answers_differ(self.world.ask(tr.question), self.world.ask(tr.as_action)):
+            self.out(st.dim("I read that as: ") + st.cyan(tr.question.notation()))
+            self.out(st.dim(f"  ({said} could also mean you make it so yourself; here that gives the same answer)"))
+            return [tr.question]
+        options = [("you find out it is so (observing)", tr.question),
+                   ("you make it so yourself (acting)", tr.as_action)]
+        self.out(st.yellow(f"{said} can mean two things, and here they give different answers:"))
+        for i, (label, q) in enumerate(options, 1):
+            self.out(f"  {i}. {label:<36} {st.cyan(q.notation())}")
+        pick = (self.choose("which did you mean? [1/2, Enter for both] ") or "").strip() if self.choose else ""
+        if pick in ("1", "2"):
+            return [options[int(pick) - 1][1]]
+        return [q for _, q in options]
 
     def _english(self, text: str):
         try:
             from . import nl
         except ImportError:
             self.out(self.st.yellow("English questions need logicalmachine.nl; use the P(...) notation."))
-            return None
+            return []
         tr = nl.translate(text, self.world)
         if tr is None or getattr(tr, "question", None) is None:
             problem = getattr(tr, "problem", None) if tr is not None else None
             self.out(self.st.yellow(problem or "I could not map that to anything in the loaded worlds. Try :try for examples."))
-            return None
+            return []
+        if tr.as_action is not None:
+            return self._clarify(tr)
         self.out(self.st.dim("I read that as: ") + self.st.cyan(tr.question.notation()))
-        return tr.question
+        return [tr.question]
+
+
+def _answers_differ(a, b, tolerance: float = 0.005) -> bool:
+    if a.estimate is not None and b.estimate is not None:
+        return abs(a.estimate.p - b.estimate.p) >= tolerance
+    if a.distribution is not None and b.distribution is not None:
+        pa = {str(x): e.p for x, e in a.distribution}
+        pb = {str(x): e.p for x, e in b.distribution}
+        return any(abs(pa.get(k, 0.0) - pb.get(k, 0.0)) >= tolerance for k in pa.keys() | pb.keys())
+    return True
 
 
 def _handle_errors(fn, st: Style, out) -> bool:
@@ -310,7 +344,7 @@ def main(argv: list[str] | None = None) -> int:
     st = Style(False if args.no_color else None)
 
     if args.cmd in (None, "repl"):
-        session = Session(st)
+        session = Session(st, choose=input if sys.stdin.isatty() else None)
         for w in getattr(args, "worlds", []) or []:
             if not _handle_errors(lambda w=w: session.load(w), st, print):
                 return 1
@@ -331,11 +365,10 @@ def main(argv: list[str] | None = None) -> int:
 
         def go():
             if args.sample:
-                q = parse_question(args.question) if looks_like_notation(args.question) else session._english(args.question)
-                if q is None:
-                    return
-                ans = session.world.ask(q, method="sample", samples=args.sample, seed=args.seed)
-                print(render_answer(ans, st))
+                qs = [parse_question(args.question)] if looks_like_notation(args.question) else session._english(args.question)
+                for q in qs:
+                    ans = session.world.ask(q, method="sample", samples=args.sample, seed=args.seed)
+                    print(render_answer(ans, st))
             else:
                 session.ask(args.question, timing=False)
 

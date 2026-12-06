@@ -75,6 +75,8 @@ _INTERVENTION_RE = re.compile(
     rf"^(?:(?:{_AGENT_RE})\s+)?(?:(?:were|was|are|am|will|would|could|can|did|do|to)\s+)?"
     rf"(?P<verb>{'|'.join(re.escape(v) for v in sorted(INTERVENE_ON + INTERVENE_OFF, key=len, reverse=True))})\b\s*(?P<rest>.*)$")
 _AGENT_START = re.compile(rf"^(?:{_AGENT_RE})\b")
+_OBSERVED = re.compile(r"^(?:given|knowing|we know|we see|we saw|we observe|we observed|we heard|"
+                       r"it is known|it turns out)\b")
 
 
 def normalize(text: str) -> str:
@@ -495,6 +497,8 @@ class Translation:
     matches: list[Match] = field(default_factory=list)
     problem: str | None = None
     candidates: list[str] = field(default_factory=list)
+    as_action: Question | None = None
+    ambiguous: list[str] = field(default_factory=list)
 
     def notation(self) -> str | None:
         return self.question.notation() if self.question else None
@@ -525,6 +529,7 @@ class _Literal:
     open_vars: tuple[Var, ...]
     match: Match
     unmatched: tuple[str, ...] = ()
+    agentive: bool = False
 
 
 def _read_clause(lex: Lexicon, clause: str, role: str, wh: bool = False) -> _Literal:
@@ -562,6 +567,7 @@ def _same_reading(a: Candidate, b: Candidate) -> bool:
 
 
 def _read_condition(lex: Lexicon, clause: str, agentive_do: bool = False, inherit: str | None = None):
+    observed = bool(_OBSERVED.match(clause))
     clause = re.sub(r"^(?:suppose|supposing|assume|assuming|given|if|when|knowing|provided|"
                     r"we know|we see|we saw|we observe|we observed|we heard|it is known|it turns out|"
                     r"in case)\s+(?:that\s+)?", "", clause).strip()
@@ -574,6 +580,7 @@ def _read_condition(lex: Lexicon, clause: str, agentive_do: bool = False, inheri
             whole = _read_clause(lex, clause, "evidence")
             phrase_words = set(content(words(whole.match.phrase.lower())))
             if verb_words and verb_words <= phrase_words:
+                whole.agentive = not observed and bool(_AGENT_START.match(clause))
                 return whole, "evidence"
         except _Unreadable:
             pass
@@ -591,7 +598,9 @@ def _read_condition(lex: Lexicon, clause: str, agentive_do: bool = False, inheri
         lit = _read_clause(lex, clause, "do")
         lit.match.note = (lit.match.note + "; " if lit.match.note else "") + '"what if" intervention'
         return lit, "do"
-    return _read_clause(lex, clause, "evidence"), "evidence"
+    lit = _read_clause(lex, clause, "evidence")
+    lit.agentive = not observed and bool(_AGENT_START.match(clause))
+    return lit, "evidence"
 
 
 _VERBISH = {"is", "are", "was", "were", "be", "been", "has", "have", "had", "does", "did", "do", "will"}
@@ -698,6 +707,8 @@ def _shape(q: str) -> _Reading:
         lead = _split_clauses(m.group("cond"))
         if m.group("w") in _NEGATING_COND:
             lead = [f"not {c}" for c in lead]
+        elif _OBSERVED.match(m.group("w")):
+            lead = [f"{m.group('w')} {c}" for c in lead]
         inner.conditions = lead + inner.conditions
         inner.what_if = m.group("w") == "what if"
         inner.pattern = f"leading condition ({m.group('w')}) + {inner.pattern}"
@@ -743,7 +754,11 @@ def _split_body(body: str) -> tuple[str, list[str]]:
     words_and_pieces = [m.group(1)] + pieces
     for word, piece in zip(words_and_pieces[::2], words_and_pieces[1::2]):
         for clause in _split_clauses(piece):
-            conds.append(f"not {clause}" if word in _NEGATING_COND else clause)
+            if word in _NEGATING_COND:
+                clause = f"not {clause}"
+            elif _OBSERVED.match(word):
+                clause = f"{word} {clause}"
+            conds.append(clause)
     return target, conds
 
 
@@ -776,6 +791,7 @@ def _assemble(raw: str, lex: Lexicon, statements: list[str], r: _Reading) -> Tra
     matches: list[Match] = []
     evidence: list[tuple[object, bool]] = []
     do: dict = {}
+    agentive: list[tuple[object, bool, str]] = []
 
     def add_condition(clause: str, what_if: bool, inherit: str | None) -> str:
         lit, kind = _read_condition(lex, clause, what_if, inherit)
@@ -786,6 +802,8 @@ def _assemble(raw: str, lex: Lexicon, statements: list[str], r: _Reading) -> Tra
             do[lit.atom] = lit.positive
         elif (lit.atom, lit.positive) not in evidence:
             evidence.append((lit.atom, lit.positive))
+            if lit.agentive:
+                agentive.append((lit.atom, lit.positive, clause))
         return kind
 
     for s in statements:
@@ -828,7 +846,13 @@ def _assemble(raw: str, lex: Lexicon, statements: list[str], r: _Reading) -> Tra
     target = _combine(target_lits)
     names = {v.name: v for v in open_vars}
     q = Question(r.kind, target, evidence=evidence, do=do, cf=cf, varnames=names)
-    return Translation(raw, r.pattern, q, matches)
+    as_action = None
+    switch = [(a, pos) for a, pos, _ in agentive if (a, pos) in evidence]
+    if switch and cf is None:
+        as_action = Question(r.kind, target, evidence=[e for e in evidence if e not in switch],
+                             do={**do, **dict(switch)}, varnames=names)
+    return Translation(raw, r.pattern, q, matches, as_action=as_action,
+                       ambiguous=[c for a, pos, c in agentive if (a, pos) in switch])
 
 
 def _read_target(lex: Lexicon, text: str, wh: bool, matches: list[Match]):
