@@ -110,6 +110,7 @@ PASSIVE_BEFORE = {"is", "was", "are", "were", "be", "been", "being", "gets", "go
 IMPERATIVE_OBJECT = set("the a an my our your his her their them him out".split())
 AUX = set("will is are am was were do does did has have can could should might may shall must".split())
 WH = {"which", "who", "whom", "what", "how", "where", "whose"}
+GOOD_STATE = set("ok okay fine good normal working healthy clean solid intact reliable punctual safe".split())
 MOTION_VERBS = set("get go travel commute come head journey getting going traveling travelling".split())
 MEANS_NOUNS = set("way route mode means transport transportation option vehicle".split())
 CHOICE_WORDS = set("take use ride choose pick select mode route means transport".split())
@@ -1157,6 +1158,9 @@ class Builder:
                          and (c.score >= cands[0].score - 0.1 or said[c.atom] != c.neg)]
                 if again:
                     got = again[0]
+            restored = self.restored_fact(it, literals, context)
+            if restored is not None:
+                got = restored
             if got is None and literals:
                 got = self.elliptical(it.start, it.end, literals)
                 if got is not None:
@@ -1291,6 +1295,21 @@ class Builder:
         frame.trace.append(f"asked: {' '.join(self.span_words(t_start, t_end))!r} -> {target.atom} "
                            f"({target.score:.2f})")
         return frame
+
+    def restored_fact(self, it: Item, literals, context) -> Ground | None:
+        """`core worn out ... core fine - still lose power?`: in a `still` question, a fact already
+        stated, said again in its good state, is the premise undone."""
+        if not literals or "still" not in self.words:
+            return None
+        ws = self.span_words(it.start, it.end)
+        good = frozenset(k for k in range(it.start, it.end) if self.toks[k].w in GOOD_STATE)
+        if not good and "on time" not in " ".join(ws):
+            return None
+        said = {x.atom: x.neg for _, x, _ in literals}
+        cands = [c for c in self.g.ground(it.start, it.end, context=context, skip=good) if c.atom in said]
+        if not cands or cands[0].score < 0.4:
+            return None
+        return replace(cands[0], neg=not said[cands[0].atom])
 
     def alternatives(self, start: int, end: int, context) -> Ground | None:
         """`are the stones large or small?` asks which value, when both values fit one argument."""

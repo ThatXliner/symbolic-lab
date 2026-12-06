@@ -59,6 +59,18 @@ def test_a_counterfactual_with_a_third_stated_fact_is_not_guessed_at():
     assert readings("It rained, I set the alarm, and I was late. Had it not rained, would I have been late?") == []
 
 
+def test_a_stated_fact_said_again_in_its_good_state_is_the_premise_undone():
+    trains = WorldInfo.from_dict({
+        "predicates": [{"name": n, "arity": a, "probabilistic": True}
+                       for n, a in [("train_delayed", 0), ("in_trouble", 0), ("take", 1)]],
+        "domains": {"take/1/0": ["car", "train"]},
+        "atoms": ["train_delayed", "in_trouble", "take(car)", "take(train)"],
+        "describe": [],
+    })
+    assert read("train delayed, i was in trouble. on time train - still trouble?", Context(trains)).readings == [
+        "P(in_trouble @ not train_delayed | in_trouble, train_delayed)"]
+
+
 def test_had_after_the_question_marks_the_counterfactual():
     assert readings("Given that rain fell and I was late, would I have been late had rain not fallen?") == [
         "P(late @ not rain | late, rain)"]
