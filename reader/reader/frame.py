@@ -299,7 +299,7 @@ class World:
                 if p >= q or len(pw) != len(qw) or len(self.by_pred[p][0]) != len(self.by_pred[q][0]):
                     continue
                 diff = [i for i in range(len(pw)) if pw[i] != qw[i]]
-                if len(diff) != 1 or lemma(pw[diff[0]]) != lemma(qw[diff[0]]):
+                if len(diff) != 1 or L.stem(pw[diff[0]]) != L.stem(qw[diff[0]]):
                     continue
                 kinds = {r: ("state" if w.endswith("ed") or (w in IRREGULAR_PAST and w in LEMMA) else "event", w)
                          for r, w in ((p, pw[diff[0]]), (q, qw[diff[0]]))}
@@ -744,7 +744,7 @@ class Grounder:
                 return self._letter_is_constant(k)
             return w not in NEGATORS
         if w in STOP:   # `kept` is filler, unless the world has a `lost` for it to deny
-            return lemma(w) in KEEP_LOSE and any(flip for _, _, flip in self.world.match(w))
+            return L.stem(w) in KEEP_LOSE and any(flip for _, _, flip in self.world.match(w))
         return True
 
     def _letter_is_constant(self, k: int) -> bool:
@@ -826,7 +826,7 @@ class Grounder:
         if j >= 0 and self.toks[j].w in PERFECT_AUX and self.toks[j].cat != "HAD":
             cues.add("state")
         w = self.toks[k].w
-        if w.endswith("ing") or (w.endswith("s") and not w.endswith("ss")) or lemma(w) == w:
+        if w.endswith("ing") or (w.endswith("s") and not w.endswith("ss")) or L.stem(w) == w:
             cues.add("event")
         return cues.pop() if len(cues) == 1 else ""
 
@@ -993,7 +993,7 @@ class Grounder:
                     score -= 0.02
             if t.pred in world.aspect:
                 kind, verb = world.aspect[t.pred]
-                said = [k for wi, (_, _, k) in hits.items() if lemma(t.words[wi]) == lemma(verb)]
+                said = [k for wi, (_, _, k) in hits.items() if L.stem(t.words[wi]) == L.stem(verb)]
                 heard = self._aspect(span, said[0]) if said else ""
                 if heard:
                     score += ASPECT if heard == kind else -ASPECT
