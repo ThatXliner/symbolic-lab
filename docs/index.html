@@ -1,5 +1,28 @@
 <!doctype html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
-<title>logicalmachine</title>
-<meta http-equiv="refresh" content="0; url=playground.html">
-<a href="playground.html">Open the logicalmachine playground</a>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>symbolic-lab</title>
+<style>
+:root { --bg: #f7f6f2; --ink: #1d1c1a; --muted: #6b6860; --accent: #2f5bd3; }
+@media (prefers-color-scheme: dark) { :root { --bg: #111418; --ink: #ecebe6; --muted: #8a93a0; --accent: #8fb0ff; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 ui-sans-serif, system-ui, sans-serif; }
+main { max-width: 40rem; margin: 0 auto; padding: 3rem 1rem; }
+h1 { font-family: ui-monospace, Menlo, monospace; font-size: 1.8rem; margin: 0 0 .5rem; }
+p { color: var(--muted); }
+a { color: var(--accent); }
+li { margin: .6rem 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>symbolic-lab</h1>
+<p>Experiments on how far machines get at reasoning and discovery with no neural network and no language model inside.</p>
+<ul>
+<li><a href="playground.html">logicalmachine playground</a>. Ask probabilistic, causal, and counterfactual questions of logic programs, in your browser.</li>
+<li><a href="https://github.com/ThatXliner/symbolic-lab">Source on GitHub</a></li>
+</ul>
+</main>
+</body>
+</html>

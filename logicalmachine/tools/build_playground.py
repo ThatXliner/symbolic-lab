@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PKG = ROOT / "logicalmachine"
-OUT = ROOT / "docs" / "playground.html"
+OUT = ROOT.parent / "docs" / "playground.html"
 PYODIDE = "https://cdn.jsdelivr.net/npm/pyodide@0.26.4/"
 
 
@@ -23,7 +23,7 @@ def main():
     )
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(html)
-    print(f"wrote {OUT.relative_to(ROOT)} ({len(html) / 1024:.0f} KB)")
+    print(f"wrote {OUT.relative_to(ROOT.parent)} ({len(html) / 1024:.0f} KB)")
 
 
 TEMPLATE = r"""<!doctype html>

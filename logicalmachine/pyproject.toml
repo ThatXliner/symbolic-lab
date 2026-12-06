@@ -11,6 +11,10 @@ requires-python = ">=3.10"
 license = { text = "MIT" }
 dependencies = []
 
+[project.urls]
+Homepage = "https://github.com/ThatXliner/symbolic-lab/tree/main/logicalmachine"
+Playground = "https://thatxliner.github.io/symbolic-lab/playground.html"
+
 [project.optional-dependencies]
 draft = ["anthropic"]
 
