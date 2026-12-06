@@ -21,5 +21,8 @@ Test split, no describe, measured once before the race: baseline +0.141 (27.1% c
 | Reader | Test, no describe | Correct | Wrong |
 | --- | --- | --- | --- |
 | Claude translator (Opus via the `claude` CLI, same world data and reading rules) | +0.894 | 94.7% | 5.3% |
+| Small embedding model (bge-small-en-v1.5, 33M parameters), nearest rendering of generated questions | −0.524 | 23.7% | 76.1% |
 
-This is what the no-weights rule costs: the gap between the best rule reader and a language model on worlds neither has seen.
+The Claude line is what the no-weights rule costs: the gap between the best rule reader and a language model on worlds neither has seen. Some of Claude's misses look like benchmark noise (the `sprint` world has both `engineer_sick` and `cause(engineer_sick)`, which English barely separates), so its true accuracy is probably a little higher.
+
+The embedding line says a small model used naively is worse than rules here. It never abstains, and a sentence embedding blurs exactly what this task turns on: which atom is the target and which the condition, and observing versus acting. It rates "will I be late if it pours" closer to "probability of rain given late" (0.711) than to "probability of late given rain" (0.688). It does not rule out using embeddings inside a rule reader, for instance to ground a parsed span to an atom, which has not been measured.
