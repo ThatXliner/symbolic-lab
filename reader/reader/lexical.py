@@ -114,7 +114,8 @@ lead led|feed fed|bleed bled|light lit|shoot shot|stick stuck|strike struck|swee
 hear heard|win won|sink sank sunk|sing sang sung|begin began begun|drink drank drunk|swim swam swum|rise rose risen|
 bite bit bitten|hide hid hidden|tear tore torn|swear swore sworn|bear bore born|find found|eat ate eaten|
 show showed shown|draw drew drawn|withdraw withdrew withdrawn|shrink shrank shrunk|spread spread|dry dried|
-die died|lie lay lain|lay laid|rain rained|slip slipped|skip skipped|stop stopped|trip tripped|ship shipped"""
+die died|lie lay lain|lay laid|rain rained|slip slipped|skip skipped|stop stopped|trip tripped|ship shipped|
+child children|person people|man men|woman women|foot feet|tooth teeth|mouse mice|goose geese"""
 IRREGULAR = {form: forms.split()[0] for forms in _IRREGULAR.replace("\n", "").split("|") for form in forms.split()[1:]}
 
 _SUFFIXES = (("ies", "y"), ("ied", "y"), ("ying", "ie"), ("ves", "f"), ("sses", "ss"), ("ses", "s"), ("es", "e"),

@@ -182,6 +182,22 @@ def test_which_asks_for_a_value_even_when_the_question_names_another_atom():
         "P(calls(X) | not earthquake)"]
 
 
+KIDS = WorldInfo.from_dict({
+    "predicates": [{"name": n, "arity": a, "probabilistic": True}
+                   for n, a in [("both_boys", 0), ("some_child_is_a", 1), ("child", 1), ("met_child_is", 1)]],
+    "domains": {"some_child_is_a/1/0": ["boy", "girl"], "child/1/0": ["older", "younger"],
+                "met_child_is/1/0": ["boy", "girl"]},
+    "atoms": ["both_boys", "some_child_is_a(boy)", "some_child_is_a(girl)", "child(older)", "child(younger)",
+              "met_child_is(boy)", "met_child_is(girl)"],
+    "describe": [],
+})
+
+
+def test_an_irregular_plural_names_its_singular():
+    assert read("How likely is it that one of the children is a boy?", Context(KIDS)).readings == [
+        "P(some_child_is_a(boy))"]
+
+
 def test_a_number_word_inside_a_name_is_part_of_the_name():
     assert read("If Ann does not recover on day 6, who was patient zero?", Context(OUTBREAK)).readings == [
         "P(patient_zero(X) | not recovers(ann, 6))"]
