@@ -281,6 +281,8 @@ class World:
                 self.weekday_base = 1
         self.aspect = self._aspects()
         self.says_lose = bool(LOSE & self.vocab)
+        letters = {w for w in self.const_by_word if len(w) == 1 and w.isalpha()}
+        self.letters = letters if len(letters) >= 2 else set()
         self.by_pred_templates: dict[str, list[int]] = {}
         for ti, t in enumerate(self.templates):
             self.by_pred_templates.setdefault(t.pred, []).append(ti)
@@ -555,6 +557,9 @@ def tokenize(text: str, world: World) -> list[Tok]:
             forms.append(NUMBER_WORDS[w])
         elif w in ORDINALS:
             forms.append(ORDINALS[w])
+            letter = chr(ord("a") + int(ORDINALS[w]) - 1)
+            if letter in world.letters:     # `the second loop` is loop b
+                forms.append(letter)
         elif w in MONTHS and w not in world.vocab:
             forms.append(MONTHS[w])
         elif w in MONTH_ABBR and w not in world.vocab:

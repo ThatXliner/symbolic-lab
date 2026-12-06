@@ -131,3 +131,16 @@ def test_losing_something_denies_it():
         return read(text, Context(GRID)).readings
     assert read_grid("If the north loses power, is the south powered?") == ["P(powered(south) | not powered(north))"]
     assert read_grid("Which district loses power?") == []
+
+
+LOOPS = WorldInfo.from_dict({
+    "predicates": [{"name": "leaks", "arity": 1, "probabilistic": True}],
+    "domains": {"leaks/1/0": ["pump_a", "pump_b"]},
+    "atoms": ["leaks(pump_a)", "leaks(pump_b)"],
+    "describe": [],
+})
+
+
+def test_an_ordinal_names_a_lettered_constant():
+    assert read("The first pump leaks. Does the second pump leak?", Context(LOOPS)).readings == [
+        "P(leaks(pump_b) | leaks(pump_a))"]
