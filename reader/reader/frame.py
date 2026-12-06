@@ -1300,10 +1300,14 @@ class Builder:
             phrase = [j for j in range(k + 1, stop) if g.content[j]]
             head = [j for j in range(k + 1, end) if g.content[j]][:1]
             skips = [frozenset(phrase), frozenset(head), frozenset()]
+        value_asked = toks[k].w in ("which", "who", "whom", "whose")
         for skip in dict.fromkeys(skips):
             if skip and not any(g.content[j] for j in range(start, end) if j not in skip):
                 continue
-            got = pick(self.rank_open(g.ground(start, end, open_slot=True, context=context, skip=skip), start, end))
+            cands = g.ground(start, end, open_slot=True, context=context, skip=skip)
+            if value_asked:     # `which neighbour calls about the alarm` asks for a value, not about the alarm
+                cands = [c for c in cands if "X" in c.args]
+            got = pick(self.rank_open(cands, start, end))
             if got is not None:
                 return got
         return None

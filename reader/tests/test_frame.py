@@ -159,6 +159,20 @@ OUTBREAK = WorldInfo.from_dict({
 })
 
 
+ALARM = WorldInfo.from_dict({
+    "predicates": [{"name": n, "arity": a, "probabilistic": True}
+                   for n, a in [("alarm", 0), ("earthquake", 0), ("calls", 1)]],
+    "domains": {"calls/1/0": ["john", "mary"], "neighbour/1/0": ["john", "mary"]},
+    "atoms": ["alarm", "earthquake", "calls(john)", "calls(mary)"],
+    "describe": [],
+})
+
+
+def test_which_asks_for_a_value_even_when_the_question_names_another_atom():
+    assert read("No earthquake. Which neighbour will phone me about the alarm?", Context(ALARM)).readings == [
+        "P(calls(X) | not earthquake)"]
+
+
 def test_a_number_word_inside_a_name_is_part_of_the_name():
     assert read("If Ann does not recover on day 6, who was patient zero?", Context(OUTBREAK)).readings == [
         "P(patient_zero(X) | not recovers(ann, 6))"]
