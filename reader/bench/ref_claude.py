@@ -81,7 +81,7 @@ def read(text: str, ctx: Context) -> Reading:
     if _CACHE is None:
         _CACHE = cached()
     for (world, utterance), readings in _CACHE.items():
-        if utterance == text and score.context(world, False).info is ctx.info:
+        if utterance == text and score.context(world, False).info.atoms == ctx.info.atoms:
             return Reading(readings)
     return Reading()
 
