@@ -9,11 +9,19 @@ OUT = ROOT.parent / "docs" / "playground.html"
 PYODIDE = "https://cdn.jsdelivr.net/npm/pyodide@0.26.4/"
 
 
+READER = ROOT.parent / "reader" / "reader"
+WORDNET = READER / "data" / "wordnet.json.gz"
+WORDNET_OUT = OUT.parent / "reader-wordnet.json.gz"
+
+
 def bundle() -> dict[str, str]:
     files = {}
     for p in sorted(PKG.rglob("*")):
         if p.is_file() and p.suffix in (".py", ".lm", ".fermi") and "__pycache__" not in p.parts:
             files[str(p.relative_to(ROOT))] = p.read_text()
+    for p in sorted(READER.rglob("*")):
+        if p.is_file() and p.suffix in (".py", ".txt") and "__pycache__" not in p.parts and "tests" not in p.parts:
+            files["reader/" + str(p.relative_to(READER))] = p.read_text()
     return files
 
 
@@ -23,7 +31,9 @@ def main():
     )
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(html)
-    print(f"wrote {OUT.relative_to(ROOT.parent)} ({len(html) / 1024:.0f} KB)")
+    WORDNET_OUT.write_bytes(WORDNET.read_bytes())
+    print(f"wrote {OUT.relative_to(ROOT.parent)} ({len(html) / 1024:.0f} KB) and "
+          f"{WORDNET_OUT.relative_to(ROOT.parent)} ({WORDNET_OUT.stat().st_size / 1024:.0f} KB, fetched on the first English question)")
 
 
 TEMPLATE = r"""<!doctype html>
@@ -142,6 +152,8 @@ function selectWorld(path) {
   }
 }
 
+let wordnetLoaded = false;
+
 async function ask() {
   if (!py) return;
   const q = $("q").value.trim();
@@ -150,6 +162,12 @@ async function ask() {
   $("result").innerHTML = '<span class="d">thinking...</span>';
   await new Promise(r => setTimeout(r, 10));
   try {
+    if (!wordnetLoaded && !/^\s*(why\s+|explain\s+|sample\s+)?P\(|^\s*\?-/i.test(q)) {
+      $("result").innerHTML = '<span class="d">loading the English vocabulary (1.5 MB, once)...</span>';
+      const buf = await (await fetch("reader-wordnet.json.gz")).arrayBuffer();
+      py.FS.writeFile("/app/reader/data/wordnet.json.gz", new Uint8Array(buf));
+      wordnetLoaded = true;
+    }
     py.globals.set("PROGRAM", $("program").value);
     py.globals.set("QUESTION", q);
     const out = py.runPython("run(PROGRAM, QUESTION)");
@@ -190,6 +208,12 @@ def run(program, question):
             tr = nl.translate(question, w)
             if tr is None or getattr(tr, "question", None) is None:
                 return st.yellow(getattr(tr, "problem", None) or "I could not map that to anything in this world.")
+            if tr.as_action is not None:
+                said = ", ".join(f'"{c}"' for c in tr.ambiguous)
+                parts = [st.yellow(f"{said} can mean finding it out or making it so; here are both:")]
+                for label, q in (("observing", tr.question), ("acting", tr.as_action)):
+                    parts.append(st.dim(f"{label}: ") + render_answer(w.ask(q), st))
+                return "\\n".join(parts)
             q = tr.question
             pre = st.dim("I read that as: ") + st.cyan(q.notation()) + "\\n"
         t0 = time.perf_counter()

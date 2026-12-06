@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "symbolic-lab-reader"
+version = "0.1.0"
+description = "A rule-based English reader for logicalmachine questions, chosen by benchmark score. No model weights."
+requires-python = ">=3.10"
+license = { text = "MIT AND CC-BY-4.0" }
+dependencies = []
+
+[tool.setuptools.packages.find]
+include = ["reader*"]
+
+[tool.setuptools.package-data]
+reader = ["data/*"]

@@ -21,6 +21,7 @@ for (const [path, text] of Object.entries(bundle)) {
   py.FS.mkdirTree(dirname(`/lm/${path}`));
   py.FS.writeFile(`/lm/${path}`, text);
 }
+py.FS.writeFile("/lm/reader/data/wordnet.json.gz", readFileSync(join(here, "..", "..", "docs", "reader-wordnet.json.gz")));
 const failures = py.runPython(`
 import sys
 sys.path.insert(0, "/lm")
@@ -36,6 +37,20 @@ for path in bundled_worlds():
         except Exception as e:
             bad += 1
             print("FAIL", path.stem, q, type(e).__name__, e)
+from logicalmachine import nl
+english = {
+    "commute": ("will I be late if it rains?", ["P(late | rain)"]),
+    "sprinkler": ("is the grass wet if we prevent the rain", ["P(wet_grass | do(not rain))"]),
+    "commute ": ("will i be late if I take the car", ["P(late | take(car))", "P(late | do(take(car)))"]),
+}
+for name, (text, want) in english.items():
+    tr = nl.translate(text, World.load(name.strip()))
+    got = [tr.question.notation()] + ([tr.as_action.notation()] if tr.as_action else []) if tr and tr.question else []
+    if got == want:
+        print("OK  ", "english", text)
+    else:
+        bad += 1
+        print("FAIL", "english", text, got)
 bad
 `);
 console.log(`${failures} failures`);

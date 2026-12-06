@@ -895,7 +895,7 @@ The summary says `converged` when the last two log-likelihoods differ by less th
 
 ## English questions
 
-`nl.py` reads English questions with regular expressions, word tables, and word-overlap scoring. It has no trained model. The REPL and `lm ask` send it every line that is not notation or program text, and print how they read it:
+English is read by the `reader` package in this repository (`../reader/`), a rule-based reader with no trained model. It was chosen by benchmark score from three competing designs, and its numbers are in `reader/RESULTS.md`. The REPL and `lm ask` send it every line that is not notation or program text, and print how they read it:
 
 ```
 $ lm ask -w alarm "what's the chance of a burglary if mary calls?"
@@ -905,51 +905,50 @@ P(burglary | calls(mary)) = 0.0561  █▎···················
   exact inference · 6 random choices · 8 BDD nodes
 ```
 
+The reader needs no phrases from the world's author. It builds its vocabulary from the world itself: predicate names (`went_to_bed_late` reads as "went to bed late"), argument values, and `describe/2` phrases when there are any. A shared English layer adds word forms, typo repair toward the world's words, chat-speak ("gonna", "whats"), WordNet synonyms, and a small table of everyday paraphrases (pour and rain, tardy and late).
+
 ### Sentence shapes
 
 | Shape | Example | Reads as |
 |---|---|---|
 | Probability | "what's the chance it rains given the grass is wet?" | `P(rain \| wet_grass)` |
-| Leading condition | "if we turn on the sprinkler, how likely is wet grass?" | `P(wet_grass \| do(sprinkler))` |
-| Counterfactual | "would the grass be wet had the sprinkler been off?" | `P(wet_grass @ not sprinkler \| wet_grass, sprinkler)` |
-| Why | "why is the grass wet?" | `why P(wet_grass)` |
-| Who or which | "who is sick?" | `P(sick(X))` |
 | Statements, then a question | "the grass is wet. did it rain?" | `P(rain \| wet_grass)` |
+| Counterfactual | "would the grass be wet had the sprinkler been off?" | `P(wet_grass @ not sprinkler \| wet_grass, sprinkler)` |
+| Why | "why is the grass wet if it rains?" | `why P(wet_grass \| rain)` |
+| Who or which | "who is sick?" | `P(sick(X))` |
+| A person acting, unmarked | "will the grass be wet if I turn on the sprinkler?" | both `P(wet_grass \| sprinkler)` and `P(wet_grass \| do(sprinkler))` |
 
-The examples above use the bundled `sprinkler` world and a two-person `sick(X)` world. Every reading in the table was produced by `nl.translate`.
+The examples use the bundled `sprinkler` world and a two-person `sick(X)` world. Every reading in the table was produced by `nl.translate`.
 
 The reading rules:
 
-- Every sentence before the last one is an observation, or an intervention when it describes an action.
-- Condition words: `given`, `if`, `when`, `whenever`, `assuming`, `provided`, `suppose`, `in case`, `knowing that`, `after`. `unless` and `without` negate their condition.
-- A condition is an intervention when an agent (`i`, `we`, `you`, `someone`, `they`, `somebody`) acts with an action verb. Verbs that make something true: `make`, `make sure`, `ensure`, `force`, `cause`, `set`, `turn on`, `switch on`, `get`, `intervene`. Verbs that make something false: `prevent`, `stop`, `block`, `disable`, `turn off`, `switch off`, `forbid`, `avoid`, `rule out`, `remove`. If the verb is part of the matched phrase, as in "I set an alarm", the condition is an observation.
-- Counterfactuals: "would X if Y had", "had Y, would X", "if Y had, would X", and "would X have ... without Y". A counterfactual reading also adds the factual world as evidence: X observed true, and Y observed as the opposite of the counterfactual.
-- `why`, `explain`, and `how come` start a why question.
-- Negation words (`not`, `no`, `never`, `without`, `none`, `nobody`, `nothing`, `neither`, `nor`, `false`) flip a clause. An odd count flips it. Antonym pairs such as `on` and `off` or `wet` and `dry` also flip it.
+- Plain conditions about the world are observations: "given that it rains", "when it rains", "if the train is delayed".
+- An agent acting or a hypothetical choice is an intervention, `do()`: "what if I ...", "if I make sure ...", "suppose I ...", "should I ...", "if we prevent ...".
+- "If I X" with a person as the subject and nothing else to settle it is ambiguous between finding out X and making X happen. The reader returns both readings. The REPL asks which you meant when their answers differ, and `lm ask` prints both.
+- "Given that I X" and "knowing that I X" are observations.
+- "had", "would have", "if only" and "if ... hadn't" make a counterfactual. Its evidence is what the sentence states.
 - Text that contains `|` or `do(`, or that looks like notation, is parsed as notation.
 
-When the reader cannot match a clause, it says so instead of guessing, for example `nothing in this world matches "the meaning of life"`.
+When the reader cannot place a question, it says so instead of guessing, and lists the words it did not know. "what is the meaning of life?" gives `I could not map that to anything in this world; I don't know: meaning, life`.
+
+Known gaps, from the benchmark's legacy cases: a `why` with no condition ("why is the grass wet?") is not read; "unless" is ignored; a two-part target ("will john and mary call") reads only the first part; "turn on" after "we" or "I" gives both readings instead of `do()` only; and "how do I get to work if it rains?" is misread as `P(late | rain)` in the `commute` world.
 
 ### Writing `describe/2` facts
 
-The reader matches clauses against phrases. Give each atom one or more phrases with `describe/2`:
+`describe/2` facts are optional. They add phrases the reader would not find from the predicate name:
 
 ```prolog
 describe(alarm, "the alarm goes off").
-describe(alarm, "the alarm rings").
 describe(calls(P), "P calls").
 describe(sick(X), "X is sick").
 ```
 
 - Write the phrase as a plain statement in the present tense: "the alarm rings", not "will the alarm ring".
-- A capitalized word that is also a variable of the atom is a slot. The reader fills it from a constant or a number in the question. "is ann sick?" reads as `sick(ann)`.
-- A slot accepts only values that the program uses in that argument position. The reader collects those values from facts, rule bodies, `describe` atoms, and `between/3` ranges of up to 1000 numbers.
-- A slot left open in a who or which question becomes a variable, so the answer is a distribution.
-- An atom without a `describe` fact is matched by its predicate name, with a lower score. A `describe` phrase wins a tie.
+- A capitalized word that is also a variable of the atom is a slot, filled from a constant in the question. The reader also names an open slot in a who or which question after it, so `describe(take(M), ...)` makes the reading `P(take(M) | rain)`.
 
 ### Python
 
-`nl.translate(text, world)` returns a `Translation`, or `None` for empty text or a world with nothing to match. `Translation.question` is the `Question`, or `None` when a clause could not be read. `notation()` returns the notation text. `trace()` returns one line per matched clause. `problem` holds the reason a reading failed.
+`nl.translate(text, world)` returns a `Translation`, or `None` for empty text or a world with nothing to read. `Translation.question` is the `Question`, or `None` when the text could not be read, in which case `problem` says why. `as_action` holds the intervention reading of an ambiguous question. `notation()` returns the notation text, and `trace()` returns one line per matched clause.
 
 ```python
 from logicalmachine import World
@@ -961,9 +960,9 @@ print(nl.translate("what's the chance it rains given the grass is wet?", w))
 
 ```
 I read that as: P(rain | wet_grass)
-  pattern: probability question
-  target   "rains" -> rain  (phrase "it rains", score 1.00)
-  evidence "the grass is wet" -> wet_grass  (phrase "the grass is wet", score 1.00)
+  pattern: frame
+  obs: 'the grass is wet' -> wet_grass (1.04)
+  asked: '<qp> it rains' -> rain (1.00)
 ```
 
 ## Fermi estimates

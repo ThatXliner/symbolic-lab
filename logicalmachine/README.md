@@ -77,7 +77,7 @@ levers  (the answer if this one uncertain thing were settled)
       yes → 0.352   no → 0.641
 ```
 
-You can also ask in English. A rule-based reader (regexes, word tables, and scoring, in the spirit of pybot) translates your question and shows its reading so that you can check it:
+You can also ask in English. A rule-based reader with no trained model translates your question and shows its reading so that you can check it. It lives in [`reader/`](../reader/), where three competing designs were scored on 4,836 paraphrases and the best one won. It needs no phrases from the world's author: it reads the world's own predicate names, so "am i gonna be late when it pours?" and "probability of tardiness when it rains" both reach `P(late | rain)`.
 
 ```text
 ?> what's the chance I'm late if it rains?
@@ -218,7 +218,7 @@ Further than you might expect for small worlds, and not far at all for the real 
 | `logicalmachine/sampler.py` | Goal-directed Monte Carlo |
 | `logicalmachine/world.py`, `question.py` | The `World` API and the question notation |
 | `logicalmachine/learn.py` | Parameter learning by expectation maximization |
-| `logicalmachine/nl.py` | The English front end |
+| `logicalmachine/nl.py`, `worldinfo.py` | The adapter to the English reader in `../reader/`, and the world data it reads |
 | `logicalmachine/fermi.py` | Fermi estimation |
 | `logicalmachine/draft.py` | `lm draft`: Claude writes a world, the engine checks it |
 | `logicalmachine/cli.py`, `render.py` | The `lm` command and the terminal output |
