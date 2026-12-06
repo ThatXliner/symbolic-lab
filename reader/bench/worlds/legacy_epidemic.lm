@@ -1,0 +1,9 @@
+person(alice). person(bob). person(carol).
+knows(alice, bob). knows(bob, carol).
+0.1::infected(P, 0) :- person(P).
+0.4::infected(Q, T) :- between(1, 5, T), T1 is T - 1, knows(P, Q), infected(P, T1).
+0.3::vaccinated(P) :- person(P).
+0.5::meets(P, Q) :- knows(P, Q).
+describe(infected(P, T), "P is infected on day T").
+describe(vaccinated(P), "P is vaccinated").
+describe(meets(P, Q), "P meets Q").

@@ -1,0 +1,22 @@
+{"utterance": "would the grass still be wet if the sprinkler had been off", "gold": ["P(wet_grass @ not sprinkler | wet_grass, sprinkler)"], "tags": ["legacy"]}
+{"utterance": "had the sprinkler not been on, would the grass be wet?", "gold": ["P(wet_grass @ not sprinkler | wet_grass, sprinkler)"], "tags": ["legacy"]}
+{"utterance": "if it hadn't rained, would the grass have been wet?", "gold": ["P(wet_grass @ not rain | wet_grass, rain)"], "tags": ["legacy"]}
+{"utterance": "It didn't rain. Would the grass have been wet if it had rained?", "gold": ["P(wet_grass @ rain | not rain, wet_grass)"], "tags": ["legacy"]}
+{"utterance": "The grass is wet and the sprinkler was on. Would the grass have been wet if the sprinkler hadn't been on?", "gold": ["P(wet_grass @ not sprinkler | wet_grass, sprinkler)"], "tags": ["legacy"]}
+{"utterance": "would the grass still be wet if the sprinkler had been false", "gold": ["P(wet_grass @ not sprinkler | wet_grass, sprinkler)"], "tags": ["legacy"]}
+{"utterance": "would the grass have been wet without the rain", "gold": ["P(wet_grass @ not rain | wet_grass, rain)"], "tags": ["legacy"]}
+{"utterance": "will it rain if I force the sprinkler on", "gold": ["P(rain | do(sprinkler))"], "tags": ["legacy"]}
+{"utterance": "what is the chance it rains if we make the grass wet", "gold": ["P(rain | do(wet_grass))"], "tags": ["legacy"]}
+{"utterance": "will the grass be wet if we make sure it doesn't rain", "gold": ["P(wet_grass | do(not rain))"], "tags": ["legacy"]}
+{"utterance": "will the grass be wet given it is cloudy and we turn off the sprinkler", "gold": ["P(wet_grass | do(not sprinkler), cloudy)"], "tags": ["legacy"]}
+{"utterance": "is the grass wet if we prevent the rain", "gold": ["P(wet_grass | do(not rain))"], "tags": ["legacy"]}
+{"utterance": "Suppose we set the sprinkler on. What's the probability that it rains?", "gold": ["P(rain | do(sprinkler))"], "tags": ["legacy"]}
+{"utterance": "what if we turn on the sprinkler, will it rain?", "gold": ["P(rain | do(sprinkler))"], "tags": ["legacy"]}
+{"utterance": "is the grass dry if the sprinkler is off", "gold": ["P(not wet_grass | not sprinkler)"], "tags": ["legacy"]}
+{"utterance": "will the grass be wet if it doesn't rain", "gold": ["P(wet_grass | not rain)"], "tags": ["legacy"]}
+{"utterance": "what's the chance it is raining given the grass is wet", "gold": ["P(rain | wet_grass)"], "tags": ["legacy"]}
+{"utterance": "is the grass wet without rain", "gold": ["P(wet_grass | not rain)"], "tags": ["legacy"]}
+{"utterance": "explain the grass is wet given it is cloudy", "gold": ["why P(wet_grass | cloudy)"], "tags": ["legacy"]}
+{"utterance": "explain why it rains", "gold": ["why P(rain)"], "tags": ["legacy"]}
+{"utterance": "The grass is wet. Why?", "gold": ["why P(wet_grass)"], "tags": ["legacy"]}
+{"utterance": "why is the grass wet?", "gold": ["why P(wet_grass)"], "tags": ["legacy"]}

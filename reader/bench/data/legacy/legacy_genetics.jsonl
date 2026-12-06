@@ -1,0 +1,2 @@
+{"utterance": "is alice likely", "gold": [], "tags": ["legacy"]}
+{"utterance": "if alice and bob are carriers, what's the chance carol is affected", "gold": ["P(affected(carol) | carrier(alice), carrier(bob))"], "tags": ["legacy"]}

@@ -1,0 +1,9 @@
+0.01::burglary.  0.02::earthquake.
+0.9::alarm :- burglary.  0.3::alarm :- earthquake.
+person(john). person(mary).
+0.8::calls(P) :- person(P), alarm.
+describe(burglary, "there is a burglary").
+describe(earthquake, "there is an earthquake").
+describe(alarm, "the alarm goes off").
+describe(alarm, "the alarm rings").
+describe(calls(P), "P calls").

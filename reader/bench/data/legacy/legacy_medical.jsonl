@@ -1,0 +1,3 @@
+{"utterance": "does the patient have the flu if they have a fever and a cough but no fatigue", "gold": ["P(ill(flu) | symptom(fever), symptom(cough), not symptom(fatigue))"], "tags": ["legacy"]}
+{"utterance": "what is the probability of flu given fever and cough", "gold": ["P(ill(flu) | symptom(fever), symptom(cough))"], "tags": ["legacy"]}
+{"utterance": "does the patient recover if they take treatment b", "gold": ["P(recovers | takes(b))"], "tags": ["legacy"]}

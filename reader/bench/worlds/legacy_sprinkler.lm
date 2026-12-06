@@ -1,0 +1,8 @@
+0.5::cloudy.
+0.1::sprinkler :- cloudy.  0.5::sprinkler :- \+ cloudy.
+0.8::rain :- cloudy.  0.2::rain :- \+ cloudy.
+0.9::wet_grass :- sprinkler.  0.9::wet_grass :- rain.
+describe(cloudy, "it is cloudy").
+describe(sprinkler, "the sprinkler is on").
+describe(rain, "it rains").
+describe(wet_grass, "the grass is wet").

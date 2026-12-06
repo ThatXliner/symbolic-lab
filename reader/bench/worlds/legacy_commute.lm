@@ -1,0 +1,16 @@
+0.25::rain.
+0.85::forecast(rain) :- rain.
+0.9::set_alarm.
+0.5::overslept :- \+ set_alarm.
+0.3::leave_early.
+0.5::take(car); 0.5::take(train).
+0.4::late :- overslept, \+ leave_early.
+0.2::late :- take(train).
+describe(rain, "it rains").
+describe(forecast(rain), "the forecast says rain").
+describe(set_alarm, "i set an alarm").
+describe(overslept, "i oversleep").
+describe(leave_early, "i leave early").
+describe(late, "i am late").
+describe(take(car), "i take the car").
+describe(take(train), "i take the train").

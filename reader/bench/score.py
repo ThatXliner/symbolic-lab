@@ -47,6 +47,8 @@ READERS = {
     "claude-ref": "bench.ref_claude",
     "embed-ref": "bench.ref_embed",
     "frame+nearest": "bench.ensemble",
+    "frame+legacy": "bench.frame_legacy",
+    "shipped": "bench.shipped",
 }
 DESCRIBE_RE = re.compile(r"^\s*describe\s*\(.*?\)\s*\.\s*(%.*)?$", re.M)
 
@@ -89,6 +91,13 @@ def load_rows() -> list[Row]:
                 if not line.strip():
                     continue
                 r = json.loads(line)
+                if "gold" in r:
+                    texts = r["gold"]
+                    rows.append(Row(f.stem, writer_dir.name, r["utterance"],
+                                    frozenset(canonical(t) for t in texts), texts,
+                                    "unreadable" if not texts else parse_question(texts[0]).kind,
+                                    r.get("tags", []), len(texts) > 1))
+                    continue
                 if r["id"] in excluded:
                     continue
                 q = menus[r["id"]]
@@ -122,6 +131,8 @@ def judge(row: Row, readings: list[str]) -> str:
         got = frozenset(canonical(r) for r in readings)
     except Exception:
         return "wrong"
+    if not row.gold:
+        return "correct" if not got else "wrong"
     if not got:
         return "abstain"
     if got == row.gold:
@@ -161,6 +172,7 @@ def splits() -> dict:
     hold = set(s["holdout_writers"])
     val = set(s.get("val_worlds", []))
     return {
+        "legacy": lambda r: r.world in s.get("legacy_worlds", []),
         "dev": lambda r: r.world in s["dev_worlds"] and r.world not in val and r.writer not in hold,
         "val-worlds": lambda r: r.world in val and r.writer not in hold,
         "holdout-writer": lambda r: r.world in s["dev_worlds"] and r.writer in hold,

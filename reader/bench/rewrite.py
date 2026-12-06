@@ -1,6 +1,6 @@
 """Candidate A: today's matcher behind a rewrite that maps synonyms and typos onto the world's own words."""
 
-from logicalmachine.nl import translate
+from bench.legacy_nl import translate
 from reader import Context, Reading
 from reader import lexical as L
 

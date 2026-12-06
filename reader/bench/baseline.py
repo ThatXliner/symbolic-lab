@@ -1,6 +1,6 @@
-"""Today's logicalmachine.nl, scored as the baseline."""
+"""The English reader logicalmachine shipped before reader/, scored as the baseline."""
 
-from logicalmachine.nl import translate
+from bench.legacy_nl import translate
 from reader import Context, Reading
 
 

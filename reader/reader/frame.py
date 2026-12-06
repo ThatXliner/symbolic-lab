@@ -99,6 +99,8 @@ FACT_DO_WORDS = DO_WORDS - {"decide", "decides", "decided", "set", "sets", "sett
 DO_VERBS_POS = set("""force make ensure cause trigger stage induce guarantee give put let get keep create
 start set arrange switch turn activate enable""".split())
 DO_VERBS_NEG = set("""prevent stop block remove disable eliminate avoid cure cancel""".split())
+AGENT_PRONOUNS = {"i", "we", "you", "they", "someone", "somebody"}
+AGENT_DO_VERBS = DO_VERBS_NEG | {"force", "make", "ensure"}
 DETERMINERS = set("the a an my our your his her their them him it this that these those out with".split())
 
 OFF_VERBS = set("""go goes went gone going set sets setting kick kicks kicked rub rubs rubbed wear wears wore
@@ -528,7 +530,9 @@ def tokenize(text: str, world: World) -> list[Tok]:
             i += 1
             continue
         merged = False
-        do_start = start and w not in world.vocab and (w in DO_VERBS_POS or w in DO_VERBS_NEG)
+        after_agent = bool(toks) and toks[-1].w in AGENT_PRONOUNS and (len(toks) == 1 or toks[-2].cat != "")
+        do_start = w not in world.vocab and (
+            (start and (w in DO_VERBS_POS or w in DO_VERBS_NEG)) or (after_agent and w in AGENT_DO_VERBS))
         for phrase, cat in PHRASE_INDEX.get(w, ()):
             if do_start and len(phrase) == 1:
                 continue

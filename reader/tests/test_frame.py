@@ -239,3 +239,13 @@ def test_a_verb_names_its_able_adjective():
         "P(reachable(harbor) | storm)"]
 
 
+
+
+GARDEN = WorldInfo.from_dict({
+    "predicates": [{"name": n, "arity": 0, "probabilistic": True} for n in ("rain", "wet_grass")],
+    "domains": {}, "atoms": ["rain", "wet_grass"], "describe": [],
+})
+
+
+def test_a_preventing_verb_after_we_is_an_intervention_only():
+    assert read("is the grass wet if we prevent the rain", Context(GARDEN)).readings == ["P(wet_grass | do(not rain))"]

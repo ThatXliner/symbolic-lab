@@ -1,0 +1,31 @@
+{"utterance": "will john call assuming there is no burglary", "gold": ["P(calls(john) | not burglary)"], "tags": ["legacy"]}
+{"utterance": "what's the chance of a burglary given the alarm rings", "gold": ["P(burglary | alarm)"], "tags": ["legacy"]}
+{"utterance": "how likely is a burglary if john calls and mary calls", "gold": ["P(burglary | calls(john), calls(mary))"], "tags": ["legacy"]}
+{"utterance": "If the alarm rings, will john call?", "gold": ["P(calls(john) | alarm)"], "tags": ["legacy"]}
+{"utterance": "will the alarm ring if there isn't an earthquake", "gold": ["P(alarm | not earthquake)"], "tags": ["legacy"]}
+{"utterance": "will the alarm ring if there was never a burglary", "gold": ["P(alarm | not burglary)"], "tags": ["legacy"]}
+{"utterance": "will mary call if john didn't call", "gold": ["P(calls(mary) | not calls(john))"], "tags": ["legacy"]}
+{"utterance": "is there a burglary given that john and mary called?", "gold": ["P(burglary | calls(john), calls(mary))"], "tags": ["legacy"]}
+{"utterance": "John called. Mary called too. Was there a burglary?", "gold": ["P(burglary | calls(john), calls(mary))"], "tags": ["legacy"]}
+{"utterance": "will the alarm ring unless there is a burglary", "gold": ["P(alarm | not burglary)"], "tags": ["legacy"]}
+{"utterance": "will mary call when there is an earthquake", "gold": ["P(calls(mary) | earthquake)"], "tags": ["legacy"]}
+{"utterance": "burglary | alarm", "gold": ["P(burglary | alarm)"], "tags": ["legacy"]}
+{"utterance": "P(burglary | calls(john), do(not earthquake))", "gold": ["P(burglary | do(not earthquake), calls(john))"], "tags": ["legacy"]}
+{"utterance": "why P(alarm | burglary)", "gold": ["why P(alarm | burglary)"], "tags": ["legacy"]}
+{"utterance": "burglary?", "gold": ["P(burglary)"], "tags": ["legacy"]}
+{"utterance": "What's the chance that there is a burglary?", "gold": ["P(burglary)"], "tags": ["legacy"]}
+{"utterance": "will john and mary call", "gold": ["P((calls(john), calls(mary)))"], "tags": ["legacy"]}
+{"utterance": "what are the odds of a quake", "gold": ["P(earthquake)"], "tags": ["legacy"]}
+{"utterance": "How likely is a burglary?", "gold": ["P(burglary)"], "tags": ["legacy"]}
+{"utterance": "how likely is it that the alarm rings", "gold": ["P(alarm)"], "tags": ["legacy"]}
+{"utterance": "is an earthquake likely?", "gold": ["P(earthquake)"], "tags": ["legacy"]}
+{"utterance": "what is the likelihood the alarm goes off", "gold": ["P(alarm)"], "tags": ["legacy"]}
+{"utterance": "what's the chance the alarm doesn't ring", "gold": ["P(not alarm)"], "tags": ["legacy"]}
+{"utterance": "what are the odds of a burglary", "gold": ["P(burglary)"], "tags": ["legacy"]}
+{"utterance": "probability of an earthquake", "gold": ["P(earthquake)"], "tags": ["legacy"]}
+{"utterance": "did the alarm go off?", "gold": ["P(alarm)"], "tags": ["legacy"]}
+{"utterance": "did john call", "gold": ["P(calls(john))"], "tags": ["legacy"]}
+{"utterance": "will mary call?", "gold": ["P(calls(mary))"], "tags": ["legacy"]}
+{"utterance": "will the house alarm explode", "gold": [], "tags": ["legacy"]}
+{"utterance": "will it snow tomorrow", "gold": [], "tags": ["legacy"]}
+{"utterance": "What if we prevent the burglary?", "gold": [], "tags": ["legacy"]}

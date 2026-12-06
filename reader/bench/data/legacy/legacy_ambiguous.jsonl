@@ -1,0 +1,2 @@
+{"utterance": "is the light red", "gold": ["P(red_light)"], "tags": ["legacy"]}
+{"utterance": "is it red", "gold": [], "tags": ["legacy"]}

@@ -1,0 +1,6 @@
+{"utterance": "will I take the train", "gold": ["P(take(train))"], "tags": ["legacy"]}
+{"utterance": "will I be late if the forecast says rain?", "gold": ["P(late | forecast(rain))"], "tags": ["legacy"]}
+{"utterance": "will I be late if I leave early", "gold": ["P(late | leave_early)", "P(late | do(leave_early))"], "tags": ["legacy", "reading-rule-update"]}
+{"utterance": "I set an alarm. will I oversleep?", "gold": ["P(overslept | set_alarm)"], "tags": ["legacy"]}
+{"utterance": "what if I leave early, will I be late?", "gold": ["P(late | do(leave_early))"], "tags": ["legacy"]}
+{"utterance": "which one do I take if it rains?", "gold": ["P(take(X) | rain)"], "tags": ["legacy"]}

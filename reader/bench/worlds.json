@@ -16,5 +16,13 @@
  "dinner": "reader/bench/worlds/dinner.lm",
  "garden": "reader/bench/worlds/garden.lm",
  "hiking": "reader/bench/worlds/hiking.lm",
- "sprint": "reader/bench/worlds/sprint.lm"
+ "sprint": "reader/bench/worlds/sprint.lm",
+ "legacy_ambiguous": "reader/bench/worlds/legacy_ambiguous.lm",
+ "legacy_medical": "reader/bench/worlds/legacy_medical.lm",
+ "legacy_commute": "reader/bench/worlds/legacy_commute.lm",
+ "legacy_alarm": "reader/bench/worlds/legacy_alarm.lm",
+ "legacy_sprinkler": "reader/bench/worlds/legacy_sprinkler.lm",
+ "legacy_genetics": "reader/bench/worlds/legacy_genetics.lm",
+ "legacy_world": "reader/bench/worlds/legacy_world.lm",
+ "legacy_epidemic": "reader/bench/worlds/legacy_epidemic.lm"
 }

@@ -1,0 +1,5 @@
+person(alice). person(bob). person(carol).
+0.1::carrier(P) :- person(P).
+0.5::affected(carol) :- carrier(alice), carrier(bob).
+describe(carrier(X), "X is a carrier").
+describe(affected(X), "X is affected").

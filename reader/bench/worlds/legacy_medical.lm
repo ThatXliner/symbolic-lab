@@ -1,0 +1,10 @@
+disease(flu). disease(cold).
+0.1::ill(D) :- disease(D).
+0.8::symptom(fever) :- ill(flu).  0.6::symptom(cough) :- ill(cold).
+0.3::symptom(fatigue) :- ill(flu).
+0.4::recovers :- takes(a).  0.5::takes(a); 0.5::takes(b).
+describe(ill(D), "the patient has D").
+describe(symptom(S), "the patient has a S").
+describe(takes(a), "the patient takes treatment a").
+describe(takes(b), "the patient takes treatment b").
+describe(recovers, "the patient recovers").

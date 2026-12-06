@@ -1,0 +1,11 @@
+{"utterance": "is bob infected on day three", "gold": ["P(infected(bob, 3))"], "tags": ["legacy"]}
+{"utterance": "is bob vaccinated given someone is infected on day 1", "gold": [], "tags": ["legacy"]}
+{"utterance": "is bob infected on day 2 if we prevent bob from being vaccinated", "gold": ["P(infected(bob, 2) | do(not vaccinated(bob)))"], "tags": ["legacy"]}
+{"utterance": "will carol be infected on day 2 if alice is infected on day 0", "gold": ["P(infected(carol, 2) | infected(alice, 0))"], "tags": ["legacy"]}
+{"utterance": "does alice meet bob", "gold": ["P(meets(alice, bob))"], "tags": ["legacy"]}
+{"utterance": "will bob meet alice", "gold": ["P(meets(bob, alice))"], "tags": ["legacy"]}
+{"utterance": "is dave infected on day 2", "gold": [], "tags": ["legacy"]}
+{"utterance": "what if we vaccinate alice, is bob infected on day 2", "gold": ["P(infected(bob, 2) | do(vaccinated(alice)))"], "tags": ["legacy"]}
+{"utterance": "which person is vaccinated?", "gold": ["P(vaccinated(P))"], "tags": ["legacy"]}
+{"utterance": "who is likely to be infected on day 3?", "gold": ["P(infected(P, 3))"], "tags": ["legacy"]}
+{"utterance": "who meets carol", "gold": ["P(meets(P, carol))"], "tags": ["legacy"]}

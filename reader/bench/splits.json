@@ -28,5 +28,15 @@
   "deploy",
   "genetics",
   "weather"
+ ],
+ "legacy_worlds": [
+  "legacy_ambiguous",
+  "legacy_medical",
+  "legacy_commute",
+  "legacy_alarm",
+  "legacy_sprinkler",
+  "legacy_genetics",
+  "legacy_world",
+  "legacy_epidemic"
  ]
 }
