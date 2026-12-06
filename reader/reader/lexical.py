@@ -160,8 +160,22 @@ def related(w: str) -> frozenset[str]:
     return frozenset(x for x in out if " " not in x)
 
 
+@lru_cache(maxsize=1)
+def _opposites() -> dict[str, set[str]]:
+    out: dict[str, set[str]] = {}
+    for line in (DATA / "opposites.txt").read_text().splitlines():
+        if "|" not in line or line.startswith("#"):
+            continue
+        left, right = (side.split() for side in line.split("|"))
+        for a in left:
+            for b in right:
+                out.setdefault(a, set()).add(b)
+                out.setdefault(b, set()).add(a)
+    return out
+
+
 def antonyms(w: str) -> frozenset[str]:
-    return frozenset(wordnet()["antonyms"].get(w, []))
+    return frozenset(wordnet()["antonyms"].get(w, [])) | frozenset(_opposites().get(w, ()))
 
 
 def edit_distance(a: str, b: str, cap: int = 3) -> int:

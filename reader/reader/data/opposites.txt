@@ -1,0 +1,14 @@
+# Everyday opposites WordNet does not list as antonyms. Each line: words | their opposites.
+work succeed | fail
+keep retain | lose
+intact undamaged unharmed | ruin ruined break broken damage damaged wreck wrecked destroy destroyed
+reliable solid stable dependable | flaky unreliable unstable
+silent quiet | sound ring
+punctual | late delay delayed
+healthy | sick ill
+rested | tired exhausted
+online | offline
+present | absent
+fine ok okay alright | ruin ruined fail lose lost break broken damage damaged wreck wrecked
+clean pure | contaminated contamination dirty fouled
+relaxed calm | stress stressed anxious

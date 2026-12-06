@@ -83,3 +83,18 @@ def test_tense_and_aspect_pick_between_two_forms_of_one_verb():
     assert read_outbreak("Ann recovered on day 2. Has Ben recovered by day 2?") == [
         "P(recovered(ben, 2) | recovers(ann, 2))"]
     assert read_outbreak("Is Ben recovering on day 1?") == ["P(recovers(ben, 1))"]
+
+
+RELEASE = WorldInfo.from_dict({
+    "predicates": [{"name": n, "arity": 0, "probabilistic": True} for n in ("tests_flaky", "weekend_ruined", "outage")],
+    "domains": {},
+    "atoms": ["tests_flaky", "weekend_ruined", "outage"],
+    "describe": [],
+})
+
+
+def test_a_positive_word_can_deny_a_negative_predicate():
+    def read_release(text):
+        return read(text, Context(RELEASE)).readings
+    assert read_release("The tests are reliable. Is there an outage?") == ["P(outage | not tests_flaky)"]
+    assert read_release("My weekend turned out fine. Was there an outage?") == ["P(outage | not weekend_ruined)"]
