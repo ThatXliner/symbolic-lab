@@ -11,6 +11,9 @@ requires-python = ">=3.10"
 license = { text = "MIT" }
 dependencies = []
 
+[project.optional-dependencies]
+draft = ["anthropic"]
+
 [project.scripts]
 logicalmachine = "logicalmachine.cli:main"
 lm = "logicalmachine.cli:main"

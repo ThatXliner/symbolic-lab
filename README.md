@@ -113,6 +113,32 @@ $ lm ask -w alarm.lm "P(burglary | calls(john), calls(mary))"
 
 The language is ProbLog's, so most ProbLog programs run unchanged, including `query/1` and `evidence/2` declarations (`lm run file.lm`). It adds `do()`, counterfactuals, explanations, and the English front end. [docs/LANGUAGE.md](docs/LANGUAGE.md) is the full reference.
 
+## Let Claude write the world down
+
+Writing the world down by hand is what sank Cyc. A language model is good at exactly that part: it knows roughly how sourdough, commutes, and supply chains work. It is bad at the part this engine is good at, which is getting the probabilities exactly right and staying consistent. `lm draft` splits the work that way:
+
+```text
+$ lm draft "Will my sourdough loaf rise properly overnight? Starter health, kitchen temperature, flour, hydration, and whether I remember to feed the starter."
+drafting with claude-code; the engine checks each draft and sends problems back
+  draft 1: loads, and all 7 example questions answer
+wrote sourdough_loaf_rise_properly.lm  (138 lines)
+
+?> P(rises_properly @ remembered_feed | not rises_properly, not remembered_feed)
+P(rises_properly @ remembered_feed | not rises_properly, not remembered_feed) = 0.2349  █████▋··················  23.5%
+
+?> P(proof(P) | kitchen(cold))
+P(proof(P) | kitchen(cold))
+  proof(under)  0.6675  █████████████▎······
+  proof(right)  0.3188  ██████▍·············
+  proof(over)   0.0138  ▎···················
+```
+
+The first question is a counterfactual: the loaf failed and I forgot to feed the starter, so would feeding it have saved the loaf? Only 23% of the time, according to this model. 
+
+Claude writes the model as a commented, readable program, and the engine loads it and answers every example question. Any parse error, unknown predicate, or suspiciously certain answer goes back to Claude to fix, for up to three rounds. The result is a file you can read and argue with, not a number you have to trust. [`examples/drafted/sourdough.lm`](examples/drafted/sourdough.lm) is the world from the run above, unedited.
+
+It uses the Anthropic API when you have credentials (`pip install "logicalmachine[draft]"` and set `ANTHROPIC_API_KEY`), and otherwise the `claude` command line if it is installed. The engine itself still has no dependencies.
+
 ## Learn the numbers from data
 
 Write `t(_)` for a probability you don't know, and give `lm learn` some observations. Expectation maximization fits the numbers using the same exact inference, so it works even when a cause is never observed. In this bundled example, nobody is ever tested for flu, yet the fit recovers how common flu is from the way fever, cough, and fatigue co-occur:
@@ -178,9 +204,9 @@ The short version is in five steps. [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md)
 
 ## How far can this go?
 
-Further than you might expect for small worlds, and not far at all for the real one. Inference is exact and fast for models with a few dozen interacting uncertainties, which covers most textbook problems and many real diagnostic and reliability models. Exact inference is #P-hard in general, so bigger models fall back to sampling, and the hardest ones to slow sampling. The deeper limit is that someone has to write the world down. The rules are only as good as the person who wrote them, and every model leaves out most of reality. That problem sank Cyc and the expert systems, and no inference engine solves it.
+Further than you might expect for small worlds, and not far at all for the real one. Inference is exact and fast for models with a few dozen interacting uncertainties, which covers most textbook problems and many real diagnostic and reliability models. Exact inference is #P-hard in general, so bigger models fall back to sampling, and the hardest ones to slow sampling. The deeper limit used to be that someone had to write the world down, which sank Cyc and the expert systems. A language model can now write a first draft of any small world in a minute (`lm draft`), and the engine can check that the draft runs. What nobody can check automatically is whether the numbers are true. A drafted model is a well-organized guess, and it is only as good as the knowledge behind it. The best use is to read the model and correct the numbers you know better.
 
-[docs/LANDSCAPE.md](docs/LANDSCAPE.md) is the long answer. It covers where this sits next to Prolog, Lean, Haskell, Bayesian networks, and LLMs, why it differs from how a language model "predicts", and what it would take to scale. The most promising route is probably a language model that writes the world model and this kind of engine that reasons with it.
+[docs/LANDSCAPE.md](docs/LANDSCAPE.md) is the long answer. It covers where this sits next to Prolog, Lean, Haskell, Bayesian networks, and LLMs, why it differs from how a language model "predicts", and what it would take to scale. `lm draft` is a small version of the most promising route: a language model writes the world model, and an engine like this one reasons with it.
 
 ## What is in this repository
 
@@ -194,11 +220,13 @@ Further than you might expect for small worlds, and not far at all for the real 
 | `logicalmachine/learn.py` | Parameter learning by expectation maximization |
 | `logicalmachine/nl.py` | The English front end |
 | `logicalmachine/fermi.py` | Fermi estimation |
+| `logicalmachine/draft.py` | `lm draft`: Claude writes a world, the engine checks it |
 | `logicalmachine/cli.py`, `render.py` | The `lm` command and the terminal output |
 | `logicalmachine/worlds/` | The 13 bundled worlds |
 | `logicalmachine/estimates/` | Bundled Fermi estimates |
 | `examples/learning/` | The flu learning example and its true model |
-| `tests/` | 289 tests, about 3.5 minutes: `python3 -m unittest discover -s tests` |
+| `examples/drafted/` | A world written by `lm draft`, unedited |
+| `tests/` | 294 tests, about 3.5 minutes: `python3 -m unittest discover -s tests` |
 | `tools/` | Scripts that rebuild the playground and the learning data, and `check_docs.py`, which reruns every example in the language reference |
 | `docs/` | How it works, the language reference, the landscape essay, the playground |
 

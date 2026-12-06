@@ -1,0 +1,138 @@
+%% title: Will my sourdough loaf rise properly overnight?
+%% about: An overnight sourdough proof shaped by starter health, feeding, kitchen temperature, fridge retarding, flour and hydration, with a float test you can observe.
+%% try: P(rises_properly | kitchen(warm))
+%% try: P(rises_properly | kitchen(warm), do(retard_in_fridge))
+%% try: P(rises_properly @ remembered_feed | not rises_properly, not remembered_feed)
+%% try: why P(rises_properly | not floats)
+%% try: P(proof(P) | kitchen(cold))
+%% try: P(starter_active | floats)
+%% try: P(rises_properly | do(hydration(high)), flour(all_purpose))
+
+% The causal story, top to bottom:
+%
+%   reminder -> remembered to feed --+
+%   established starter -------------+--> starter active --> float test
+%   kitchen temperature -------------+          |
+%                                               v
+%   kitchen temp, fridge retard, flour ---> fermentation speed --> proof (under/right/over)
+%                                                                        |
+%   flour ---> hydration ---> dough holds its shape ---------------------+--> rises properly
+%
+% Every number below is ILLUSTRATIVE: a home baker's educated guess, not
+% measured data. Change them to describe your own starter and kitchen.
+%
+% Modeling choices:
+% - A probabilistic rule is an independent cause (noisy-or). Where the bodies
+%   of several rules or choices cannot hold together, as with the kitchen
+%   temperatures or the flours, the numbers are just the probability for that case.
+% - The loaf rises properly only if it reaches the right proof AND the dough
+%   is strong enough to hold the gas. Both a sluggish proof and an
+%   over-proof give a flat loaf.
+% - `retard_in_fridge` has its own cause (a warm kitchen makes me reach for
+%   the fridge), so observing it is not the same as do(retard_in_fridge).
+
+% ---------------------------------------------------------------- the kitchen
+% How warm the kitchen gets overnight (cold < 18C, mild 18-24C, warm > 24C).
+0.3::kitchen(cold); 0.5::kitchen(mild); 0.2::kitchen(warm).
+
+% Instead of proofing on the counter, I sometimes shape the dough and put it
+% in the fridge overnight (cold retard). A warm night makes that more likely.
+0.15::retard_in_fridge.
+0.5::retard_in_fridge :- kitchen(warm).
+
+% ---------------------------------------------------------------- the starter
+% An established starter is months old and not neglected for weeks.
+0.85::starter_established.
+
+% Feeding the starter the day before. A phone reminder helps a lot.
+0.4::set_reminder.
+0.95::remembered_feed :- set_reminder.
+0.65::remembered_feed :- \+ set_reminder.
+
+% Whether the starter is active (bubbly, at its peak) when I mix the dough.
+0.9::starter_active  :- starter_established, remembered_feed, \+ kitchen(cold).
+0.65::starter_active :- starter_established, remembered_feed, kitchen(cold).
+0.3::starter_active  :- starter_established, \+ remembered_feed.   % leftover oomph
+0.1::starter_active  :- \+ starter_established, remembered_feed.   % young starter, sometimes ready
+
+% The float test: a spoonful of starter dropped in water. A noisy reading of activity.
+0.85::floats :- starter_active.
+0.1::floats  :- \+ starter_active.
+
+% ---------------------------------------------------------------- the dough
+% Which flour I use, and how wet I make the dough (I go wetter with thirsty whole wheat).
+0.5::flour(bread); 0.35::flour(all_purpose); 0.15::flour(whole_wheat).
+
+0.3::hydration(low); 0.5::hydration(medium); 0.2::hydration(high) :- flour(bread).
+0.4::hydration(low); 0.45::hydration(medium); 0.15::hydration(high) :- flour(all_purpose).
+0.1::hydration(low); 0.4::hydration(medium); 0.5::hydration(high) :- flour(whole_wheat).
+
+% shape_strength(Flour, Hydration, P(the dough holds its shape and traps gas)).
+% Strong bread flour copes with wet dough; all-purpose goes slack; bran cuts
+% whole-wheat gluten, but that flour soaks up water.
+shape_strength(bread,       low,    0.92).
+shape_strength(bread,       medium, 0.88).
+shape_strength(bread,       high,   0.70).
+shape_strength(all_purpose, low,    0.85).
+shape_strength(all_purpose, medium, 0.75).
+shape_strength(all_purpose, high,   0.45).
+shape_strength(whole_wheat, low,    0.65).
+shape_strength(whole_wheat, medium, 0.75).
+shape_strength(whole_wheat, high,   0.70).
+
+P::holds_shape :- flour(F), hydration(H), shape_strength(F, H, P).
+
+% ---------------------------------------------------------------- fermentation
+% How fast the overnight fermentation runs. Exactly one case applies.
+% Whole wheat feeds the yeast more and speeds things up a notch.
+fermentation(slow)   :- \+ starter_active.
+fermentation(normal) :- starter_active, retard_in_fridge.
+fermentation(slow)   :- starter_active, \+ retard_in_fridge, kitchen(cold), \+ flour(whole_wheat).
+fermentation(normal) :- starter_active, \+ retard_in_fridge, kitchen(cold), flour(whole_wheat).
+fermentation(normal) :- starter_active, \+ retard_in_fridge, kitchen(mild), \+ flour(whole_wheat).
+fermentation(fast)   :- starter_active, \+ retard_in_fridge, kitchen(mild), flour(whole_wheat).
+fermentation(fast)   :- starter_active, \+ retard_in_fridge, kitchen(warm).
+
+% Where the proof ends up by morning.
+0.75::proof(under); 0.25::proof(right)                    :- fermentation(slow).
+0.15::proof(under); 0.75::proof(right); 0.10::proof(over) :- fermentation(normal).
+0.05::proof(under); 0.40::proof(right); 0.55::proof(over) :- fermentation(fast).
+
+% ---------------------------------------------------------------- the loaf
+rises_properly :- proof(right), holds_shape.
+
+flat_loaf :- \+ rises_properly.
+
+% ---------------------------------------------------------------- words
+describe(kitchen(T), "the kitchen is T overnight").
+describe(kitchen(cold), "the kitchen is cold").
+describe(kitchen(warm), "the kitchen is warm").
+describe(kitchen(warm), "it is a hot night").
+describe(retard_in_fridge, "i proof the dough in the fridge").
+describe(retard_in_fridge, "i cold retard the dough").
+describe(starter_established, "my starter is well established").
+describe(starter_established, "the starter is mature").
+describe(set_reminder, "i set a reminder to feed the starter").
+describe(remembered_feed, "i remember to feed the starter").
+describe(remembered_feed, "i fed the starter").
+describe(starter_active, "the starter is active").
+describe(starter_active, "the starter is healthy and bubbly").
+describe(floats, "the starter passes the float test").
+describe(floats, "the starter floats").
+describe(flour(F), "i use F flour").
+describe(flour(bread), "i use bread flour").
+describe(flour(all_purpose), "i use all-purpose flour").
+describe(flour(whole_wheat), "i use whole wheat flour").
+describe(hydration(H), "the dough hydration is H").
+describe(hydration(high), "the dough is very wet").
+describe(holds_shape, "the dough holds its shape").
+describe(holds_shape, "the dough is strong enough").
+describe(fermentation(S), "fermentation is S").
+describe(proof(P), "the dough is P proofed").
+describe(proof(under), "the dough is underproofed").
+describe(proof(over), "the dough is overproofed").
+describe(proof(right), "the dough is proofed just right").
+describe(rises_properly, "the loaf rises properly").
+describe(rises_properly, "my sourdough rises").
+describe(flat_loaf, "the loaf comes out flat").
+describe(flat_loaf, "my sourdough is a pancake").

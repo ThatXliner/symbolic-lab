@@ -193,6 +193,44 @@ def repl(session: Session) -> int:
         _handle_errors(lambda: session.ask(text), st, print)
 
 
+def run_draft(args, st: Style) -> int:
+    from . import draft
+    try:
+        name, complete = draft.backend(args.backend, args.model)
+    except draft.DraftUnavailable as e:
+        print(st.red(f"error: {e}"))
+        return 1
+    print(st.dim(f"drafting with {name}; the engine checks each draft and sends problems back"))
+
+    def on_round(i, c):
+        if c.ok:
+            print(st.green(f"  draft {i}: loads, and all {len(c.answers)} example questions answer"))
+        else:
+            print(st.yellow(f"  draft {i}: {len(c.problems)} problem(s)"))
+            for p in c.problems:
+                print(st.dim(f"    - {p}"))
+
+    try:
+        result = draft.draft(args.description, complete, rounds=args.rounds, on_round=on_round)
+    except draft.DraftUnavailable as e:
+        print(st.red(f"error: {e}"))
+        return 1
+    out = Path(args.output or f"{draft.slug(args.description)}.lm")
+    out.write_text(result.text)
+    print(st.bold(f"wrote {out}") + st.dim(f"  ({len(result.text.splitlines())} lines)"))
+    if not result.check.ok:
+        print(st.yellow(f"problems remain after {result.rounds} rounds; the file is saved so you can fix it by hand"))
+        return 1
+    if not args.no_tour:
+        session = Session(st)
+        if _handle_errors(lambda: session.load(str(out)), st, print):
+            for t in session.tries():
+                print(st.dim("\n?> ") + st.bold(t))
+                _handle_errors(lambda t=t: session.ask(t), st, print)
+    print(st.dim(f"\nread it, argue with the numbers, then: lm repl {out}"))
+    return 0
+
+
 def _looks_like_clause_start(s: str) -> bool:
     return bool(re.match(r"^([0-9.]+\s*::|[a-z_]\w*(\(.*)?\s*:-)", s))
 
@@ -254,6 +292,14 @@ def main(argv: list[str] | None = None) -> int:
     p_learn.add_argument("examples", help="observations: literals per example, examples separated by ---")
     p_learn.add_argument("-n", "--iterations", type=int, default=200)
 
+    p_draft = sub.add_parser("draft", help="have Claude write a world from a description, checked by the engine")
+    p_draft.add_argument("description", help='what to model, e.g. "will my sourdough rise overnight?"')
+    p_draft.add_argument("-o", "--output", help="where to save the world (default: a name from the description)")
+    p_draft.add_argument("--rounds", type=int, default=3, help="how many times to send engine errors back (default 3)")
+    p_draft.add_argument("--backend", choices=["auto", "api", "claude-code"], default="auto")
+    p_draft.add_argument("--model", help="model name for the backend")
+    p_draft.add_argument("--no-tour", action="store_true", help="don't run the new world's example questions")
+
     p_fermi = sub.add_parser("fermi", help="run a Fermi estimate")
     p_fermi.add_argument("estimate", nargs="?")
     p_fermi.add_argument("--list", action="store_true")
@@ -308,6 +354,9 @@ def main(argv: list[str] | None = None) -> int:
                     print(f"{str(a):>{width}}:\t{est.p:.8g}")
             ok &= _handle_errors(go, st, print)
         return 0 if ok else 1
+
+    if args.cmd == "draft":
+        return run_draft(args, st)
 
     if args.cmd == "tour":
         session = Session(st)
