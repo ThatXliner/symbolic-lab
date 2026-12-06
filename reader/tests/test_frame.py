@@ -179,12 +179,11 @@ LOOPS = WorldInfo.from_dict({
 def test_an_ordinal_names_a_lettered_constant():
     assert read("The first pump leaks. Does the second pump leak?", Context(LOOPS)).readings == [
         "P(leaks(pump_b) | leaks(pump_a))"]
-||||||| parent of 98cdbdd (reader: a number word inside a predicate name is not a unit)
 
 
 
 
-OUTBREAK = WorldInfo.from_dict({
+PATIENT_ZERO = WorldInfo.from_dict({
     "predicates": [{"name": n, "arity": a, "probabilistic": True}
                    for n, a in [("patient_zero", 1), ("recovers", 2)]],
     "domains": {"patient_zero/1/0": ["ann", "bob"], "recovers/2/0": ["ann", "bob"], "recovers/2/1": ["0", "6"]},
@@ -194,7 +193,7 @@ OUTBREAK = WorldInfo.from_dict({
 })
 
 
-ALARM = WorldInfo.from_dict({
+NEIGHBOURS = WorldInfo.from_dict({
     "predicates": [{"name": n, "arity": a, "probabilistic": True}
                    for n, a in [("alarm", 0), ("earthquake", 0), ("calls", 1)]],
     "domains": {"calls/1/0": ["john", "mary"], "neighbour/1/0": ["john", "mary"]},
@@ -204,7 +203,7 @@ ALARM = WorldInfo.from_dict({
 
 
 def test_which_asks_for_a_value_even_when_the_question_names_another_atom():
-    assert read("No earthquake. Which neighbour will phone me about the alarm?", Context(ALARM)).readings == [
+    assert read("No earthquake. Which neighbour will phone me about the alarm?", Context(NEIGHBOURS)).readings == [
         "P(calls(X) | not earthquake)"]
 
 
@@ -225,7 +224,7 @@ def test_an_irregular_plural_names_its_singular():
 
 
 def test_a_number_word_inside_a_name_is_part_of_the_name():
-    assert read("If Ann does not recover on day 6, who was patient zero?", Context(OUTBREAK)).readings == [
+    assert read("If Ann does not recover on day 6, who was patient zero?", Context(PATIENT_ZERO)).readings == [
         "P(patient_zero(X) | not recovers(ann, 6))"]
 
 
