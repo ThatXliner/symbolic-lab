@@ -37,6 +37,7 @@ def test_everyday_stand_ins_wordnet_misses_are_related():
     assert "accident" in related("crash")
     assert "burglary" in related("rob")
     assert "late" in related("tardy")
+    assert "stress" in related("pressure")
     assert "rain" not in related("wet")
 
 

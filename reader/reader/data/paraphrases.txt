@@ -12,8 +12,16 @@ earthquake quake tremor
 tired exhausted fatigued drained
 contagious infectious
 fix repair mend
-outage blackout
+outage blackout downtime
 small tiny
 large big huge
 flat puncture
 jam gridlock congestion
+trip journey ride
+fever temperature
+stress pressure
+influence sway
+flaky unreliable
+release ship launch rollout
+production prod
+immune protected
