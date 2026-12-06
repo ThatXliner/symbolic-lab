@@ -1,0 +1,63 @@
+%% title: A week of weather
+%% about: A Markov chain of daily weather, sunny, cloudy or rainy, from Monday (day 0) to Sunday (day 6).
+%% try: P(weather(6, W) | weather(0, rainy))
+%% try: P(weekend_washout | weather(4, rainy))
+%% try: P(weather(2, rainy) | weather(4, sunny), weather(0, sunny))
+%% try: P(dry_week)
+%% try: why P(picnic_day(5) | weather(3, rainy))
+
+% Modeling choices:
+% - Tomorrow depends only on today (the Markov property). That is the
+%   classic textbook simplification: real weather has longer memory
+%   (fronts, seasons, pressure systems) that this model deliberately ignores.
+% - Each day draws one of three kinds of weather. An annotated disjunction
+%   `p1::a; p2::b; p3::c :- body.` is that draw, made separately for each day.
+% - Weather has persistence (sunny tends to stay sunny), which is why
+%   conditioning on a later day changes what we believe about an earlier one.
+%
+% - Careful with do() here: do(weather(5, sunny)) forces that one atom
+%   true but leaves Saturday's own draw in place, so Saturday could be
+%   "sunny and rainy" at once. Condition instead: P(... | weather(5, sunny)).
+%
+% The numbers are ILLUSTRATIVE, loosely shaped like a temperate autumn:
+% not fitted to any real station's records.
+
+day(0). day(1). day(2). day(3). day(4). day(5). day(6).
+
+day_name(0, monday).    day_name(1, tuesday).  day_name(2, wednesday).
+day_name(3, thursday).  day_name(4, friday).   day_name(5, saturday).
+day_name(6, sunday).
+
+% Monday's weather, before we know anything.
+0.5::weather(0, sunny); 0.3::weather(0, cloudy); 0.2::weather(0, rainy).
+
+% The transition table: probability of tomorrow's weather given today's.
+%                 sunny  cloudy rainy
+% from sunny       0.7    0.2    0.1
+% from cloudy      0.3    0.4    0.3
+% from rainy       0.2    0.4    0.4
+0.7::weather(D, sunny); 0.2::weather(D, cloudy); 0.1::weather(D, rainy) :-
+    day(D), D > 0, Y is D - 1, weather(Y, sunny).
+0.3::weather(D, sunny); 0.4::weather(D, cloudy); 0.3::weather(D, rainy) :-
+    day(D), D > 0, Y is D - 1, weather(Y, cloudy).
+0.2::weather(D, sunny); 0.4::weather(D, cloudy); 0.4::weather(D, rainy) :-
+    day(D), D > 0, Y is D - 1, weather(Y, rainy).
+
+% Things people care about, defined from the chain.
+rains(D) :- weather(D, rainy).
+picnic_day(D) :- weather(D, sunny).
+weekend_washout :- weather(5, rainy), weather(6, rainy).
+some_rain_this_week :- day(D), weather(D, rainy).
+dry_week :- \+ some_rain_this_week.
+
+describe(weather(D, sunny), "it is sunny on day D").
+describe(weather(D, cloudy), "it is cloudy on day D").
+describe(weather(D, rainy), "it is rainy on day D").
+describe(weather(D, W), "the weather on day D is W").
+describe(rains(D), "it rains on day D").
+describe(picnic_day(D), "day D is good for a picnic").
+describe(weekend_washout, "it rains all weekend").
+describe(weekend_washout, "the weekend is a washout").
+describe(some_rain_this_week, "it rains at some point this week").
+describe(dry_week, "the whole week stays dry").
+describe(dry_week, "it does not rain all week").

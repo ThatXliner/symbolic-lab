@@ -1,0 +1,11 @@
+% Diagnosis without labels. Every probability below is unknown. The
+% examples report symptoms only; nobody was ever tested for flu. EM still
+% recovers how common flu is and how it shows up, because three symptoms
+% that rise and fall together are best explained by one hidden cause.
+%
+%   lm learn examples/learning/model.lm examples/learning/patients.txt
+
+t(0.5)::flu.
+t(0.6)::fever   :- flu.     t(0.4)::fever   :- \+ flu.
+t(0.6)::cough   :- flu.     t(0.4)::cough   :- \+ flu.
+t(0.6)::fatigue :- flu.     t(0.4)::fatigue :- \+ flu.

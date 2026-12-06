@@ -1,0 +1,52 @@
+%% title: Friends and smokers
+%% about: The classic statistical-relational example where people start smoking from stress or from friends who smoke, and smoking raises the chance of asthma.
+%% try: P(smokes(ann))
+%% try: P(smokes(ann) | smokes(cal))
+%% try: P(smokes(X) | asthma(dee))
+%% try: P(smokes(ann) | do(smokes(bob)))
+%% try: why P(smokes(eli) | smokes(ann))
+%% try: P(smokes(ann) @ not stress(bob) | smokes(ann), smokes(bob))
+
+% After the ProbLog tutorial example (De Raedt, Kimmig et al.), itself a
+% version of the Markov logic "friends and smokers" network from Richardson
+% and Domingos (2006). All probabilities are illustrative.
+%
+% Who counts whom as a friend. friend(X, Y) means X listens to Y, drawn as
+% an arrow X -> Y:
+%
+%    ann <-> bob <-> cal
+%             ^
+%             |
+%            dee      eli -> cal
+%
+% The cycles ann <-> bob <-> cal make smoking spread both ways. The engine
+% takes the least fixed point, so nobody smokes only because they smoke.
+
+person(ann). person(bob). person(cal). person(dee). person(eli).
+
+friend(ann, bob). friend(bob, ann).
+friend(bob, cal). friend(cal, bob).
+friend(dee, bob).
+friend(eli, cal).
+
+% Anyone may take up smoking because of stress.
+0.3::stress(X) :- person(X).
+
+% Each friendship independently carries influence with probability 0.2.
+0.2::influences(Y, X) :- friend(X, Y).
+
+smokes(X) :- stress(X).
+smokes(X) :- friend(X, Y), influences(Y, X), smokes(Y).
+
+% Smoking causes asthma with probability 0.4; asthma has no other cause here.
+0.4::asthma(X) :- smokes(X).
+
+describe(stress(X), "X is stressed").
+describe(influences(Y, X), "Y influences X").
+describe(smokes(X), "X smokes").
+describe(smokes(X), "X is a smoker").
+describe(asthma(X), "X has asthma").
+describe(friend(X, Y), "X is friends with Y").
+
+query(smokes(X)).
+evidence(asthma(dee), true).

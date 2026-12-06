@@ -1,0 +1,27 @@
+# How many piano tuners work in Chicago?  The classic Fermi problem.
+# Every input is illustrative: a reasoned guess, not a looked-up statistic.
+
+# Chicago city proper is roughly 2.7 million people.
+population = 2.7M
+
+# Household size in a big US city: mostly 2 to 3 people per home.
+people_per_home = 2 to 3
+homes = population / people_per_home
+
+# Share of homes with a piano. Pianos were common a century ago and are rare
+# now, so the range runs from about 1 in 30 to 1 in 10.
+piano_share = 1/30 to 1/10
+
+# A piano wants tuning about once a year. Many go untuned for years, so the
+# average sits below 1.
+tunings_per_year = 0.5 to 1
+
+# One tuner: 2 tunings a day, 5 days a week, 50 weeks a year, with 20% of the
+# working time lost to travel and paperwork.
+jobs_per_tuner = 2 * 5 * 50 * 0.8
+
+tuners = homes * piano_share * tunings_per_year / jobs_per_tuner
+
+# Is it more than a hundred?
+P(tuners > 100)
+P(tuners > 25 and tuners < 100)

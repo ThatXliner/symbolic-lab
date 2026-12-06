@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-label="logicalmachine: a world model with no weights">
+  <rect width="1200" height="300" rx="18" fill="#111418"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <text x="64" y="118" font-size="64" font-weight="700" fill="#ecebe6" letter-spacing="-1">logicalmachine</text>
+    <text x="66" y="162" font-size="22" fill="#8a93a0">a world model with no weights</text>
+    <text x="66" y="228" font-size="19" fill="#7fd3ec">P(late | forecast(rain)) = 0.2848</text>
+    <text x="66" y="258" font-size="19" fill="#e19bf0">P(late | do(leave_early)) = 0.0680</text>
+  </g>
+  <g stroke="#3a4150" stroke-width="2" fill="none">
+    <path d="M820 70 L760 140 M820 70 L880 140 M760 140 L720 210 M760 140 L800 210 M880 140 L920 210"/>
+    <path d="M880 140 L1000 130 M1000 130 L1060 200 M1000 130 L1120 90" stroke-dasharray="5 6"/>
+  </g>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="15" text-anchor="middle">
+    <circle cx="820" cy="70" r="26" fill="#1b2a3f" stroke="#8fb0ff" stroke-width="2"/>
+    <text x="820" y="75" fill="#8fb0ff">late</text>
+    <circle cx="760" cy="140" r="26" fill="#1d2a22" stroke="#6fd19a" stroke-width="2"/>
+    <text x="760" y="145" fill="#6fd19a">jam</text>
+    <circle cx="880" cy="140" r="26" fill="#2d2519" stroke="#e8c15a" stroke-width="2"/>
+    <text x="880" y="145" fill="#e8c15a">rain</text>
+    <circle cx="720" cy="210" r="22" fill="#26202d" stroke="#e19bf0" stroke-width="2"/>
+    <text x="720" y="215" fill="#e19bf0">⚄</text>
+    <circle cx="800" cy="210" r="22" fill="#26202d" stroke="#e19bf0" stroke-width="2"/>
+    <text x="800" y="215" fill="#e19bf0">⚄</text>
+    <circle cx="920" cy="210" r="22" fill="#26202d" stroke="#e19bf0" stroke-width="2"/>
+    <text x="920" y="215" fill="#e19bf0">⚄</text>
+    <circle cx="1000" cy="130" r="22" fill="#1b2a3f" stroke="#8fb0ff" stroke-width="2"/>
+    <text x="1000" y="135" fill="#8fb0ff">@</text>
+    <circle cx="1060" cy="200" r="18" fill="#111418" stroke="#3a4150" stroke-width="2"/>
+    <circle cx="1120" cy="90" r="18" fill="#111418" stroke="#3a4150" stroke-width="2"/>
+  </g>
+</svg>

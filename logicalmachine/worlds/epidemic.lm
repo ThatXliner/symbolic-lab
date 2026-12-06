@@ -1,0 +1,84 @@
+%% title: An outbreak in a small network
+%% about: An SIR epidemic spreading day by day through six friends who see each other, with vaccines as the lever.
+%% try: P(infected(dana, 4) | infected(alex, 0))
+%% try: P(infected(dana, 4) | infected(alex, 0), do(vaccinated(bob)))
+%% try: P(patient_zero(P) | infected(fay, 2))
+%% try: why P(infected(eli, 3) | infected(alex, 0))
+%% try: P(infected(dana, 4) @ vaccinated(bob) | infected(alex, 0), infected(dana, 4))
+%% try: P(infected(P, 4) | infected(cara, 0))
+
+% The contact network (who sees whom every day):
+%
+%     alex --- bob --- dana
+%       \      |        |
+%        \     |        |
+%         cara ------- eli --- fay
+%
+% SIR model in discrete days 0..6 (one week). Each person is Susceptible, Infected
+% (and infectious), or Recovered.
+% - Day 0: exactly one person, patient zero, is infected.
+% - Each day, every infectious person exposes each contact independently
+%   with chance 0.4. An exposure infects a susceptible contact unless the
+%   vaccine protects them.
+% - The vaccine takes in 90% of the people who get it. Whether it took is
+%   one coin per person, so a vaccinated person is either protected all
+%   week or not at all.
+% - Each day, an infectious person recovers with chance 0.3 and is immune
+%   from then on.
+% - Each person is vaccinated beforehand with chance 0.3, independently.
+%
+% infected(P, T) means "P has caught it by day T" (and may since have
+% recovered); infectious(P, T) means "P can pass it on during day T".
+%
+% These rates are ILLUSTRATIVE, not the parameters of any real disease.
+% The horizon is a fixed week so every question stays finite. Exact
+% inference stays fast here (well under a second for day 6); a bigger town
+% or a longer horizon grows the formula and eventually hands over to
+% sampling.
+
+person(alex). person(bob). person(cara). person(dana). person(eli). person(fay).
+
+link(alex, bob). link(alex, cara). link(bob, cara). link(bob, dana).
+link(cara, eli). link(dana, eli). link(eli, fay).
+contact(X, Y) :- link(X, Y).
+contact(X, Y) :- link(Y, X).
+
+day(0). day(1). day(2). day(3). day(4). day(5). day(6).
+
+% Who starts it: one of the six, equally likely.
+1/6::patient_zero(alex); 1/6::patient_zero(bob); 1/6::patient_zero(cara);
+1/6::patient_zero(dana); 1/6::patient_zero(eli); 1/6::patient_zero(fay).
+
+0.3::vaccinated(P) :- person(P).
+
+0.9::vaccine_takes(P) :- person(P).
+protected(P) :- vaccinated(P), vaccine_takes(P).
+
+% Exposure keeps its own coin, separate from vaccination, so a
+% counterfactual "had bob been vaccinated" replays the same exposures.
+0.4::exposed(Q, P, T) :- contact(Q, P), day(T), T > 0.
+transmits(Q, P, T) :- exposed(Q, P, T), \+ protected(P).
+
+0.3::recovers(P, T) :- person(P), day(T), T > 0.
+
+infected(P, 0) :- patient_zero(P).
+infected(P, T) :- day(T), T > 0, Y is T - 1, infected(P, Y).
+infected(P, T) :- day(T), T > 0, Y is T - 1, contact(Q, P), infectious(Q, Y), transmits(Q, P, T).
+
+recovered(P, T) :- day(T), T > 0, Y is T - 1, recovered(P, Y).
+recovered(P, T) :- day(T), T > 0, Y is T - 1, infectious(P, Y), recovers(P, T).
+
+infectious(P, T) :- infected(P, T), \+ recovered(P, T).
+
+describe(infected(P, T), "P is infected on day T").
+describe(infected(P, T), "P catches it by day T").
+describe(infected(P, T), "P gets sick by day T").
+describe(infectious(P, T), "P is contagious on day T").
+describe(recovered(P, T), "P has recovered by day T").
+describe(vaccinated(P), "P is vaccinated").
+describe(vaccinated(P), "P gets the vaccine").
+describe(patient_zero(P), "P is patient zero").
+describe(patient_zero(P), "P started the outbreak").
+describe(transmits(Q, P, T), "Q infects P on day T").
+describe(exposed(Q, P, T), "Q exposes P on day T").
+describe(protected(P), "P is protected by the vaccine").

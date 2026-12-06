@@ -1,0 +1,349 @@
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+import time
+from pathlib import Path
+
+from . import __version__
+from .builtins import PrologError
+from .parser import ParseError
+from .question import looks_like_notation, parse_question
+from .render import Style, render_answer
+from .world import World, bundled_worlds, resolve_world_path
+
+BANNER = r"""
+  ╦  ╔═╗╔═╗╦╔═╗╔═╗╦    ╔╦╗╔═╗╔═╗╦ ╦╦╔╗╔╔═╗
+  ║  ║ ║║ ╦║║  ╠═╣║    ║║║╠═╣║  ╠═╣║║║║║╣
+  ╩═╝╚═╝╚═╝╩╚═╝╩ ╩╩═╝  ╩ ╩╩ ╩╚═╝╩ ╩╩╝╚╝╚═╝
+  a world model with no weights · v{version}
+"""
+
+HELP = """\
+Ask in notation or in plain English.
+
+  P(late)                          probability
+  P(late | forecast(rain))         ...given what you observed
+  P(late | do(leave_early))        ...if you make something happen
+  P(late @ leave_early | late)     ...had things gone differently (counterfactual)
+  P(infected(X, 3))                distribution over the answers X
+  why P(late | forecast(rain))     the likeliest story, a proof, and the levers
+  sample P(...)                    Monte Carlo instead of exact inference
+  ?- member(X, [a,b]).             plain Prolog
+  0.3::rain.                       add a clause to the current world
+  what's the chance I'm late if it rains?
+
+Commands:
+  :load <world|file>    load a bundled world (see :worlds) or a .lm file
+  :worlds               list bundled worlds
+  :try                  show the example questions of the loaded worlds
+  :tour                 run every example question of the loaded worlds
+  :reset                forget everything loaded
+  :fermi <name|file>    run a Fermi estimate (see `lm fermi --list`)
+  :help  :quit
+"""
+
+
+def read_header(path: Path) -> dict:
+    info = {"title": path.stem, "about": "", "try": []}
+    for line in path.read_text().splitlines():
+        m = re.match(r"^%%\s*(title|about|try)\s*:\s*(.*)$", line)
+        if m:
+            key, val = m.group(1), m.group(2).strip()
+            if key == "try":
+                info["try"].append(val)
+            else:
+                info[key] = val
+        elif line.strip() and not line.startswith("%"):
+            break
+    return info
+
+
+class Session:
+    def __init__(self, st: Style, out=None):
+        self.st = st
+        self.out = out or (lambda s: print(s))
+        self.world = World(output=lambda s: sys.stdout.write(s))
+        self.loaded: list[Path] = []
+
+    def load(self, name: str):
+        path = resolve_world_path(name)
+        self.world.consult(path)
+        self.loaded.append(path)
+        info = read_header(path)
+        self.out(self.st.green(f"loaded {info['title']}") + self.st.dim(f"  ({path.name})"))
+        if info["about"]:
+            self.out(self.st.dim("  " + info["about"]))
+
+    def reset(self):
+        self.world = World(output=lambda s: sys.stdout.write(s))
+        self.loaded = []
+
+    def tries(self) -> list[str]:
+        out = []
+        for p in self.loaded:
+            out.extend(read_header(p)["try"])
+        return out
+
+    def ask(self, text: str, timing: bool = True):
+        text = text.strip()
+        if not text:
+            return
+        st = self.st
+        if looks_like_notation(text):
+            q = parse_question(text)
+        elif re.match(r"^[^?]*\.\s*$", text) and not re.match(r"(?i)^(what|how|will|is|are|why|who|which|would|if|does|do|can|could|should)\b", text):
+            self.world.consult_text(text, "<repl>")
+            self.out(st.dim("ok."))
+            return
+        else:
+            q = self._english(text)
+            if q is None:
+                return
+        t0 = time.perf_counter()
+        ans = self.world.ask(q)
+        dt = time.perf_counter() - t0
+        self.out(render_answer(ans, st))
+        if timing and ans.solutions is None:
+            self.out(st.dim(f"  {dt * 1000:.0f} ms"))
+
+    def _english(self, text: str):
+        try:
+            from . import nl
+        except ImportError:
+            self.out(self.st.yellow("English questions need logicalmachine.nl; use the P(...) notation."))
+            return None
+        tr = nl.translate(text, self.world)
+        if tr is None or getattr(tr, "question", None) is None:
+            problem = getattr(tr, "problem", None) if tr is not None else None
+            self.out(self.st.yellow(problem or "I could not map that to anything in the loaded worlds. Try :try for examples."))
+            return None
+        self.out(self.st.dim("I read that as: ") + self.st.cyan(tr.question.notation()))
+        return tr.question
+
+
+def _handle_errors(fn, st: Style, out) -> bool:
+    try:
+        fn()
+        return True
+    except (PrologError, ParseError) as e:
+        out(st.red(f"error: {e}"))
+    except (FileNotFoundError, ValueError) as e:
+        out(st.red(f"error: {e}"))
+    except RecursionError:
+        out(st.red("error: recursion too deep"))
+    return False
+
+
+def repl(session: Session) -> int:
+    st = session.st
+    print(st.cyan(BANNER.format(version=__version__)))
+    if not session.loaded:
+        print(st.dim("  no world loaded yet. try  :load commute   or  :worlds   or  :help\n"))
+    try:
+        import readline  # noqa: F401  (line editing and history)
+    except ImportError:
+        pass
+    buf = ""
+    while True:
+        try:
+            line = input(st.bold("?> ") if not buf else "   ")
+        except (EOFError, KeyboardInterrupt):
+            print()
+            return 0
+        stripped = line.strip()
+        if not buf and stripped.startswith(":"):
+            cmd, _, arg = stripped[1:].partition(" ")
+            arg = arg.strip()
+            if cmd in ("q", "quit", "exit"):
+                return 0
+            if cmd in ("h", "help"):
+                print(HELP)
+            elif cmd in ("l", "load"):
+                for name in arg.split():
+                    _handle_errors(lambda n=name: session.load(n), st, print)
+            elif cmd == "worlds":
+                list_worlds(st)
+            elif cmd == "try":
+                for t in session.tries():
+                    print("  " + st.cyan(t))
+            elif cmd == "tour":
+                for t in session.tries():
+                    print(st.dim("\n?> ") + st.bold(t))
+                    _handle_errors(lambda t=t: session.ask(t), st, print)
+            elif cmd == "reset":
+                session.reset()
+                print(st.dim("cleared."))
+            elif cmd == "fermi":
+                _handle_errors(lambda: run_fermi(arg, st), st, print)
+            else:
+                print(st.red(f"unknown command :{cmd}; try :help"))
+            continue
+        if stripped and not buf and _looks_like_clause_start(stripped) and not stripped.endswith("."):
+            buf = line + "\n"
+            continue
+        if buf:
+            buf += line + "\n"
+            if not stripped.endswith("."):
+                continue
+            text, buf = buf, ""
+        else:
+            text = line
+        _handle_errors(lambda: session.ask(text), st, print)
+
+
+def _looks_like_clause_start(s: str) -> bool:
+    return bool(re.match(r"^([0-9.]+\s*::|[a-z_]\w*(\(.*)?\s*:-)", s))
+
+
+def list_worlds(st: Style):
+    for p in bundled_worlds():
+        info = read_header(p)
+        print(f"  {st.bold(p.stem):<20} {info['title']}")
+        if info["about"]:
+            print(st.dim(f"  {'':<12}{info['about']}"))
+
+
+def run_fermi(arg: str, st: Style):
+    from . import fermi
+    path = _fermi_path(arg)
+    report = fermi.evaluate(path.read_text())
+    print(fermi.render(report, color=st.color))
+
+
+def _fermi_path(arg: str) -> Path:
+    p = Path(arg)
+    if p.exists():
+        return p
+    base = Path(__file__).parent / "estimates"
+    for cand in (base / arg, base / f"{arg}.fermi"):
+        if cand.exists():
+            return cand
+    raise FileNotFoundError(f"no estimate named {arg!r}; see `lm fermi --list`")
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(
+        prog="logicalmachine",
+        description="A world model with no weights: ask probabilistic, causal and counterfactual questions of logic programs.",
+    )
+    ap.add_argument("--version", action="version", version=f"logicalmachine {__version__}")
+    ap.add_argument("--no-color", action="store_true", help="plain output")
+    sub = ap.add_subparsers(dest="cmd")
+
+    p_repl = sub.add_parser("repl", help="interactive session (default)")
+    p_repl.add_argument("worlds", nargs="*", help="worlds to load")
+
+    p_ask = sub.add_parser("ask", help="answer one question")
+    p_ask.add_argument("question")
+    p_ask.add_argument("-w", "--world", action="append", default=[], help="world to load (repeatable)")
+    p_ask.add_argument("--sample", type=int, metavar="N", help="use N Monte Carlo samples instead of exact inference")
+    p_ask.add_argument("--seed", type=int, default=None)
+
+    p_run = sub.add_parser("run", help="run a program's query/evidence declarations (ProbLog style)")
+    p_run.add_argument("files", nargs="+")
+
+    p_tour = sub.add_parser("tour", help="run a world's example questions")
+    p_tour.add_argument("world")
+
+    sub.add_parser("worlds", help="list bundled worlds")
+
+    p_learn = sub.add_parser("learn", help="fit t(_)::... probabilities to observations (EM)")
+    p_learn.add_argument("model", help="program with learnable probabilities, e.g. t(0.5)::rain.")
+    p_learn.add_argument("examples", help="observations: literals per example, examples separated by ---")
+    p_learn.add_argument("-n", "--iterations", type=int, default=200)
+
+    p_fermi = sub.add_parser("fermi", help="run a Fermi estimate")
+    p_fermi.add_argument("estimate", nargs="?")
+    p_fermi.add_argument("--list", action="store_true")
+    p_fermi.add_argument("--samples", type=int, default=10_000)
+    p_fermi.add_argument("--seed", type=int, default=0)
+
+    args = ap.parse_args(argv)
+    st = Style(False if args.no_color else None)
+
+    if args.cmd in (None, "repl"):
+        session = Session(st)
+        for w in getattr(args, "worlds", []) or []:
+            if not _handle_errors(lambda w=w: session.load(w), st, print):
+                return 1
+        return repl(session)
+
+    if args.cmd == "worlds":
+        list_worlds(st)
+        return 0
+
+    if args.cmd == "ask":
+        session = Session(st, out=print)
+        session_out = session.out
+        session.out = lambda s: None
+        for w in args.world:
+            if not _handle_errors(lambda w=w: session.load(w), st, print):
+                return 1
+        session.out = session_out
+
+        def go():
+            if args.sample:
+                q = parse_question(args.question) if looks_like_notation(args.question) else session._english(args.question)
+                if q is None:
+                    return
+                ans = session.world.ask(q, method="sample", samples=args.sample, seed=args.seed)
+                print(render_answer(ans, st))
+            else:
+                session.ask(args.question, timing=False)
+
+        return 0 if _handle_errors(go, st, print) else 1
+
+    if args.cmd == "run":
+        ok = True
+        for f in args.files:
+            def go(f=f):
+                w = World.load(f)
+                results = w.queries()
+                if not results:
+                    print(st.dim(f"{f}: no query/1 declarations"))
+                width = max((len(str(a)) for a, _ in results), default=0)
+                for a, est in results:
+                    print(f"{str(a):>{width}}:\t{est.p:.8g}")
+            ok &= _handle_errors(go, st, print)
+        return 0 if ok else 1
+
+    if args.cmd == "tour":
+        session = Session(st)
+        if not _handle_errors(lambda: session.load(args.world), st, print):
+            return 1
+        for t in session.tries():
+            print(st.dim("\n?> ") + st.bold(t))
+            _handle_errors(lambda t=t: session.ask(t), st, print)
+        return 0
+
+    if args.cmd == "learn":
+        def go():
+            from .learn import learn, learned_clauses, parse_examples
+            w = World.load(args.model)
+            examples = parse_examples(Path(args.examples).read_text(), args.examples)
+            res = learn(w, examples, iterations=args.iterations)
+            status = "converged" if res.converged else "stopped"
+            print(st.dim(f"{res.examples} examples · {status} after {res.iterations} EM iterations · "
+                         f"log-likelihood {res.log_likelihood[0]:.2f} → {res.log_likelihood[-1]:.2f}"))
+            for line in learned_clauses(w):
+                print(line)
+
+        return 0 if _handle_errors(go, st, print) else 1
+
+    if args.cmd == "fermi":
+        if args.list or not args.estimate:
+            for p in sorted((Path(__file__).parent / "estimates").glob("*.fermi")):
+                first = next((l.lstrip("# ").strip() for l in p.read_text().splitlines() if l.strip()), "")
+                print(f"  {st.bold(p.stem):<24} {st.dim(first)}")
+            return 0
+        from . import fermi
+
+        def go():
+            path = _fermi_path(args.estimate)
+            report = fermi.evaluate(path.read_text(), samples=args.samples, seed=args.seed)
+            print(fermi.render(report, color=st.color))
+
+        return 0 if _handle_errors(go, st, print) else 1
+    return 0

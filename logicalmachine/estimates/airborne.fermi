@@ -1,0 +1,23 @@
+# How many people are in an airplane right now?
+# Inputs are illustrative guesses from general knowledge, not looked up.
+
+# Scheduled passenger departures worldwide per year. Pre-2020 figures were in
+# the high 30 millions; the range allows for traffic being a bit lower or
+# higher than that.
+departures_per_year = 30M to 42M
+departures_per_day = departures_per_year / 365
+
+# Average flight length in hours. Short hops dominate the count, long haul
+# dominates the hours. Gate to gate, 1.5 to 3 hours is the middle of that.
+flight_hours = 1.5 to 3
+
+# By Little's law, planes in the air = arrival rate * time each stays.
+planes_airborne = departures_per_day * flight_hours / 24
+
+# People per aircraft, crew included. Regional jets carry about 50, a
+# widebody about 300; the fleet average sits in between.
+people_per_plane = 70 to 130
+
+people_airborne = planes_airborne * people_per_plane
+
+P(people_airborne > 1M)

@@ -1,0 +1,55 @@
+%% title: Cloudy, sprinkler, rain, wet grass
+%% about: The classic four-variable network that shows why seeing the sprinkler on is different from turning it on, and what would have happened had it been off.
+%% try: P(rain | wet_grass)
+%% try: P(rain | sprinkler)
+%% try: P(rain | do(sprinkler))
+%% try: P(wet_grass @ not sprinkler | wet_grass, sprinkler)
+%% try: why P(sprinkler | wet_grass)
+
+% Numbers are the textbook ones from Kevin Murphy's Bayes Net Toolbox tutorial
+% (after Russell and Norvig). They are illustrative, not weather data.
+%
+%            cloudy
+%           /      \
+%    sprinkler     rain
+%           \      /
+%           wet_grass
+
+0.5::cloudy.
+
+% The sprinkler runs on a timer that is usually skipped on cloudy days.
+0.1::sprinkler :- cloudy.
+0.5::sprinkler :- \+ cloudy.
+
+0.8::rain :- cloudy.
+0.2::rain :- \+ cloudy.
+
+% Wet grass is a noisy-or of its two causes: each cause, when present,
+% independently wets the grass with probability 0.9. This reproduces
+% Murphy's table exactly (S and R: 1 - 0.1 * 0.1 = 0.99; one cause: 0.9;
+% neither: 0) and gives each cause its own "did it work" coin, which is
+% what makes the counterfactual question well defined.
+0.9::wet_grass :- sprinkler.
+0.9::wet_grass :- rain.
+
+% Seeing vs doing.
+%   P(rain | sprinkler) = 0.3: a running sprinkler hints at a clear sky.
+%   P(rain | do(sprinkler)) = 0.5: switching it on yourself says nothing
+%   about the clouds, so rain keeps its prior.
+% Counterfactual.
+%   P(wet_grass @ not sprinkler | wet_grass, sprinkler) is about 0.29: the
+%   grass is wet and the sprinkler ran; had it been off, the grass would
+%   only still be wet if it rained and the rain did its job.
+
+describe(cloudy, "it is cloudy").
+describe(cloudy, "the sky is overcast").
+describe(sprinkler, "the sprinkler is on").
+describe(sprinkler, "the sprinkler runs").
+describe(rain, "it rains").
+describe(rain, "it is raining").
+describe(wet_grass, "the grass is wet").
+
+query(rain).
+query(sprinkler).
+query(cloudy).
+evidence(wet_grass, true).

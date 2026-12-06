@@ -1,0 +1,35 @@
+# The Drake equation: how many detectable civilizations are in the Milky Way?
+# ILLUSTRATIVE ranges chosen to show the shape of the uncertainty.
+# The point is that the answer spans dozens of orders of magnitude, so the
+# median, the mean and the probability of "we are alone" all tell different
+# stories.
+
+# New stars formed in the galaxy per year. Tens of billions of years of star
+# formation, roughly 1 to 3 per year now.
+stars_per_year = 1 to 3
+
+# Share of stars with planets. Surveys suggest most do. The min(1, ...) here
+# and below stops a fraction from ever exceeding 100%.
+f_planets = min(1, 20% to 100%)
+
+# Habitable planets per star that has planets.
+n_habitable = 0.1 to 2
+
+# Chance that life starts on a habitable planet. Nobody knows; one data point
+# (Earth) cannot bound it. 1e-30 to 1 is a deliberately honest spread.
+f_life = min(1, 1e-30 to 1)
+
+# Chance that life becomes intelligent.
+f_intelligent = min(1, 1e-3 to 1)
+
+# Chance that such a civilization makes itself detectable.
+f_detectable = min(1, 1% to 100%)
+
+# Years a civilization stays detectable: 100 years to a billion years.
+lifetime_years = 100 to 1B
+
+civilizations = stars_per_year * f_planets * n_habitable * f_life * f_intelligent * f_detectable * lifetime_years
+
+# Are we alone? The answer depends mostly on f_life, which no data constrains.
+P(civilizations < 1)
+P(civilizations > 1000)

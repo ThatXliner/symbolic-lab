@@ -1,0 +1,34 @@
+# Will a seed-stage B2B startup reach $1M ARR within 24 months?
+# ILLUSTRATIVE: every input below is a made-up placeholder for a hypothetical
+# company. Replace each one with your own numbers before reading the answer.
+
+# New customers signed in month 1. A founder-led sale cycle gives a handful at
+# most in the first month.
+new_customers_month_1 = 0.5 to 3
+
+# Month-over-month growth of the new-customer rate. 3% is a slow grind. 15% is
+# a strong early-stage product with a working channel.
+monthly_growth = 3% to 15%
+
+# Sum of a geometric series over 24 months: how many customers were ever signed.
+customers_signed = new_customers_month_1 * ((1 + monthly_growth)^24 - 1) / monthly_growth
+
+# Annual contract value in dollars. Small-business software sits around 3k to
+# 25k a year.
+acv = 3k to 25k
+
+# Share of customers lost per year. Small customers churn a lot, 5% to 35%.
+annual_churn = 5% to 35%
+
+# Customers signed during the window are on average about 0.8 years old, so
+# apply 0.8 years of churn to the whole pile.
+retention = (1 - annual_churn)^0.8
+
+# Company is still alive and selling at month 24: a coin weighted toward yes
+# for a team that already has a product, here 70%.
+alive = bernoulli(70%)
+
+arr = alive * customers_signed * retention * acv
+
+P(arr >= 1M)
+P(arr >= 250k)

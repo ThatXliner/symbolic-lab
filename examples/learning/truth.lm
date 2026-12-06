@@ -1,0 +1,5 @@
+% The true model the data was sampled from. `lm learn` never sees this file.
+0.2::flu.
+0.80::fever   :- flu.     0.05::fever   :- \+ flu.
+0.70::cough   :- flu.     0.20::cough   :- \+ flu.
+0.90::fatigue :- flu.     0.30::fatigue :- \+ flu.

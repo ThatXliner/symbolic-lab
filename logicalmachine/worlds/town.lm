@@ -1,0 +1,193 @@
+%% title: One day in a small town
+%% about: Weather, a power grid, traffic, a festival and the hospital of a ten-district town, all coupled over one day.
+%% try: P(dark(hospital_hill) | weather(storm))
+%% try: P(hospital_in_trouble(evening) | weather(heat), do(festival_cancelled))
+%% try: why P(hospital_in_trouble(evening) | weather(heat))
+%% try: P(weather(W) | dark(old_town))
+%% try: P(can_cross_town(evening) | weather(storm))
+%% try: P(good_day | weather(clear))
+
+% How far can two hundred lines of logic go at modeling a place? This
+% file ties five systems together over one day split into three periods
+% (morning, midday, evening):
+%
+%   weather --> power lines fail --> districts go dark --> traffic lights out
+%      |                                     |                    |
+%      |                                     +--> hospital runs on backup
+%      v                                                          v
+%   festival crowd (evening, near the park) -----------------> traffic jams
+%      |                                                          |
+%      +--> heatstroke ---------> patients <----- road accidents -+
+%                                    |
+%                                    v
+%                        the hospital is overloaded
+%
+% Modeling choices:
+% - The power grid is a graph with loops. A district is lit when some
+%   chain of working lines connects it to a working source (the plant in
+%   the industrial district, or the solar farm in the suburbs). That is
+%   reachability, written as recursion: powered(Y) :- powered(X), line up.
+% - Power is decided once for the day (a downed line stays down); traffic,
+%   accidents and patients are drawn per period.
+% - Two patients arriving in the same period overload the small hospital.
+% - can_cross_town(P) asks whether a car can get from the suburbs to the
+%   station through districts that are not gridlocked. It couples two
+%   reachability problems (power and roads) over the whole map. Exact
+%   inference still manages it, in about a second.
+% - good_day asks about everything at once: all three periods, the grid,
+%   the roads and the hospital. Its exact formula grows past the BDD
+%   budget, so the engine falls back to Monte Carlo sampling and says so.
+%   Expect it to take 10-15 seconds and to come with an error bar. This is
+%   where a classical "world in a box" runs out of road: exact answers
+%   for a slice of the world, estimates for the whole of it.
+%
+% Every number here is ILLUSTRATIVE. Nothing is calibrated to a real town.
+
+% ---------------------------------------------------------------- the map
+district(industrial). district(harbor). district(station). district(old_town).
+district(market). district(park). district(university). district(hospital_hill).
+district(riverside). district(suburbs).
+
+period(morning). period(midday). period(evening).
+rush_hour(morning). rush_hour(evening).
+
+central(station). central(old_town). central(market).
+near_park(park). near_park(market). near_park(university).
+
+% The districts whose road accidents end up at this hospital (the others
+% go to the hospital in the next town).
+catchment(hospital_hill). catchment(riverside). catchment(university). catchment(market).
+
+% Power lines (undirected).
+line(industrial, harbor).     line(industrial, station).
+line(harbor, old_town).       line(station, old_town).
+line(station, market).        line(old_town, market).
+line(market, park).           line(park, university).
+line(university, hospital_hill). line(market, hospital_hill).
+line(hospital_hill, riverside). line(riverside, suburbs).
+line(suburbs, university).    line(old_town, riverside).
+
+% Roads (undirected). The map is the same, the network is not.
+road(suburbs, riverside).     road(suburbs, university).
+road(riverside, old_town).    road(riverside, hospital_hill).
+road(university, park).       road(university, hospital_hill).
+road(park, market).           road(hospital_hill, market).
+road(market, old_town).       road(market, station).
+road(old_town, station).      road(old_town, harbor).
+road(harbor, industrial).     road(station, industrial).
+
+% ---------------------------------------------------------------- weather
+0.6::weather(clear); 0.2::weather(rain); 0.12::weather(storm); 0.08::weather(heat).
+
+wet_roads :- weather(rain).
+wet_roads :- weather(storm).
+
+% ---------------------------------------------------------------- power
+% Each line fails on its own, more often in a storm.
+0.02::line_down(A, B) :- line(A, B).
+0.25::line_down(A, B) :- line(A, B), weather(storm).
+
+% The plant trips under heat-wave demand; the solar farm is useless in a storm.
+0.03::plant_trips.
+0.35::plant_trips :- weather(heat).
+0.9::solar_online :- \+ weather(storm).
+
+source(industrial) :- \+ plant_trips.
+source(suburbs) :- solar_online.
+
+line_up(A, B) :- line(A, B), \+ line_down(A, B).
+line_up(A, B) :- line(B, A), \+ line_down(B, A).
+
+powered(D) :- source(D).
+powered(D) :- line_up(C, D), powered(C).
+
+dark(D) :- district(D), \+ powered(D).
+blackout :- dark(old_town), dark(market), dark(station).
+
+% ---------------------------------------------------------------- festival
+festival_on :- \+ weather(storm), \+ festival_cancelled.
+0.03::festival_cancelled.                         % permits, a sick headliner...
+
+0.85::big_crowd :- festival_on, weather(clear).
+0.6::big_crowd :- festival_on, weather(heat).
+0.3::big_crowd :- festival_on, weather(rain).
+
+% ---------------------------------------------------------------- traffic
+0.08::jam(D, P) :- district(D), period(P).
+0.35::jam(D, P) :- central(D), rush_hour(P).
+0.3::jam(D, P) :- district(D), period(P), wet_roads.
+0.7::jam(D, P) :- district(D), period(P), dark(D).     % traffic lights out
+0.6::jam(D, evening) :- near_park(D), big_crowd.
+
+0.25::accident(D, P) :- jam(D, P).
+0.03::accident(D, P) :- district(D), period(P), wet_roads.
+
+open_road(A, B) :- road(A, B).
+open_road(A, B) :- road(B, A).
+reachable(suburbs, P) :- period(P), \+ jam(suburbs, P).
+reachable(D, P) :- open_road(C, D), reachable(C, P), \+ jam(D, P).
+can_cross_town(P) :- reachable(station, P).
+
+% ---------------------------------------------------------------- hospital
+% Patients arrive from road accidents in any district, from heatstroke at
+% the festival, and from storm injuries.
+patient(accident(D), P) :- accident(D, P).
+0.8::patient(heatstroke, evening) :- big_crowd, weather(heat).
+0.5::patient(heatstroke, midday) :- weather(heat).
+0.5::patient(storm_injury, P) :- period(P), weather(storm).
+
+patient_source(heatstroke). patient_source(storm_injury).
+patient_source(accident(D)) :- catchment(D).
+
+% The emergency room has one free bed per period: two arrivals overload it.
+overloaded(P) :-
+    period(P),
+    patient_source(A), patient_source(B), A @< B,
+    patient(A, P), patient(B, P).
+
+0.8::backup_generator_works.
+
+hospital_in_trouble(P) :- overloaded(P).
+hospital_in_trouble(P) :- period(P), dark(hospital_hill), \+ backup_generator_works.
+
+ambulance_delayed(P) :- jam(hospital_hill, P).
+
+% ---------------------------------------------------------------- words
+describe(weather(storm), "there is a storm").
+describe(weather(rain), "it rains").
+describe(weather(clear), "the weather is clear").
+describe(weather(heat), "there is a heat wave").
+describe(weather(W), "the weather is W").
+describe(wet_roads, "the roads are wet").
+describe(line_down(A, B), "the power line from A to B is down").
+describe(plant_trips, "the power plant trips").
+describe(plant_trips, "the power plant fails").
+describe(solar_online, "the solar farm is online").
+describe(powered(D), "D has power").
+describe(dark(D), "D loses power").
+describe(dark(D), "there is a power outage in D").
+describe(blackout, "the town center is blacked out").
+describe(blackout, "there is a blackout").
+describe(festival_on, "the festival goes ahead").
+describe(festival_cancelled, "the festival is cancelled").
+describe(big_crowd, "a big crowd comes to the festival").
+describe(jam(D, P), "there is a traffic jam in D in the P").
+describe(accident(D, P), "there is an accident in D in the P").
+describe(can_cross_town(P), "i can drive across town in the P").
+describe(patient(S, P), "a S patient arrives in the P").
+describe(overloaded(P), "the hospital is overloaded in the P").
+describe(hospital_in_trouble(P), "the hospital is in trouble in the P").
+describe(backup_generator_works, "the hospital backup generator works").
+describe(ambulance_delayed(P), "ambulances are delayed in the P").
+
+% ---------------------------------------------------------------- the whole day
+% A good day for the town: you can drive across town all day, the center
+% keeps its lights, and the hospital never struggles. This one question
+% touches nearly every random choice in the file.
+good_day :-
+    can_cross_town(morning), can_cross_town(midday), can_cross_town(evening),
+    \+ blackout,
+    \+ hospital_in_trouble(morning), \+ hospital_in_trouble(midday), \+ hospital_in_trouble(evening).
+
+describe(good_day, "the town has a good day").
+describe(good_day, "everything goes smoothly in town").

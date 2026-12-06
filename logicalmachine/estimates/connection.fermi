@@ -1,0 +1,26 @@
+# Will I make a 60-minute flight connection?  A yes/no question answered with P().
+# ILLUSTRATIVE: all inputs are placeholders for a hypothetical airport.
+# Times are in minutes.
+
+scheduled_connection = 60
+
+# Delay of the first flight. Early arrivals are small (about 15 minutes at
+# best), most land close to schedule, and a long tail runs to 90 minutes.
+arrival_delay = triangular(-15, 5, 90)
+
+# Time from landing to stepping off the plane: taxi in, wait for a gate, deplane.
+taxi_and_deplane = 8 to 20
+
+# Walk, train or shuttle between gates in a big airport.
+walk_to_gate = 5 to 20
+
+# 15% of the time the next gate changes, which costs 5 to 15 extra minutes.
+gate_change = bernoulli(15%) * (5 to 15)
+
+# The gate closes 15 minutes before departure.
+boarding_closes_before = 15
+
+slack = scheduled_connection - arrival_delay - taxi_and_deplane - walk_to_gate - gate_change - boarding_closes_before
+
+P(slack > 0)
+P(slack > 10)

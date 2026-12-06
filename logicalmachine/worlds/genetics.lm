@@ -1,0 +1,69 @@
+%% title: Mendelian inheritance of a recessive trait
+%% about: A three-generation family tree in which a recessive trait passes through carrier parents, giving the classic 1/4 and 2/3 answers by pure Mendelian logic.
+%% try: P(affected(carol) | carrier(alice), carrier(bob))
+%% try: P(carrier(dave) | carrier(alice), carrier(bob), not affected(dave))
+%% try: P(affected(frank) | carrier(alice), carrier(bob), not affected(dave), carrier(erin))
+%% try: P(carrier(alice) | affected(carol))
+%% try: why P(affected(carol) | carrier(alice), carrier(bob))
+
+% Every person carries two copies of a gene, one from each parent. Allele d
+% is the dominant normal form, allele r the recessive variant. Only people
+% with two r copies show the trait (are "affected"); people with one r copy
+% are healthy "carriers". This is the pattern of conditions like cystic
+% fibrosis, but the trait here is generic.
+%
+%   alice + bob              erin (married into the family)
+%     |                        |
+%   carol, dave  ---- dave + erin
+%                          |
+%                        frank
+
+founder(alice). founder(bob). founder(erin).
+
+mother(carol, alice). father(carol, bob).
+mother(dave, alice).  father(dave, bob).
+mother(frank, erin).  father(frank, dave).
+
+% Population frequency of the r allele among founders. Illustrative: about
+% 1 person in 25 is a carrier at this value (2 * 0.02 * 0.98 = 0.039).
+r_frequency(0.02).
+
+% copy(Person, Parent, Allele): Parent is "mum" or "dad", naming which
+% copy we mean. A founder's copies are drawn from the population at random.
+parent_side(mum). parent_side(dad).
+
+Q::copy(X, S, r); D::copy(X, S, d) :-
+    founder(X), parent_side(S), r_frequency(Q), D is 1 - Q.
+
+% A child gets one of its mother's two copies and one of its father's,
+% each chosen by a fair coin (Mendel's law of segregation).
+0.5::passes(X, S, first); 0.5::passes(X, S, second) :-
+    parent_of(X, S, _).
+
+parent_of(X, mum, M) :- mother(X, M).
+parent_of(X, dad, F) :- father(X, F).
+
+copy(X, S, A) :- parent_of(X, S, P), passes(X, S, first),  copy(P, mum, A).
+copy(X, S, A) :- parent_of(X, S, P), passes(X, S, second), copy(P, dad, A).
+
+person(X) :- founder(X).
+person(X) :- mother(X, _).
+
+affected(X) :- person(X), copy(X, mum, r), copy(X, dad, r).
+carrier(X)  :- person(X), copy(X, mum, r), copy(X, dad, d).
+carrier(X)  :- person(X), copy(X, mum, d), copy(X, dad, r).
+has_variant(X) :- person(X), copy(X, _, r).
+
+% Hand-checkable answers:
+%   two carrier parents: child affected with 1/4 (r from each, 1/2 * 1/2);
+%   an unaffected child of two carriers is a carrier with 2/3 (of the three
+%   remaining equally likely combinations dr, rd, dd, two carry r);
+%   that child with a carrier partner: 2/3 * 1/4 = 1/6.
+
+describe(affected(X), "X is affected").
+describe(affected(X), "X has the trait").
+describe(carrier(X), "X is a carrier").
+describe(has_variant(X), "X carries the variant").
+
+query(affected(frank)).
+evidence(affected(carol), true).

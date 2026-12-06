@@ -1,0 +1,126 @@
+%% title: Will I be late to work tomorrow?
+%% about: A morning commute: weather, sleep, the way in, and a meeting that matters, with every cause you can poke at.
+%% try: P(late | forecast(rain))
+%% try: P(late | do(leave_early))
+%% try: P(late @ leave_early | late, rain)
+%% try: why P(late | forecast(rain), went_to_bed_late)
+%% try: P(take(Mode) | forecast(rain))
+%% try: P(in_trouble | not set_alarm)
+
+% The causal story, top to bottom:
+%
+%   weather ----> forecast           (the forecast is a noisy reading of the weather)
+%      |  \
+%      |   +----> how I get there    (I look out of the window before choosing)
+%      |                \
+%      +------> traffic / train delays / a slow ride
+%                                \
+%   alarm, bedtime -> oversleeping -> leaving early? -> late -> in trouble (if the meeting matters)
+%
+% Every number below is ILLUSTRATIVE: picked to be plausible for one imaginary
+% commuter, not measured. Change them to describe your own mornings.
+%
+% Modeling choices:
+% - A rule with a probability, like `0.4::traffic_jam :- rain.`, is an
+%   independent cause that fires with that chance (a "noisy-or"): several
+%   causes of the same thing combine as 1 - (1-p1)(1-p2)...
+% - `leave_early` has its own causes (a big meeting, a rainy forecast), so
+%   observing it is not the same as forcing it. Compare
+%   P(late | leave_early) with P(late | do(leave_early)).
+
+% ---------------------------------------------------------------- the weather
+0.25::rain.                              % a rainy-ish city
+
+% The forecast is right most of the time, with false alarms.
+0.85::forecast(rain) :- rain.
+0.15::forecast(rain) :- \+ rain.
+
+% ---------------------------------------------------------------- the night before
+0.3::went_to_bed_late.
+0.9::set_alarm.
+
+% Oversleeping has independent causes.
+0.03::overslept.                          % it just happens
+0.2::overslept :- went_to_bed_late.
+0.5::overslept :- \+ set_alarm.
+
+% A meeting that matters (an all-hands, a demo for the boss).
+0.3::important_meeting.
+
+% I only manage to leave early when I did not oversleep, and I do it for a reason.
+0.6::leave_early :- important_meeting, \+ overslept.
+0.4::leave_early :- forecast(rain), \+ overslept.
+0.1::leave_early :- \+ overslept.        % sometimes I'm just up early
+
+% ---------------------------------------------------------------- getting there
+% I choose how to travel after looking out of the window.
+0.5::take(car); 0.45::take(train); 0.05::take(bike) :- rain.
+0.3::take(car); 0.4::take(train); 0.3::take(bike) :- \+ rain.
+
+% Road traffic.
+0.15::traffic_jam.
+0.5::traffic_jam :- rain.
+0.04::accident_on_route.
+traffic_jam :- accident_on_route.
+
+% Trains.
+0.08::train_delayed.
+0.25::train_delayed :- rain.
+0.03::signal_failure.
+train_delayed :- signal_failure.
+
+% Bikes.
+0.02::flat_tire.
+0.5::slow_ride :- rain.
+slow_ride :- flat_tire.
+
+% Something slowed me down on the way, depending on how I travelled.
+held_up :- take(car), traffic_jam.
+held_up :- take(train), train_delayed.
+held_up :- take(bike), slow_ride.
+
+% ---------------------------------------------------------------- arriving
+% Oversleeping nearly always makes me late (sometimes a sprint saves it).
+0.9::late :- overslept, \+ leave_early.
+% A hold-up usually makes me late; leaving early leaves a buffer that absorbs most of them.
+0.8::late :- held_up, \+ leave_early.
+0.2::late :- held_up, leave_early.
+0.03::late.                               % lost keys, a coffee spill, a cat on the keyboard
+
+in_trouble :- late, important_meeting.
+
+% ---------------------------------------------------------------- words
+describe(rain, "it rains").
+describe(rain, "it is raining").
+describe(rain, "the weather is bad").
+describe(forecast(rain), "the forecast says rain").
+describe(forecast(rain), "rain is forecast").
+describe(went_to_bed_late, "i went to bed late").
+describe(went_to_bed_late, "i stay up late").
+describe(set_alarm, "i set an alarm").
+describe(set_alarm, "i set my alarm").
+describe(overslept, "i oversleep").
+describe(overslept, "i overslept").
+describe(important_meeting, "there is an important meeting").
+describe(important_meeting, "the meeting matters").
+describe(leave_early, "i leave early").
+describe(leave_early, "i left early").
+describe(take(car), "i drive").
+describe(take(car), "i take the car").
+describe(take(train), "i take the train").
+describe(take(bike), "i cycle").
+describe(take(bike), "i take the bike").
+describe(take(M), "i travel by M").
+describe(traffic_jam, "there is a traffic jam").
+describe(traffic_jam, "traffic is bad").
+describe(accident_on_route, "there is an accident on my route").
+describe(train_delayed, "the train is delayed").
+describe(signal_failure, "there is a signal failure").
+describe(flat_tire, "i get a flat tire").
+describe(slow_ride, "the ride is slow").
+describe(held_up, "something holds me up on the way").
+describe(late, "i am late").
+describe(late, "i am late to work").
+describe(late, "i was late").
+describe(in_trouble, "i am in trouble").
+describe(in_trouble, "i miss the important meeting").

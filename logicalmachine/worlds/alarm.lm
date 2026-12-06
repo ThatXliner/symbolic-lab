@@ -1,0 +1,52 @@
+%% title: Burglary, earthquake and the alarm
+%% about: Judea Pearl's classic Bayesian network, where a house alarm can be set off by a burglar or an earthquake and two neighbours may call you about it.
+%% try: P(burglary | calls(john), calls(mary))
+%% try: P(burglary | calls(john), calls(mary), earthquake)
+%% try: why P(burglary | calls(mary))
+%% try: P(calls(P) | burglary)
+%% try: P(calls(mary) | do(alarm))
+%% try: P(calls(john) @ not burglary | burglary, calls(john))
+
+% The network and its numbers are the textbook ones from Russell and Norvig,
+% "Artificial Intelligence: A Modern Approach", probabilistic reasoning
+% chapter (after Pearl 1988).
+% They are illustrative teaching numbers, not crime or seismology statistics.
+%
+%     burglary   earthquake
+%           \     /
+%            alarm
+%           /     \
+%   calls(john)  calls(mary)
+
+0.001::burglary.
+0.002::earthquake.
+
+% The alarm's conditional probability table, one clause per row. The bodies
+% are mutually exclusive, so each row is its own independent coin flip and
+% the table is reproduced exactly (no noisy-or mixing between rows).
+0.95::alarm  :- burglary, earthquake.
+0.94::alarm  :- burglary, \+ earthquake.
+0.29::alarm  :- \+ burglary, earthquake.
+0.001::alarm :- \+ burglary, \+ earthquake.
+
+% neighbour(Name, P(call | alarm), P(call | no alarm)).
+% John always hears the alarm but sometimes confuses the phone ringing with it;
+% Mary listens to loud music and often misses it.
+neighbour(john, 0.90, 0.05).
+neighbour(mary, 0.70, 0.01).
+
+P::calls(X) :- neighbour(X, P, _), alarm.
+Q::calls(X) :- neighbour(X, _, Q), \+ alarm.
+
+describe(burglary, "there is a burglary").
+describe(burglary, "a burglar breaks in").
+describe(earthquake, "there is an earthquake").
+describe(alarm, "the alarm goes off").
+describe(alarm, "the alarm rings").
+describe(calls(P), "P calls").
+describe(calls(P), "P phones").
+
+query(burglary).
+query(earthquake).
+evidence(calls(john), true).
+evidence(calls(mary), true).

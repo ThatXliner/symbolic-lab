@@ -1,0 +1,72 @@
+%% title: Simpson's paradox: kidney stones
+%% about: Treatment A beats treatment B for small stones and for large stones, yet B looks better overall, until you ask what happens if you assign the treatment yourself.
+%% try: P(recovers | takes(a))
+%% try: P(recovers | not takes(a))
+%% try: P(recovers | do(takes(a)))
+%% try: P(recovers | do(takes(b)))
+%% try: P(recovers | takes(a), large_stones)
+%% try: why P(recovers | do(takes(a)))
+
+% Data: Charig et al., "Comparison of treatment of renal calculi by open
+% surgery, percutaneous nephrolithotomy, and extracorporeal shockwave
+% lithotripsy", BMJ 1986, as popularised by Julious & Mullee (1994).
+% A = open surgery, B = percutaneous nephrolithotomy. 700 patients:
+%
+%                  treatment A          treatment B
+%   small stones   81 / 87   (93%)      234 / 270  (87%)
+%   large stones   192 / 263 (73%)       55 / 80   (69%)
+%   all            273 / 350 (78%)      289 / 350  (83%)
+%
+% Doctors gave the more invasive A mostly to the harder, large-stone cases.
+% Stone size is a confounder: it drives both the treatment and the outcome.
+%
+%        large_stones
+%         /        \
+%    takes(a) --> recovers
+%
+% The probabilities below are the study's frequencies read as probabilities.
+
+% 343 of the 700 patients had large stones.
+343/700::large_stones.
+
+% Who got A, by stone size. Everyone else got B.
+87/357::takes(a)  :- \+ large_stones.
+263/343::takes(a) :- large_stones.
+takes(b) :- \+ takes(a).
+
+% A patient receives exactly one treatment, and which one is read off
+% takes(b). Without interventions takes(b) is just "not takes(a)". Reading
+% it this way keeps all four interventions meaningful: do(takes(a)) and
+% do(not takes(b)) mean "give A", do(takes(b)) and do(not takes(a)) mean
+% "give B". (Forcing takes(b) leaves takes(a) to its own rule, so a rule
+% that also looked at takes(a) could see both treatments at once.)
+given(b) :- takes(b).
+given(a) :- \+ takes(b).
+
+stones(large) :- large_stones.
+stones(small) :- \+ large_stones.
+
+% recovery_rate(Treatment, Stones, Rate).
+recovery_rate(a, small, 81/87).
+recovery_rate(a, large, 192/263).
+recovery_rate(b, small, 234/270).
+recovery_rate(b, large, 55/80).
+
+R::recovers :- given(T), stones(S), recovery_rate(T, S, R).
+
+% What the model says:
+%   P(recovers | takes(a))       = 273/350 = 0.780   (seeing)
+%   P(recovers | not takes(a))   = 289/350 = 0.826
+%   P(recovers | do(takes(a)))     = 0.833           (doing)
+%   P(recovers | do(takes(b)))   = 0.779
+% The do() answers are the backdoor adjustment
+%   sum over s of P(recovers | T, s) * P(s),
+% which averages over stone sizes as they occur in the whole population
+% rather than as they occur among the patients who happened to get T.
+
+describe(large_stones, "the patient has large kidney stones").
+describe(large_stones, "the stones are large").
+describe(takes(a), "the patient gets treatment a").
+describe(takes(a), "the patient takes treatment a").
+describe(takes(b), "the patient gets treatment b").
+describe(recovers, "the patient recovers").

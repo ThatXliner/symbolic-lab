@@ -1,0 +1,74 @@
+%% title: Medical tests and diagnosis
+%% about: The base-rate fallacy of a positive screening test, and a small noisy-or model that weighs flu, a cold and a covid-like illness against fever, cough and fatigue.
+%% try: P(has_condition | positive(test1))
+%% try: P(has_condition | positive(test1), positive(test2))
+%% try: why P(has_condition | positive(test1))
+%% try: P(ill(D) | symptom(fever), symptom(cough))
+%% try: P(ill(flu) | symptom(fever), symptom(cough), not symptom(fatigue))
+%% try: P(symptom(S) | do(ill(cold)))
+
+% ------------------------------------------------------------ base-rate fallacy
+% The screening question from Eddy (1982) and Gigerenzer & Hoffrage (1995):
+% 1% of the screened population has the condition, the test catches 80% of
+% cases, and it flags 9.6% of healthy people. Most doctors asked guessed about
+% 75%; the answer is under 8%, because the healthy majority produces most of
+% the positives:
+%   0.01 * 0.8 / (0.01 * 0.8 + 0.99 * 0.096) = 0.008 / 0.10304 = 0.0776.
+% The numbers are the textbook exercise, not data for a real test.
+
+0.01::has_condition.
+
+% Repeat tests are assumed to err independently of each other, which real
+% repeat tests often do not; that assumption is why a second positive
+% helps so much (to about 41%).
+test(test1). test(test2).
+
+0.8::positive(T)   :- test(T), has_condition.
+0.096::positive(T) :- test(T), \+ has_condition.
+
+describe(has_condition, "the patient has the condition").
+describe(has_condition, "the patient is sick").
+describe(positive(T), "T is positive").
+describe(positive(T), "T comes back positive").
+
+% ------------------------------------------------------------------ diagnosis
+% Three illnesses, each present or not independently (a person can have two
+% at once). Each illness causes each symptom through its own noisy-or link,
+% and a small "leak" covers every other cause. All numbers below are
+% illustrative, chosen to look plausible, not taken from clinical data.
+
+illness(flu). illness(cold). illness(covid).
+
+% Prior that a person who walks into the clinic has the illness.
+prior(flu, 0.05).
+prior(cold, 0.10).
+prior(covid, 0.03).
+
+P::ill(D) :- illness(D), prior(D, P).
+
+% causes(Illness, Symptom, P(the illness produces the symptom)).
+causes(flu,   fever,   0.90).
+causes(flu,   cough,   0.70).
+causes(flu,   fatigue, 0.80).
+causes(cold,  fever,   0.10).
+causes(cold,  cough,   0.60).
+causes(cold,  fatigue, 0.30).
+causes(covid, fever,   0.60).
+causes(covid, cough,   0.70).
+causes(covid, fatigue, 0.70).
+
+% leak(Symptom, P(symptom from some cause outside the model)).
+leak(fever,   0.02).
+leak(cough,   0.05).
+leak(fatigue, 0.10).
+
+P::symptom(S) :- causes(D, S, P), ill(D).
+P::symptom(S) :- leak(S, P).
+
+describe(ill(D), "the patient has D").
+describe(ill(D), "the patient has the D").
+describe(symptom(S), "the patient has a S").
+describe(symptom(S), "the patient has S").
+
+query(has_condition).
+evidence(positive(test1), true).

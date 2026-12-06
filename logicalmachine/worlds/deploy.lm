@@ -1,0 +1,82 @@
+%% title: Ship it on a Friday?
+%% about: A Friday-afternoon release: flaky tests, a tired reviewer, a risky migration, and whether rollback saves the weekend.
+%% try: P(weekend_ruined)
+%% try: P(weekend_ruined | do(skip_friday_deploy))
+%% try: P(incident | tests_flaky, reviewer_tired)
+%% try: why P(weekend_ruined | has_migration)
+%% try: P(weekend_ruined @ rollback_works | weekend_ruined)
+%% try: P(skip_friday_deploy | incident)
+
+% The causal story:
+%
+%   flaky tests, tired reviewer ---> a bug slips through ---> incident
+%   risky migration ---------------> migration breaks -----> incident
+%                                          |
+%   rollback works? <----------------------+  (a broken migration blocks rollback)
+%
+%   incident + no working rollback ---> a long outage
+%   a long outage, on a Friday     ---> the weekend is ruined
+%
+% Modeling choices:
+% - The bug ships whenever we ship. Skipping the Friday deploy moves the
+%   release to Monday: the same incident can still happen, but during
+%   working hours, so it does not ruin the weekend.
+% - Flaky tests and a tired reviewer also make us more likely to skip, so
+%   "teams that skip Friday deploys have fewer incidents" is partly
+%   confounding. Compare P(incident | skip_friday_deploy) with
+%   P(incident | do(skip_friday_deploy)).
+%
+% All numbers are ILLUSTRATIVE, chosen to tell a plausible story, not
+% taken from any incident database.
+
+% ---------------------------------------------------------------- the release
+0.3::tests_flaky.
+0.4::reviewer_tired.                   % it is Friday afternoon
+0.25::has_migration.
+
+% Bugs that reach production: independent ways for review and CI to miss one.
+0.08::bug_slips_through.
+0.25::bug_slips_through :- tests_flaky.        % red builds get re-run until green
+0.2::bug_slips_through :- reviewer_tired.      % "LGTM" on a 900-line diff
+
+0.3::migration_breaks :- has_migration.
+
+% Whether we ship today. Each worry independently talks us out of it.
+0.05::skip_friday_deploy.
+0.4::skip_friday_deploy :- tests_flaky.
+0.3::skip_friday_deploy :- reviewer_tired.
+friday_deploy :- \+ skip_friday_deploy.
+
+% ---------------------------------------------------------------- production
+0.6::incident :- bug_slips_through.            % not every bug is user-visible
+incident :- migration_breaks.
+
+% Rolling back is our safety net, and a broken schema migration tears it.
+0.85::rollback_works.
+rollback_fails :- \+ rollback_works.
+rollback_fails :- migration_breaks.
+
+long_outage :- incident, rollback_fails.
+pager_goes_off :- incident.
+
+weekend_ruined :- long_outage, friday_deploy.
+0.02::weekend_ruined.                          % something unrelated breaks anyway
+
+% ---------------------------------------------------------------- words
+describe(tests_flaky, "the tests are flaky").
+describe(reviewer_tired, "the reviewer is tired").
+describe(has_migration, "the release has a database migration").
+describe(has_migration, "there is a migration").
+describe(bug_slips_through, "a bug slips through").
+describe(migration_breaks, "the migration breaks").
+describe(skip_friday_deploy, "we skip the friday deploy").
+describe(skip_friday_deploy, "we wait until monday").
+describe(friday_deploy, "we deploy on friday").
+describe(incident, "there is an incident").
+describe(incident, "production breaks").
+describe(rollback_works, "the rollback works").
+describe(rollback_fails, "the rollback fails").
+describe(long_outage, "there is a long outage").
+describe(pager_goes_off, "the pager goes off").
+describe(weekend_ruined, "the weekend is ruined").
+describe(weekend_ruined, "i lose my weekend").

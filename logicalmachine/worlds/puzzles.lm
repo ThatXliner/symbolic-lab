@@ -1,0 +1,119 @@
+%% title: Probability puzzles
+%% about: Monty Hall, two dice, the boy-or-girl paradox and the birthday problem, each solved exactly by enumerating the possible worlds.
+%% try: P(win_by_switching)
+%% try: P(prize(D) | opens(3))
+%% try: P(sum(S))
+%% try: P(both_boys | some_child_is(boy, tuesday))
+%% try: why P(win_by_switching)
+%% try: P(shared_birth_month)
+
+% ------------------------------------------------------------------ Monty Hall
+% The prize is behind one of three doors. You pick door 1. The host, who knows
+% where the prize is, opens a different door with no prize behind it, and
+% offers you a switch. When he has two such doors he picks one at random.
+
+door(1). door(2). door(3).
+picked(1).
+
+1/3::prize(1); 1/3::prize(2); 1/3::prize(3).
+
+% A door the host may open: not yours and not the prize.
+openable(D) :- door(D), \+ picked(D), \+ prize(D).
+
+% Two openable doors (only when your first pick was right): a fair coin.
+0.5::opens(A); 0.5::opens(B) :- openable(A), openable(B), A < B.
+% One openable door: he has no choice.
+opens(A) :- openable(A), \+ other_openable(A).
+other_openable(A) :- openable(B), B \= A.
+
+win_by_staying :- picked(D), prize(D).
+win_by_switching :- door(D), \+ picked(D), \+ opens(D), prize(D).
+
+% Monty Fall: the host slips and opens door 2 or 3 at random. It happens to
+% show no prize. Now switching only wins half the time, because his opening
+% carried no knowledge.
+0.5::falls_open(2); 0.5::falls_open(3).
+fall_safe(D) :- falls_open(D), \+ prize(D).
+
+describe(prize(D), "the prize is behind door D").
+describe(opens(D), "the host opens door D").
+describe(win_by_switching, "switching wins").
+describe(win_by_switching, "you win by switching").
+describe(win_by_staying, "staying wins").
+describe(win_by_staying, "you win by staying").
+
+% -------------------------------------------------------------------- two dice
+% Two fair six-sided dice, thrown independently.
+die(red). die(blue).
+
+1/6::face(D,1); 1/6::face(D,2); 1/6::face(D,3);
+1/6::face(D,4); 1/6::face(D,5); 1/6::face(D,6) :- die(D).
+
+sum(S) :- face(red, A), face(blue, B), S is A + B.
+doubles :- face(red, A), face(blue, A).
+
+describe(sum(S), "the dice sum to S").
+describe(sum(S), "the total is S").
+describe(face(D, N), "the D die shows N").
+describe(doubles, "you roll doubles").
+
+% ---------------------------------------------------------------- boy or girl
+% A family has two children. Each is a boy or a girl with probability 1/2 and
+% is born on any day of the week with probability 1/7, independently.
+% The answers depend on how you learned what you know, so the model spells
+% out each way of learning it:
+%   P(both_boys | some_child_is_a(boy))          = 1/3
+%   P(both_boys | sex(older, boy))               = 1/2
+%   P(both_boys | some_child_is(boy, tuesday))   = 13/27
+%   P(both_boys | met_child_is(boy))             = 1/2  (you met one at random)
+
+child(older). child(younger).
+
+0.5::sex(C, boy); 0.5::sex(C, girl) :- child(C).
+
+1/7::born_on(C, monday); 1/7::born_on(C, tuesday); 1/7::born_on(C, wednesday);
+1/7::born_on(C, thursday); 1/7::born_on(C, friday); 1/7::born_on(C, saturday);
+1/7::born_on(C, sunday) :- child(C).
+
+both_boys :- sex(older, boy), sex(younger, boy).
+some_child_is_a(S) :- child(C), sex(C, S).
+some_child_is(S, Day) :- child(C), sex(C, S), born_on(C, Day).
+
+% You meet one of the two children, chosen at random, and see its sex.
+0.5::met(older); 0.5::met(younger).
+met_child_is(S) :- met(C), sex(C, S).
+
+describe(both_boys, "both children are boys").
+describe(some_child_is_a(S), "at least one child is a S").
+describe(sex(C, S), "the C child is a S").
+describe(met_child_is(S), "the child you meet is a S").
+
+% ----------------------------------------------------------- birthday problem
+% How many people does it take before two of them probably share a birthday?
+% With 365 days the exact answer needs a few dozen people, which is too large
+% for exact enumeration here, so this asks the same question about birth
+% months (12 equally likely months, an illustrative simplification).
+% Five people suffice: 1 - (12*11*10*9*8) / 12^5 = 0.618.
+% Four do not:          1 - (12*11*10*9)   / 12^4 = 0.427.
+
+person(ann). person(ben). person(cat). person(dan). person(eve).
+
+1/12::born_in(P,1); 1/12::born_in(P,2); 1/12::born_in(P,3); 1/12::born_in(P,4);
+1/12::born_in(P,5); 1/12::born_in(P,6); 1/12::born_in(P,7); 1/12::born_in(P,8);
+1/12::born_in(P,9); 1/12::born_in(P,10); 1/12::born_in(P,11); 1/12::born_in(P,12) :- person(P).
+
+share_month(A, B) :- person(A), person(B), A @< B, born_in(A, M), born_in(B, M).
+shared_birth_month :- share_month(_, _).
+
+% The same question among only the first four people.
+first_four(ann). first_four(ben). first_four(cat). first_four(dan).
+shared_among_four :- first_four(A), first_four(B), A @< B, born_in(A, M), born_in(B, M).
+
+describe(shared_birth_month, "two people share a birth month").
+describe(share_month(A, B), "A and B share a birth month").
+describe(born_in(P, M), "P is born in month M").
+
+query(win_by_switching).
+query(win_by_staying).
+query(sum(7)).
+query(shared_birth_month).

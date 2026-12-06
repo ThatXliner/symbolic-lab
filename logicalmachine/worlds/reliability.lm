@@ -1,0 +1,109 @@
+%% title: Starship mission fault tree
+%% about: A deep-space mission whose survival hangs on a reactor, redundant coolant loops, shields, life support and a tired crew.
+%% try: P(mission_fails)
+%% try: P(mission_fails | do(repair(coolant_b)))
+%% try: why P(mission_fails | meteor_storm)
+%% try: P(coolant_contamination | cooling_lost)
+%% try: P(mission_fails @ crew_fit | mission_fails, not crew_fit)
+%% try: P(failed(C) | power_lost)
+
+% A fault tree, written as logic. The top event is mission_fails:
+%
+%   mission_fails
+%     <- hull_breach          <- meteor storm while shields are down, or bad luck
+%          shields_down       <- 2 of the 3 shield generators failed, or power lost
+%     <- life_support_fails   <- both oxygen scrubbers failed, or power lost
+%          power_lost         <- reactor down and the battery bank failed
+%            reactor_down     <- core fault, or cooling lost
+%              cooling_lost   <- both coolant loops lost (redundancy)
+%                                or coolant contamination (a COMMON CAUSE that
+%                                takes out both loops at once)
+%     <- navigation_error     <- mostly when the crew is not fit
+%
+% Each component wears out over the mission with its own chance. A fit crew
+% repairs each repairable component in time with probability 0.5; an unfit
+% crew repairs nothing. The crew's state is therefore a second common cause:
+% it couples every repairable part. do(repair(X)) means "a repair of X is
+% guaranteed" (say, a spare part is fitted before launch).
+%
+% All failure rates are ILLUSTRATIVE, picked for a story, not from any real
+% reliability handbook. Redundancy only pays when failures are independent:
+% compare P(cooling_lost) with what two independent loops would give.
+
+% ---------------------------------------------------------------- components
+% component(Name, chance it wears out during the mission)
+component(reactor_core, 0.02).
+component(coolant_a, 0.3).          % old pumps: the weak link
+component(coolant_b, 0.3).
+component(battery_bank, 0.4).
+component(shield_gen_1, 0.12).
+component(shield_gen_2, 0.12).
+component(shield_gen_3, 0.12).
+component(scrubber_1, 0.1).
+component(scrubber_2, 0.1).
+
+repairable(coolant_a). repairable(coolant_b).
+repairable(shield_gen_1). repairable(shield_gen_2). repairable(shield_gen_3).
+repairable(scrubber_1). repairable(scrubber_2).
+
+shield_generator(shield_gen_1). shield_generator(shield_gen_2). shield_generator(shield_gen_3).
+coolant_loop(coolant_a). coolant_loop(coolant_b).
+
+P::wears_out(C) :- component(C, P).
+
+0.9::crew_fit.
+0.5::repair(C) :- repairable(C), crew_fit.
+
+failed(C) :- wears_out(C), \+ repair(C).
+
+% ---------------------------------------------------------------- the tree
+0.03::coolant_contamination.
+
+coolant_lost(L) :- coolant_loop(L), failed(L).
+coolant_lost(L) :- coolant_loop(L), coolant_contamination.
+cooling_lost :- coolant_lost(coolant_a), coolant_lost(coolant_b).
+
+reactor_down :- failed(reactor_core).
+reactor_down :- cooling_lost.
+
+power_lost :- reactor_down, failed(battery_bank).
+
+% Two out of three generators must hold.
+shields_down :- shield_generator(G1), shield_generator(G2), G1 @< G2, failed(G1), failed(G2).
+shields_down :- power_lost.
+
+0.3::meteor_storm.
+0.7::hull_breach :- meteor_storm, shields_down.
+0.005::hull_breach.                                 % a stray rock nobody saw coming
+
+life_support_fails :- failed(scrubber_1), failed(scrubber_2).
+life_support_fails :- power_lost.
+
+0.15::navigation_error :- \+ crew_fit.
+0.005::navigation_error.
+
+mission_fails :- hull_breach.
+mission_fails :- life_support_fails.
+mission_fails :- navigation_error.
+
+% ---------------------------------------------------------------- words
+describe(mission_fails, "the mission fails").
+describe(mission_fails, "the ship is lost").
+describe(hull_breach, "the hull is breached").
+describe(shields_down, "the shields are down").
+describe(shields_down, "the shields fail").
+describe(life_support_fails, "life support fails").
+describe(power_lost, "the ship loses power").
+describe(reactor_down, "the reactor goes down").
+describe(cooling_lost, "the reactor loses cooling").
+describe(coolant_contamination, "the coolant is contaminated").
+describe(coolant_lost(L), "coolant loop L is lost").
+describe(failed(C), "C fails").
+describe(failed(C), "the C fails").
+describe(wears_out(C), "C wears out").
+describe(repair(C), "the crew repairs C").
+describe(repair(C), "C is repaired").
+describe(crew_fit, "the crew is fit").
+describe(crew_fit, "the crew is healthy").
+describe(meteor_storm, "there is a meteor storm").
+describe(navigation_error, "the crew makes a navigation error").
