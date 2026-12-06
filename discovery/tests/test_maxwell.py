@@ -20,11 +20,20 @@ class MaxwellRung(unittest.TestCase):
         self.assertEqual(sympy.simplify(conflict.consequence / dt(M.rho)), M.mu0)
 
     def test_faradays_law_is_not_flagged(self):
-        self.assertEqual(M.integrability(M.theory_1860(), M.theory_1860()["faraday"]), 0)
+        self.assertEqual(M.consequence(M.theory_1860(), M.theory_1860()["faraday"]), 0)
 
-    def test_dropping_a_confirmed_law_is_rejected(self):
-        self.assertEqual({name for name, _ in self.report.search.drops}, {"ampere", "conservation"})
-        self.assertEqual(self.report.after["conservation"], M.theory_1860()["conservation"])
+    def test_dropping_ampere_clears_the_conflict_but_is_rejected(self):
+        self.assertEqual([name for name, _ in self.report.search.drops], ["ampere"])
+        self.assertTrue(self.report.search.drops[0][1].endswith("rejected"))
+
+    def test_a_scalar_law_that_forbids_an_observed_change_is_a_conflict(self):
+        theory = M.theory_1860()
+        no_flow = theory.revised(M.Axiom("conservation", M.div(M.J), sympy.Integer(0)), "probe")
+        self.assertIn("conservation", {c.axiom for c in M.conflicts(no_flow)})
+
+    def test_without_units_or_regime_labels_the_repair_is_still_unique(self):
+        [repair] = self.report.search_all_static.repairs
+        self.assertEqual((repair.axiom, repair.term, repair.coefficient), ("ampere", "∂t E", M.eps0 * M.mu0))
 
     def test_the_only_repair_is_maxwells_displacement_current(self):
         [repair] = self.report.search.repairs

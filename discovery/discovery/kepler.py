@@ -29,6 +29,7 @@ class KeplerReport:
     pooled: list[Law]
     per_primary: list[Law]
     modern: list[Law]
+    modern_outlier: tuple[str, float, float] | None
     theory: Theory
 
     @property
@@ -42,7 +43,7 @@ def run(max_size: int = 7) -> KeplerReport:
     moons = load("galilean_moons")
     stats = SearchStats()
     planet_laws = find_laws(planets, max_size=max_size, stats=stats)
-    symbols = {"a": a, "T": T}
+    symbols = {"a": a, "T": T, **{n: sympy.Symbol(n, positive=True) for n in planets.columns if n not in "aT"}}
     rediscovered = bool(planet_laws) and equivalent_invariant(planet_laws[0].expr, KEPLER_III, symbols)
 
     theory = Theory("orbits")
@@ -66,8 +67,22 @@ def run(max_size: int = 7) -> KeplerReport:
                 "K differs between the Sun's planets and Jupiter's moons but is constant within each, "
                 "so K is a property of the body being orbited",
             )
-    modern = find_laws(load("planets_modern"), max_size=max_size, columns=["a", "T"])
-    return KeplerReport(planet_laws, stats, rediscovered, moon_laws, pooled, per_primary, modern, theory)
+    modern_table = load("planets_modern")
+    modern = find_laws(modern_table, max_size=max_size, columns=["a", "T"])
+    outlier = _worst_row(modern_table, planet_laws[0]) if planet_laws and not modern else None
+    return KeplerReport(planet_laws, stats, rediscovered, moon_laws, pooled, per_primary, modern, outlier, theory)
+
+
+def _worst_row(ds, law: Law) -> tuple[str, float, float]:
+    """The row farthest from the law's mean value: (label, percent off, measurement errors off)."""
+    from .laws import _row_sigma
+    names = list(ds.columns)
+    envs = [{n: ds.columns[n].values[i] for n in names} for i in range(len(ds))]
+    values = [law.expr.evaluate(env) for env in envs]
+    sigmas = [_row_sigma(law.expr, envs[i], ds, i, names, []) for i in range(len(ds))]
+    mean = sorted(values)[len(values) // 2]
+    i = max(range(len(ds)), key=lambda j: abs(values[j] - mean) / sigmas[j])
+    return ds.labels[i], 100 * (values[i] / mean - 1), (values[i] - mean) / sigmas[i]
 
 
 def render(r: KeplerReport) -> str:
@@ -89,14 +104,17 @@ def render(r: KeplerReport) -> str:
         out.append(f"Jupiter's moons: {r.moons[0].pretty()} is constant there too.")
     out.append(f"Planets and moons pooled: {'one constant fits all' if r.pooled else 'no single constant fits both'}.")
     if r.per_primary:
-        out.append(f"Within each system it holds, so the engine posits a hidden property K(primary) of the body "
-                   f"being orbited. K(Sun) / K(Jupiter) = {r.mass_ratio:.1f}.")
-        out.append("  (Newton later identified K with G·M/4π². The Sun is about 1047 times as massive as Jupiter.)")
+        out.append("Rule applied: an invariant that is constant within each group but not across groups becomes "
+                   "a property of the group. New quantity: K(primary), a property of the body being orbited.")
+        out.append(f"K(Sun) / K(Jupiter) = {r.mass_ratio:.1f}. This number uses modern distances in AU and km, "
+                   "which nobody had in 1610.")
+        out.append("  For comparison: Newton identified K with G·M/4π², and the Sun is about 1047 times as massive as Jupiter.")
     out.append("")
     out.append("At modern precision: " + (
         "the law still holds." if r.modern else
-        "no single value of a^3/T^2 fits the six planets. Jupiter's sits 0.1% above Earth's, "
-        "close to what Jupiter's own mass predicts in Newton's version, a^3/T^2 ∝ M_sun + m_planet."))
+        "no single value of the law fits the six planets."
+        + (f" The worst is {r.modern_outlier[0]}, {r.modern_outlier[1]:+.3f}% from the median, "
+           f"{r.modern_outlier[2]:+.0f} measurement errors." if r.modern_outlier else "")))
     out.append("")
     out.append("Theory after this rung:")
     out += [f"  {ax}" for ax in r.theory.axioms]

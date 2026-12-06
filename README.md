@@ -7,7 +7,7 @@ This repository holds experiments on that question. Each one is a self-contained
 | Experiment | The question it asks | Status |
 | --- | --- | --- |
 | [`logicalmachine/`](logicalmachine/) | Can a program tell you how likely something is because it knows how the world fits together? Probabilistic logic with exact inference, `do()`, counterfactuals, and explanations, in pure Python. | Working. 294 tests. [Playground](https://thatxliner.github.io/symbolic-lab/playground.html) |
-| [`discovery/`](discovery/) | Can a program come up with a scientific theory, not just fit a curve? Classical search over equations and axioms, guided by units, simplicity, and consistency, with no language model to leak the answer. | Two rungs working. It finds Kepler's third law from orbit tables, and Maxwell's displacement current by repairing the contradiction between Ampère's law and charge conservation. 18 tests |
+| [`discovery/`](discovery/) | Can a program come up with a scientific theory, not just fit a curve? Classical search over equations and axioms, guided by units, simplicity, and consistency, with no language model to leak the answer. | Two rungs working. It finds Kepler's third law from orbit tables, and Maxwell's displacement current by repairing the contradiction between Ampère's law and charge conservation. 22 tests |
 
 The playground used to live at `thatxliner.github.io/logicalmachine/`. That address stopped working when this repository was renamed from `logicalmachine` to `symbolic-lab`. The GitHub repository URL still redirects.
 

@@ -10,7 +10,8 @@ A data file is CSV with `#` header lines:
     Mercury,Sun,0.3871,87.97,0.2056
 
 Every cell's precision is half a unit in its last written digit, so `0.3871`
-means 0.3871 ± 0.00005. Values are converted to SI.
+means 0.3871 ± 0.00005, unless a `# precision: a=0.5%` line states a relative
+uncertainty for the column instead. Values are converted to SI.
 """
 
 from __future__ import annotations
@@ -94,6 +95,8 @@ def load(name: str | Path) -> Dataset:
         elif raw.strip():
             lines.append(raw)
     units = dict(part.strip().split("=") for part in meta.get("units", "").split(",") if part.strip())
+    stated = {k: float(v.rstrip("%")) / 100
+              for k, v in (part.strip().split("=") for part in meta.get("precision", "").split(",") if part.strip())}
     reader = csv.DictReader(lines)
     rows = list(reader)
     label = meta.get("label", reader.fieldnames[0])
@@ -104,7 +107,7 @@ def load(name: str | Path) -> Dataset:
         columns[col] = Column(
             col, dim,
             [float(r[col]) * scale for r in rows],
-            [_precision(r[col]) * scale for r in rows],
+            [abs(float(r[col])) * stated[col] * scale if col in stated else _precision(r[col]) * scale for r in rows],
         )
     return Dataset(
         name=path.stem,

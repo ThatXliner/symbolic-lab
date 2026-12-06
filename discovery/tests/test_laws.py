@@ -5,7 +5,7 @@ import unittest
 import sympy
 
 from discovery import kepler
-from discovery.data import Column, Dataset
+from discovery.data import Column, Dataset, load
 from discovery.laws import Expr, equivalent_invariant, find_laws, var
 from discovery.units import LENGTH, MASS, ONE, TIME, Dim
 
@@ -42,11 +42,25 @@ class KeplerRung(unittest.TestCase):
     def test_one_constant_cannot_fit_planets_and_moons(self):
         self.assertEqual(self.report.pooled, [])
 
-    def test_per_primary_constants_track_the_sun_to_jupiter_mass_ratio(self):
+    def test_per_primary_constants_match_the_mass_ratio_given_modern_distances(self):
         self.assertAlmostEqual(self.report.mass_ratio / 1047.35, 1.0, delta=0.01)
 
-    def test_modern_precision_breaks_the_approximate_law(self):
+    def test_modern_precision_breaks_the_approximate_law_worst_at_jupiter(self):
         self.assertEqual(self.report.modern, [])
+        self.assertEqual(self.report.modern_outlier[0], "Jupiter")
+
+
+class DescriptionLength(unittest.TestCase):
+    def test_with_loose_data_rivals_fit_and_the_shortest_law_still_wins(self):
+        ds = load("planets")
+        for n in ("a", "T"):
+            col = ds.columns[n]
+            col.precision = [abs(v) * 0.10 for v in col.values]
+        laws = find_laws(ds, max_size=7)
+        self.assertGreater(len(laws), 1)
+        a, T = sympy.symbols("a T", positive=True)
+        self.assertTrue(equivalent_invariant(laws[0].expr, kepler.KEPLER_III, {"a": a, "T": T}))
+        self.assertTrue(all(l.bits > laws[0].bits for l in laws[1:]))
 
 
 class Generality(unittest.TestCase):
@@ -97,6 +111,11 @@ class Equivalence(unittest.TestCase):
         self.assertTrue(equivalent_invariant(root_form, a**3 / T**2, sym))
         wrong = Expr("/", (Expr("sq", (var("a"),)), var("T")))
         self.assertFalse(equivalent_invariant(wrong, a**3 / T**2, sym))
+
+    def test_a_law_using_an_unlisted_column_is_not_equivalent(self):
+        a, T = sympy.symbols("a T", positive=True)
+        uses_e = Expr("*", (var("e"), Expr("/", (Expr("cube", (var("a"),)), Expr("sq", (var("T"),))))))
+        self.assertFalse(equivalent_invariant(uses_e, a**3 / T**2, {"a": a, "T": T}))
 
 
 if __name__ == "__main__":

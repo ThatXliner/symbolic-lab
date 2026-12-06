@@ -56,7 +56,13 @@ class Observation:
     expr: object
 
 
-OBSERVATIONS = (Observation("charge density changes while a capacitor charges", dt(rho)),)
+OBSERVATIONS = (
+    Observation("charge density changes while a capacitor charges", dt(rho)),
+    Observation("current flows into and out of regions of a circuit", div(J)),
+    *(Observation(f"currents flow ({c} component)", J[i]) for i, c in enumerate("xyz")),
+    *(Observation(f"magnetic fields change, which is how induction works ({c} component)", dt(B[i])) for i, c in enumerate("xyz")),
+    *(Observation(f"electric fields change when charges move ({c} component)", dt(E[i])) for i, c in enumerate("xyz")),
+)
 
 
 @dataclass
@@ -64,10 +70,12 @@ class Conflict:
     axiom: str
     consequence: object
     observation: Observation
+    vector: bool
 
     def __str__(self) -> str:
-        return (f"taking the divergence of {self.axiom} and reducing with the other laws gives "
-                f"{show(self.consequence)} = 0, but {self.observation.name}")
+        how = (f"taking the divergence of {self.axiom} and reducing with the other laws gives" if self.vector
+               else f"{self.axiom}, reduced with the other laws, says")
+        return f"{how} {show(self.consequence)} = 0, but {self.observation.name}"
 
 
 def _scalar_equations(theory: Theory) -> list:
@@ -79,24 +87,28 @@ def _scalar_equations(theory: Theory) -> list:
     return eqs
 
 
-def integrability(theory: Theory, axiom: Axiom):
-    """div of a vector law, reduced with the theory's scalar laws."""
+def consequence(theory: Theory, axiom: Axiom):
+    """What a law forces to be zero once the theory's other scalar laws are used.
+
+    For a scalar law that is the law itself. For a vector law it is the law's
+    divergence, its integrability condition.
+    """
     others = Theory(theory.name, tuple(a for a in theory.axioms if a.name != axiom.name))
-    return reduce_modulo(div(axiom.residual()), _scalar_equations(others))
+    r = axiom.residual()
+    return reduce_modulo(div(r) if isinstance(r, sympy.MatrixBase) else r, _scalar_equations(others))
 
 
 def conflicts(theory: Theory) -> list[Conflict]:
+    """Laws that force something to zero which has been seen to be nonzero."""
     found = []
     for ax in theory.axioms:
-        if not isinstance(ax.residual(), sympy.MatrixBase):
-            continue
-        consequence = integrability(theory, ax)
-        if consequence == 0:
+        forced = consequence(theory, ax)
+        if forced == 0:
             continue
         for obs in OBSERVATIONS:
-            ratio = sympy.simplify(consequence / obs.expr)
+            ratio = sympy.simplify(forced / obs.expr)
             if ratio != 0 and not ratio.atoms(sympy.Function, sympy.Derivative):
-                found.append(Conflict(ax.name, consequence, obs))
+                found.append(Conflict(ax.name, forced, obs, isinstance(ax.residual(), sympy.MatrixBase)))
     return found
 
 
@@ -174,13 +186,16 @@ def repair(theory: Theory, conflict: Conflict, max_ops: int = 2, use_units: bool
     for ax in theory.axioms:
         where = "everywhere" if ax.confirmed == "everywhere" else f"in the {ax.confirmed} case"
         if not conflicts(theory.without(ax.name, "probe")):
-            out.drops.append((ax.name, f"dropping {ax.name} removes the conflict but throws away a law confirmed {where}"))
+            allowed = ax.confirmed == "nowhere"
+            out.drops.append((ax.name, f"dropping {ax.name} removes the conflict, but a revision must leave a law "
+                                       f"unchanged where it was confirmed, and {ax.name} was confirmed {where}: "
+                                       + ("allowed" if allowed else "rejected")))
     k = sympy.Symbol("k")
     for ax in theory.axioms:
         if ax.confirmed == "everywhere":
             continue
         is_vector = isinstance(ax.rhs, sympy.MatrixBase)
-        target = dim_of(ax.rhs, QUANTITIES)
+        target = dim_of(ax.lhs, QUANTITIES)
         for term in term_grammar(max_ops, vector=is_vector):
             out.tried += 1
             coeff = unit_coefficient(dim_of(term.expr, QUANTITIES), target) if use_units else sympy.Integer(1)
@@ -216,7 +231,7 @@ def _components(r):
 
 
 def _conflict_measure(theory: Theory, conflict: Conflict):
-    return integrability(theory, theory[conflict.axiom])
+    return consequence(theory, theory[conflict.axiom])
 
 
 def wave_speeds(theory: Theory) -> list:
@@ -252,6 +267,7 @@ class MaxwellReport:
     conflicts_before: list[Conflict]
     search: RepairSearch
     search_without_units: RepairSearch
+    search_all_static: RepairSearch
     after: Theory
     conflicts_after: list[Conflict]
     waves_before: list
@@ -270,11 +286,13 @@ def run(max_ops: int = 2) -> MaxwellReport:
     found = conflicts(before)
     search = repair(before, found[0], max_ops) if found else RepairSearch()
     blind = repair(before, found[0], max_ops, use_units=False) if found else RepairSearch()
+    all_static = Theory(before.name, tuple(Axiom(a.name, a.lhs, a.rhs, a.kind, "static", a.source) for a in before.axioms))
+    unlabeled = repair(all_static, found[0], max_ops, use_units=False) if found else RepairSearch()
     after = before
     if search.repairs:
         best = search.repairs[0]
         after = before.revised(best.revised, str(best))
-    return MaxwellReport(before, found, search, blind, after, conflicts(after), wave_speeds(before), wave_speeds(after))
+    return MaxwellReport(before, found, search, blind, unlabeled, after, conflicts(after), wave_speeds(before), wave_speeds(after))
 
 
 def render(r: MaxwellReport) -> str:
@@ -290,7 +308,7 @@ def render(r: MaxwellReport) -> str:
     out.append("")
     out.append("Repairs considered:")
     for _, why in s.drops:
-        out.append(f"  {why}: rejected")
+        out.append(f"  {why}")
     out.append(f"  adding a term to a law confirmed only in statics (gauss, ampere): {s.tried} candidates; "
                f"{s.wrong_units} have the wrong units, {s.not_conservative} would change the confirmed static case, "
                f"{s.vacuous} empty the law, {s.no_fix} leave the conflict")
@@ -302,6 +320,16 @@ def render(r: MaxwellReport) -> str:
                f"{b.vacuous} empty the law, {b.no_fix} leave the conflict")
     for rep in b.repairs:
         out.append(f"    survivor: {rep}")
+    u = r.search_all_static
+    out.append(f"  with units off and every law open to revision outside statics: {u.tried} candidates; "
+               f"{u.not_conservative} would change the static case, {u.no_fix} leave a conflict, "
+               f"{len(u.repairs)} {'survives' if len(u.repairs) == 1 else 'survive'}")
+    for rep in u.repairs:
+        out.append(f"    survivor: {rep}")
+    if len(u.repairs) > len(s.repairs):
+        out.append("    so the record of where each law was confirmed is what decides between them")
+    elif u.repairs:
+        out.append("    so the observations, not the record of where each law was confirmed, decide the repair")
     out.append("")
     if s.repairs:
         out.append(f"Revised: {_law(r.after[s.repairs[0].axiom])}")
@@ -311,7 +339,7 @@ def render(r: MaxwellReport) -> str:
     out.append(f"  before the repair: {', '.join(map(str, r.waves_before)) or 'none'}")
     out.append(f"  after the repair:  v = {', '.join(map(show, r.waves_after)) or 'none'}")
     if r.predicted_speed:
-        out.append(f"  with 1/sqrt(epsilon0·mu0) from Weber and Kohlrausch's 1856 electrical measurement: "
+        out.append(f"  with 1/sqrt(epsilon0·mu0) from Weber and Kohlrausch's 1856 electrical measurement, as converted by Maxwell in 1862: "
                    f"v = {r.predicted_speed:.4g} m/s")
         out.append(f"  Fizeau's 1849 optical measurement of the speed of light: {FIZEAU:.4g} m/s "
                    f"({abs(r.predicted_speed / FIZEAU - 1) * 100:.1f}% apart)")

@@ -1,11 +1,12 @@
-# source: semi-major axis and sidereal period of the six planets known before 1781, modern values rounded to roughly the precision of the tables Kepler worked from (3 figures for distance, 4 for period); eccentricity and inclination to the ecliptic are included as distractors
+# source: semi-major axis and sidereal period of the six planets known before 1781, modern values to 4 figures; the stated precision is an assumed pre-telescopic uncertainty (0.5% in distance, 0.1% in period), not a measured one; eccentricity and inclination are included as distractors
 # units: a=AU, T=day, e=1, incl=1
+# precision: a=0.5%, T=0.1%, e=5%, incl=5%
 # label: body
 # group: primary
 body,primary,a,T,e,incl
-Mercury,Sun,0.387,87.97,0.206,7.0
-Venus,Sun,0.723,224.7,0.007,3.4
-Earth,Sun,1.00,365.3,0.017,0.0
-Mars,Sun,1.52,687.0,0.093,1.9
-Jupiter,Sun,5.20,4333,0.049,1.3
-Saturn,Sun,9.54,1.076e4,0.057,2.5
+Mercury,Sun,0.3871,87.97,0.2056,7.00
+Venus,Sun,0.7233,224.70,0.0068,3.39
+Earth,Sun,1.0000,365.26,0.0167,0.00
+Mars,Sun,1.5237,686.98,0.0934,1.85
+Jupiter,Sun,5.2029,4332.6,0.0489,1.30
+Saturn,Sun,9.537,10759,0.0565,2.49

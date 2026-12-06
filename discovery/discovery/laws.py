@@ -12,8 +12,9 @@ square, cube, and square root. Three classical filters keep the search honest:
 - Units. `+` and `-` only combine quantities of the same dimension.
 - Tautology. Each formula also runs on random inputs. A formula that is
   constant there too, such as `a/a`, says nothing about the world.
-- Minimum description length. A candidate costs the bits to write the formula
-  plus the bits to encode each row's deviation at measurement precision, plus
+- Minimum description length. A candidate costs the bits to write the formula,
+  plus 0.5·log2(1 + z²) bits per row for a deviation of z measurement errors
+  (near zero inside the error bars, growing like log2|z| outside), plus
   Rissanen's 0.5·log2(n) bits for each fitted constant. The shortest total wins.
 """
 
@@ -239,7 +240,7 @@ def _row_sigma(e: Expr, env: dict[str, float], ds: Dataset, i: int, names: list[
 def _score(e, d, v, ds, names, library, env_rows, per_group, n_leaves) -> Law | None:
     groups = ds.groups if per_group and ds.groups else ["all"] * len(ds)
     order = list(dict.fromkeys(groups))
-    if len(order) == 1 and _spread(v) > 0.05:
+    if len(order) == 1 and _spread(v) > 0.5:
         return None
     try:
         sigmas = [_row_sigma(e, env_rows[i], ds, i, names, library) for i in range(len(ds))]
@@ -292,6 +293,7 @@ def equivalent_invariant(found: Expr, target, symbols: dict[str, sympy.Symbol]) 
         rest = sympy.simplify(logged - sum(c * sympy.log(s) for s, c in coeffs.items()))
         return coeffs, rest.free_symbols
 
+    symbols = {**{n: sympy.Symbol(n, positive=True) for n in found.leaves()}, **symbols}
     f, f_free = coefficients(found.to_sympy(symbols))
     t, t_free = coefficients(target)
     if f_free or t_free:
