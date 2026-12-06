@@ -13,6 +13,7 @@ disturbing any axiom where it has been confirmed.
 from __future__ import annotations
 
 import itertools
+import re
 from dataclasses import dataclass, field
 
 import sympy
@@ -66,7 +67,7 @@ class Conflict:
 
     def __str__(self) -> str:
         return (f"taking the divergence of {self.axiom} and reducing with the other laws gives "
-                f"{self.consequence} = 0, but {self.observation.name}")
+                f"{show(self.consequence)} = 0, but {self.observation.name}")
 
 
 def _scalar_equations(theory: Theory) -> list:
@@ -143,7 +144,7 @@ class Repair:
     revised: Axiom
 
     def __str__(self) -> str:
-        return f"add {self.coefficient}·{self.term} to the right side of {self.axiom}"
+        return f"add {show(self.coefficient)}·{self.term} to the right side of {self.axiom}"
 
 
 @dataclass
@@ -308,7 +309,7 @@ def render(r: MaxwellReport) -> str:
     out.append("")
     out.append("Prediction check, waves f(x - v·t) in empty space:")
     out.append(f"  before the repair: {', '.join(map(str, r.waves_before)) or 'none'}")
-    out.append(f"  after the repair:  v = {', '.join(map(str, r.waves_after)) or 'none'}")
+    out.append(f"  after the repair:  v = {', '.join(map(show, r.waves_after)) or 'none'}")
     if r.predicted_speed:
         out.append(f"  with 1/sqrt(epsilon0·mu0) from Weber and Kohlrausch's 1856 electrical measurement: "
                    f"v = {r.predicted_speed:.4g} m/s")
@@ -317,13 +318,14 @@ def render(r: MaxwellReport) -> str:
     return "\n".join(out)
 
 
+def show(e) -> str:
+    text = str(e).replace("(x, y, z, t)", "").replace("_", "").replace("epsilon0", "ε0").replace("mu0", "μ0")
+    text = re.sub(r"Derivative\((\w+), ([\w, ]+)\)", lambda m: "".join(f"∂{v.strip()}" for v in m.group(2).split(",")) + " " + m.group(1), text)
+    return text.replace("rho", "ρ").replace("*", "·")
+
+
 def _law(a: Axiom) -> str:
-    def short(e):
-        text = str(e)
-        for name in ("E", "B", "J"):
-            for c in "xyz":
-                text = text.replace(f"{name}_{c}(x, y, z, t)", f"{name}{c}")
-        return text.replace("rho(x, y, z, t)", "rho")
+    short = show
     if isinstance(a.lhs, sympy.MatrixBase):
         return " ; ".join(f"{short(l)} = {short(r)}" for l, r in zip(a.lhs, a.rhs))
     return f"{short(a.lhs)} = {short(a.rhs)}"
