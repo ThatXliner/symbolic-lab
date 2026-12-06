@@ -45,6 +45,7 @@ READERS = {
     "frame": "reader.frame",
     "nearest": "reader.nearest",
     "claude-ref": "bench.ref_claude",
+    "frame+nearest": "bench.ensemble",
 }
 DESCRIBE_RE = re.compile(r"^\s*describe\s*\(.*?\)\s*\.\s*(%.*)?$", re.M)
 
