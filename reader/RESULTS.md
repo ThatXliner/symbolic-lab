@@ -16,6 +16,21 @@ B wins. The hybrid reads more questions correctly (73.9% against 70.4%) but more
 
 Test split, no describe, measured once before the race: baseline +0.141 (27.1% correct, 13.1% wrong), A +0.151.
 
+## Round 1: the improvement loop
+
+Three agents, each in its own git worktree, attacked one failure class each: lexical gaps, near-duplicate atoms and negation, and the weakest question kinds. The coordinator re-measured every commit and kept those that raised dev with no regressions: 6 from the first agent, 5 of 6 from the second, 10 of 11 from the third.
+
+| `frame` | Dev, no describe | Held-out writer, no describe | **Test, no describe** | Test, describe | Test wrong, no describe |
+| --- | --- | --- | --- | --- | --- |
+| Round 0 (`5ca5151`) | +0.666 | +0.617 | **+0.401** | +0.559 | 11.4% |
+| Round 1 (`d974a3b`) | +0.718 | +0.667 | **+0.394** | +0.562 | 12.1% |
+
+(Dev here is all 13 bundled worlds, as the round ran. Since then three of them are a separate `val-worlds` split, so later dev numbers are not comparable to this column.)
+
+**Round 1 overfit.** It gained 0.052 on dev and lost 0.007 on worlds nobody tuned on. The guard was a held-out writer, which holds out a style, not a world. The agents studied dev misses and added vocabulary those worlds use, such as outage/downtime and flaky/unreliable. That helps every writer on the dev worlds and does nothing for a new world. The keep rule now also requires that a held-out set of dev worlds (`val-worlds`: deploy, genetics, weather) not fall. Those three were visible to rounds 0 and 1, so they score higher than the test worlds (+0.669 against +0.394). Fresh, never-seen validation worlds would make a cleaner guard.
+
+**Cost of round 1.** Three agents ran in parallel for 16 minutes of wall time and used about 628,000 tokens between them (137k, 227k and 264k), plus the coordinator's merging. Parallel agents collided twice. One renamed a helper the others still called, and two defined test fixtures with the same names. The text merged cleanly both times and broke at run time, which the score and tests caught.
+
 ## Reference, not shipped
 
 | Reader | Test, no describe | Correct | Wrong |

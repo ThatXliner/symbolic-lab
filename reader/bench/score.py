@@ -159,8 +159,10 @@ class Tally:
 def splits() -> dict:
     s = json.loads((HERE / "splits.json").read_text())
     hold = set(s["holdout_writers"])
+    val = set(s.get("val_worlds", []))
     return {
-        "dev": lambda r: r.world in s["dev_worlds"] and r.writer not in hold,
+        "dev": lambda r: r.world in s["dev_worlds"] and r.world not in val and r.writer not in hold,
+        "val-worlds": lambda r: r.world in val and r.writer not in hold,
         "holdout-writer": lambda r: r.world in s["dev_worlds"] and r.writer in hold,
         "test": lambda r: r.world in s["test_worlds"],
     }
@@ -199,7 +201,7 @@ def main():
     rows = load_rows()
     readers = args.reader or list(READERS)
     for name in readers:
-        for split in args.split or ["dev", "holdout-writer"]:
+        for split in args.split or ["dev", "val-worlds", "holdout-writer"]:
             for describe in ([True, False] if split != "test" else [False, True]):
                 misses: list = []
                 res = evaluate(name, split, describe, rows, misses)

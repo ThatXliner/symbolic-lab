@@ -13,15 +13,17 @@ The coordinator re-measures every change on its own and keeps it only if all of 
 - `dev` no-describe score rises.
 - `dev` describe score does not fall by more than 0.005.
 - `holdout-writer` no-describe score does not fall. This catches tuning to the dev writers' style.
+- `val-worlds` no-describe score does not fall. This catches tuning to the dev worlds' vocabulary, which round 1 did: it gained 0.052 on dev and lost 0.007 on the test worlds. Look at its total line only, never its misses.
 - The `dev` no-describe wrong rate does not rise by more than 0.3 points.
 
 Measure with:
 
 ```bash
-python3 bench/score.py --reader frame --split dev --split holdout-writer --details --misses 40
+python3 bench/score.py --reader frame --split dev --details --misses 40
+python3 bench/score.py --reader frame --split val-worlds --split holdout-writer
 ```
 
-`holdout-writer` appears in the output as a guard. Look at its total line only. Do not read its misses or the files in `bench/data/w4/`, and never pass `--split test`.
+`val-worlds` and `holdout-writer` are guards. Look at their total lines only. Do not read their misses, the files in `bench/data/w4/`, or the data for the validation worlds (deploy, genetics, weather), and never pass `--split test`.
 
 ## Rules
 
