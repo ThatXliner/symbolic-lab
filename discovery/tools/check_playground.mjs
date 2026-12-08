@@ -15,6 +15,18 @@ const grab = (name) => JSON.parse(html.match(new RegExp(`const ${name} = (\\{.*?
 const setup = grab("SETUP");
 const bundle = grab("BUNDLE");
 
+// Node falls back to the full Pyodide CDN when a package is missing, and browsers
+// do not, so check that the page's own Pyodide address serves every package it loads.
+const indexURL = html.match(/loadPyodide\(\{ indexURL: "([^"]+)"/)[1];
+const lock = await (await fetch(indexURL + "pyodide-lock.json")).json();
+let missing = 0;
+for (const name of ["sympy", "mpmath"]) {
+  const url = indexURL + lock.packages[name].file_name;
+  const status = (await fetch(url, { method: "HEAD" })).status;
+  console.log(status === 200 ? "OK  " : "FAIL", "served by the page's CDN:", url, status);
+  if (status !== 200) missing++;
+}
+
 const require = createRequire(join(process.env.NODE_PATH ?? here, "x"));
 const { loadPyodide } = require("pyodide");
 const py = await loadPyodide();
@@ -44,7 +56,7 @@ const checks = [
   ["bad table", () => { try { call("find_in_tables", { text: "x,y\n1,2" }); return ""; } catch (e) { return String(e); } },
     "needs a `# units:` line"],
 ];
-let bad = 0;
+let bad = missing;
 for (const [name, run, want] of checks) {
   const t0 = performance.now();
   const out = run();

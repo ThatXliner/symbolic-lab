@@ -16,7 +16,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PKG = ROOT / "discovery"
 OUT = ROOT.parent / "docs" / "discovery.html"
-PYODIDE = "https://cdn.jsdelivr.net/npm/pyodide@0.26.4/"
+# The full distribution: the npm copy has only the core packages, and no SymPy.
+PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/"
 sys.path.insert(0, str(ROOT))
 
 from discovery import playground  # noqa: E402

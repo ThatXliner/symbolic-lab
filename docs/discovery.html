@@ -125,12 +125,12 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 const WORKER = `
-importScripts("https://cdn.jsdelivr.net/npm/pyodide@0.26.4/pyodide.js");
+importScripts("https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js");
 let ready = null;
 onmessage = async (e) => {
   if (e.data.bundle) {
     ready = (async () => {
-      const py = await loadPyodide({ indexURL: "https://cdn.jsdelivr.net/npm/pyodide@0.26.4/" });
+      const py = await loadPyodide({ indexURL: "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/" });
       await py.loadPackage("sympy");
       for (const [path, text] of Object.entries(e.data.bundle)) {
         py.FS.mkdirTree("/app/" + path.split("/").slice(0, -1).join("/"));
