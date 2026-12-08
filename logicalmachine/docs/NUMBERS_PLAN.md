@@ -112,7 +112,7 @@ Note what this does and does not achieve. `holdup_delay 5 to 40 min` is still a 
 
 ```prolog
 beta(3, 7)::important_meeting.            % tag guessed unless cite/source says otherwise
-between(0.3, 0.6)::went_to_bed_late.      % 80% interval, Beta by quantile matching; the level is printed
+between(0.3, 0.6)::went_to_bed_late.      % 90% interval (section 7, default 3), Beta by quantile matching; the level is printed
 guess(0.9, 20)::set_alarm.                % point 0.9, worth ~20 cases
 interval(0.01, 0.1)::signal_failure.      % Knightian: hard bounds, no shape; answer reported as [lo, hi]
 ```
