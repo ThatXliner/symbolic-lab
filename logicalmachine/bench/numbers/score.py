@@ -36,7 +36,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent.parent))
 sys.path.insert(0, str(HERE))
 
-from logicalmachine import World  # noqa: E402
+from logicalmachine import World, pedigree  # noqa: E402
 from logicalmachine.infer import InconsistentEvidence  # noqa: E402
 from logicalmachine.learn import learn  # noqa: E402
 from logicalmachine.parser import parse_term  # noqa: E402
@@ -73,6 +73,22 @@ def learned(task: Task, n, seed: int) -> dict[str, Answer]:
     return _ask(world, task)
 
 
+def counted(prior: float):
+    """Each number written as counts(K, N, train) from n training days, with `prior` pseudo-counts each side."""
+    def method(task: Task, n, seed: int) -> dict[str, Answer]:
+        rows = sample(task.train, n, seed)
+        numbers = {}
+        for slot, (head, body) in task.slots.items():
+            match = [r for r in rows if all(r[x] == v for x, v in body)]
+            numbers[slot] = f"counts({sum(r[head] for r in match)}, {max(len(match), 1)}, train)" if match else "0.5"
+        old, pedigree.COUNT_PRIOR = pedigree.COUNT_PRIOR, prior
+        try:
+            return _ask(World.from_text(task.world(numbers)), task)
+        finally:
+            pedigree.COUNT_PRIOR = old
+    return method
+
+
 def _ask(world: World, task: Task) -> dict[str, Answer]:
     out = {}
     for q in task.questions:
@@ -98,7 +114,7 @@ def banded(base, k: float):
     return method
 
 
-BASE = {"guess": guess, "learn": learned}
+BASE = {"guess": guess, "learn": learned, "counts-laplace": counted(1.0), "counts-jeffreys": counted(0.5)}
 BAND_GRID = [i / 20 for i in range(0, 61)]
 
 
@@ -181,7 +197,7 @@ def fit_band(base, n, seed: int) -> float:
 
 def methods(name: str | None, n, seed: int):
     for base_name, base in BASE.items():
-        if base_name == "learn" and n == 0:
+        if base_name != "guess" and n == 0:
             continue
         if base_name == "guess" and n not in (0,):
             continue
@@ -194,7 +210,7 @@ def methods(name: str | None, n, seed: int):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--method", help="guess, learn, guess+band, learn+band (default: all)")
+    ap.add_argument("--method", help="guess, learn, counts-laplace, counts-jeffreys, or any of them +band (default: all)")
     ap.add_argument("--split", default="dev", choices=["dev", "val", "test"])
     ap.add_argument("--budget", default=None, help="training days: 0, 20, 200 or all (default: every budget)")
     ap.add_argument("--seed", type=int, default=0)

@@ -321,6 +321,9 @@ def main(argv: list[str] | None = None) -> int:
 
     sub.add_parser("worlds", help="list bundled worlds")
 
+    p_numbers = sub.add_parser("numbers", help="list every number in a world: where it came from and what it is worth")
+    p_numbers.add_argument("world")
+
     p_learn = sub.add_parser("learn", help="fit t(_)::... probabilities to observations (EM)")
     p_learn.add_argument("model", help="program with learnable probabilities, e.g. t(0.5)::rain.")
     p_learn.add_argument("examples", help="observations: literals per example, examples separated by ---")
@@ -353,6 +356,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "worlds":
         list_worlds(st)
         return 0
+
+    if args.cmd == "numbers":
+        from .render import render_numbers
+        return 0 if _handle_errors(lambda: print(render_numbers(World.load(args.world), st)), st, print) else 1
 
     if args.cmd == "ask":
         session = Session(st, out=print)

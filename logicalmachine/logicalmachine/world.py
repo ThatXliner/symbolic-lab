@@ -15,7 +15,7 @@ from typing import Iterable, Iterator
 
 from . import sampler as sampling
 from .bdd import FALSE, TRUE, BudgetExceeded
-from .engine import ChoiceGroup, Engine, Grounder, KnowledgeBase
+from .engine import ChoiceGroup, Engine, Grounder, KnowledgeBase, ProbClause
 from .infer import (
     Compiler,
     Estimate,
@@ -236,6 +236,10 @@ class World:
             else:
                 results.append((t, self._estimate(q, "auto", None, None)))
         return results
+
+    def numbers(self) -> list[tuple[ProbClause, int]]:
+        """Every number the world's author wrote: (clause, head index), in file order."""
+        return [(pc, i) for pc in self.kb.prob_clauses if pc.source != "<prelude>" for i in range(len(pc.heads))]
 
     def descriptions(self) -> list[tuple[Struct, str]]:
         """``describe(Atom, "text")`` facts, used by the English front end."""

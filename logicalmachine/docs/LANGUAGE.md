@@ -31,6 +31,7 @@ Lines that start with `%%` at the top of the file describe the world to the comm
 | `%% title: <text>` | Name shown by `lm worlds` and `:load`. Defaults to the file name without its extension. | No, the last one wins |
 | `%% about: <text>` | One-line description shown under the title. | No, the last one wins |
 | `%% try: <question>` | An example question. `:try` lists them, and `:tour` and `lm tour` run them. | Yes |
+| `%% numbers: <tag>` | Where the file's bare numbers came from, for `lm numbers`: `guessed` (the default), `drafted`, `symmetry`, `counted`, `mechanism`, `learned` or `published`. The engine reads this line. | No, the last one wins |
 
 The header reader stops at the first non-blank line that does not start with `%`. Put the header lines before the first clause.
 
@@ -105,6 +106,7 @@ The operator table is fixed. There is no `op/3`.
 | Annotated disjunction | `0.5::w(sun); 0.3::w(rain); 0.2::w(snow).` | At most one head is true. The heads take the listed probabilities. |
 | Annotated disjunction with a body | `0.6::go(car); 0.4::go(bus) :- workday.` | The same choice, made only when the body holds |
 | Learnable probability | `t(0.5)::flu.` or `t(_)::flu.` | A probability that `learn` fits to data |
+| Number with a pedigree | `counts(71, 365, noaa_sf)::rain.` | A probability that records where it came from. See [Numbers with a pedigree](#numbers-with-a-pedigree). |
 | Directive | `:- table fib/2.` or `?- writeln(hi).` | Runs once while loading |
 
 #### Probabilistic facts and rules
@@ -124,6 +126,32 @@ print(round(w.p("e"), 4))
 
 ```
 0.36
+```
+
+#### Numbers with a pedigree
+
+An annotation can say where its number came from. The engine answers with the form's point value, and `lm numbers` lists every number with its source and how much evidence it is worth. A bare number is tagged as a guess and answers exactly as before.
+
+| Form | Point value | Records |
+|---|---|---|
+| `0.25::rain.` | 0.25 | `guessed`, or the tag in `%% numbers:` |
+| `beta(3, 7)::x.` | 3 / (3 + 7) | A Beta(3, 7) distribution, worth 10 cases |
+| `between(0.3, 0.6)::x.` | The mean of the Beta whose central 90% interval is 0.3 to 0.6 | That Beta |
+| `guess(0.9, 20)::x.` | 0.9 | A guess worth about 20 cases |
+| `counts(71, 365, noaa_sf)::x.` | (71 + 1) / (365 + 2) | `counted`, from the named source, with one pseudo-count added to each outcome |
+| `counts(71, 365, other, weight(0.3))::x.` | The same count discounted to 30% | A count from a related source, worth less |
+
+In an annotated disjunction, every head is counted or none is, and the heads name the same total: `counts(41, 80, log)::car; counts(33, 80, log)::train; counts(6, 80, log)::bike.` gives car (41 + 1) / (80 + 4). The heads' counts may not add up to more than the total.
+
+```python
+from logicalmachine import World
+
+w = World.from_text("counts(71, 365, noaa_sf)::rain.")
+print(round(w.p("rain"), 4))
+```
+
+```
+0.1962
 ```
 
 #### Annotated disjunctions
@@ -707,6 +735,7 @@ lm [--version] [--no-color] <command> ...
 | `run` | `files ...` | Prints the answers to each file's `query/1` declarations, ProbLog style |
 | `tour` | `world` | Loads a world and runs each of its `%% try:` questions |
 | `worlds` | none | Lists the bundled worlds with their titles and descriptions |
+| `numbers` | `world` | Lists every number the world's author wrote: its value, where it came from, what it is worth, and its file and line |
 | `learn` | `model examples`, `-n`/`--iterations N` (default 200) | Fits the model's `t(...)` probabilities to the examples and prints the fitted clauses |
 | `fermi` | `[estimate]`, `--list`, `--samples N` (default 10000), `--seed S` (default 0) | Runs a Fermi estimate. With `--list` or no estimate, lists the bundled estimates. |
 

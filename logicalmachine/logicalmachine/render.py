@@ -237,3 +237,47 @@ def _tree(node: ProofNode, st: Style, prefix: str = "  ", last: bool = True, roo
     for i, c in enumerate(node.children):
         lines.extend(_tree(c, st, child_prefix, i == len(node.children) - 1, False))
     return lines
+
+
+def render_numbers(world, st: Style) -> str:
+    """The pedigree audit: every number the author wrote, where it came from, and what it is worth."""
+    from .engine import is_tunable
+    from .pedigree import GUESS_STRENGTH, is_wrapper
+
+    rows, tags, warn = [], {}, []
+    counted_heads: dict = {}
+    for pc, i in world.numbers():
+        p, head = pc.heads[i]
+        spec = pc.specs[i]
+        body = fmt(pc.body).replace("\\+ ", "not ")
+        label = fmt(head) + ("" if body == "true" else f" | {body if len(body) <= 40 else body[:37] + '...'}")
+        tag = "learnable" if is_tunable(p) else spec.tag
+        if is_tunable(p):
+            how, point = f"{fmt(p)}: a starting value for lm learn", world.kb.params[(pc.id, i)]
+        elif spec.count is not None:
+            k, n = spec.count
+            how, point = f"{k:g} of {n:g}, {spec.source}, + {spec.alpha - k:g} pseudo-count", spec.point
+            counted_heads.setdefault(head.key, []).append(f"{pc.source.rsplit('/', 1)[-1]}:{pc.line}")
+        elif spec.form.startswith("between("):
+            how, point = f"90% interval {spec.form[8:-1].replace(', ', ' to ')}", spec.point
+        elif is_wrapper(p) or spec.alpha is not None:
+            how, point = spec.form, spec.point
+        elif spec.point is None:
+            how, point = f"{spec.form}, computed when used", None
+        else:
+            how, point = f"typed number, worth ~{GUESS_STRENGTH:g} (guess strength)", spec.point
+        worth = "" if spec.alpha is None else f"worth {spec.worth:.3g}"
+        where = f"{pc.source.rsplit('/', 1)[-1]}:{pc.line}"
+        tags[tag] = tags.get(tag, 0) + 1
+        rows.append((label, "?" if point is None else f"{point:.4g}", tag, how, worth, where))
+    for key, places in counted_heads.items():
+        if len(places) > 1:
+            warn.append(f"warning: counts for {key[0]}/{key[1]} at {', '.join(places)} combine by noisy-or, "
+                        "which double-counts nested reference classes")
+    clauses = len({id(pc) for pc, _ in world.numbers()})
+    out = [st.bold(f"{len(rows)} numbers in {clauses} clauses") + st.dim(
+        "  (" + ", ".join(f"{n} {t}" for t, n in sorted(tags.items(), key=lambda x: -x[1])) + ")")]
+    w = max((len(r[0]) for r in rows), default=0)
+    for label, point, tag, how, worth, where in rows:
+        out.append(f"  {label:<{w}}  {point:>7}  {tag:<9}  {how}" + (f"  {st.dim(worth)}" if worth else "") + f"  {st.dim(where)}")
+    return "\n".join(out + [st.yellow(x) for x in warn])

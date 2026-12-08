@@ -23,7 +23,7 @@ Row = dict[str, bool]
 class Task:
     name: str
     place: str
-    slots: tuple[str, ...]
+    slots: dict[str, tuple[str, tuple[tuple[str, bool], ...]]]
     template: str
     questions: tuple[str, ...]
     train: tuple[Row, ...]
@@ -34,7 +34,16 @@ class Task:
         return self.template.format(**numbers)
 
 
-RAIN_SLOTS = ("p_winter", "p_ry_w", "p_ry_nw", "p_r_w_ry", "p_r_w_nry", "p_r_nw_ry", "p_r_nw_nry")
+# Each slot: the head it sets, and the body literals under which it applies.
+RAIN_SLOTS = {
+    "p_winter": ("winter", ()),
+    "p_ry_w": ("rain_yesterday", (("winter", True),)),
+    "p_ry_nw": ("rain_yesterday", (("winter", False),)),
+    "p_r_w_ry": ("rain", (("winter", True), ("rain_yesterday", True))),
+    "p_r_w_nry": ("rain", (("winter", True), ("rain_yesterday", False))),
+    "p_r_nw_ry": ("rain", (("winter", False), ("rain_yesterday", True))),
+    "p_r_nw_nry": ("rain", (("winter", False), ("rain_yesterday", False))),
+}
 RAIN_TEMPLATE = """\
 {p_winter}::winter.
 {p_ry_w}::rain_yesterday :- winter.

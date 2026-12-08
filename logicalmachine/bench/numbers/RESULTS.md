@@ -34,3 +34,21 @@ What the baselines say:
 - A language model's guess is worth about 200 days of maximum-likelihood counts here, and far more than 20. Maximum likelihood on 20 days is worse than knowing nothing (skill −0.43 and −0.59), because it writes 0s and 1s from tiny cells. That is the gap a prior (counts plus a pseudo-count, or a guess with a weight) should close, and decision D2 will measure it.
 - A fixed band fitted on dev holds up on val: 94% coverage for guesses, 78% for 200 days. This is the baseline the plan's Beta ranges must beat on IS80.
 - Skill tops out near +0.10 even with 25 years of data. Most of what the questions can know is the base rate; persistence and season add a little.
+
+## Step 3: counts as a number form, 2026-12-08
+
+The `counts(K, N, train)` form, written from the sampled training days, on dev. Points only: ranges arrive in step 4, so IS80 here is a zero-width range.
+
+| Method | Days | Log loss | Skill | Abs err |
+| --- | --- | --- | --- | --- |
+| guess | 0 | 0.8583 | +0.076 | 0.0632 |
+| learn (ML) | 20 | 1.3293 | −0.431 | 0.1667 |
+| counts, Laplace (+1) | 20 | 0.9106 | +0.020 | 0.1177 |
+| counts, Jeffreys (+0.5) | 20 | 0.9282 | +0.001 | 0.1289 |
+| learn (ML) | 200 | 0.8563 | +0.078 | 0.0514 |
+| counts, Laplace (+1) | 200 | 0.8491 | +0.086 | 0.0450 |
+| counts, Jeffreys (+0.5) | 200 | 0.8522 | +0.083 | 0.0480 |
+
+- A pseudo-count fixes most of maximum likelihood's damage at 20 days (−0.431 to +0.020).
+- Laplace beats Jeffreys on points at both budgets. D2 also needs IS80 at n = 0 and 20, so it is decided after step 4; the engine uses Laplace meanwhile.
+- The guess still beats 20 counted days. The plan's answer is to treat a guess as the prior that counts update, in step 8.

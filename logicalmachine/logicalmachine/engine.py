@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 import sys
 import time
 from dataclasses import dataclass, field
@@ -16,6 +17,9 @@ from .builtins import (
     type_error,
 )
 from .parser import parse_program
+from .pedigree import HeadSpec, finish_counts
+from .pedigree import TAGS, is_wrapper
+from .pedigree import read as read_spec
 from .terms import (
     NIL,
     TRUE,
@@ -58,6 +62,7 @@ class ProbClause:
     vars: list[Var]
     source: str = ""
     line: int = 0
+    specs: list[HeadSpec] = field(default_factory=list)
 
     def text(self) -> str:
         hs = "; ".join(f"{fmt(p)}::{fmt(h)}" for p, h in self.heads)
@@ -96,9 +101,15 @@ class KnowledgeBase:
         self._prob_cache: dict[frozenset, set] = {}
         self.tabled: set[tuple[str, int]] = set()
         self._recursive: set | None = None
+        self.default_tag = "guessed"
         self.consult_text(PRELUDE, "<prelude>", library=True)
 
     def consult_text(self, text: str, source: str = "<text>", library: bool = False):
+        header = re.search(r"^%%\s*numbers\s*:\s*(\w+)", text, re.M)
+        if header:
+            if header.group(1) not in TAGS:
+                raise PrologError(f"{source}: %% numbers: must be one of {', '.join(TAGS)}, got {header.group(1)}")
+            self.default_tag = header.group(1)
         for term, _vars, line in parse_program(text, source):
             self.add_clause(term, source, line, library)
         self._prob_cache.clear()
@@ -126,7 +137,10 @@ class KnowledgeBase:
                 if not isinstance(a, Struct):
                     raise PrologError(f"{source}:{line}: probabilistic head must be an atom, got {fmt(a)}")
                 pairs.append((p, a))
-            pc = ProbClause(len(self.prob_clauses), pairs, body, term_vars(term), source, line)
+            where = f"{source}:{line}"
+            specs = finish_counts([read_spec(p, self.default_tag, where) for p, _ in pairs], where)
+            pairs = [(spec.point if is_wrapper(p) else p, a) for (p, a), spec in zip(pairs, specs)]
+            pc = ProbClause(len(self.prob_clauses), pairs, body, term_vars(term), source, line, specs)
             self.prob_clauses.append(pc)
             for i, (p, _) in enumerate(pairs):
                 if is_tunable(p):
