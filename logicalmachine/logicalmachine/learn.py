@@ -111,17 +111,8 @@ def _show(ex) -> str:
 
 
 def _refresh(comp: Compiler, choices: dict[tuple, ChoiceGroup]):
-    for key, vs in comp.group_vars.items():
-        remaining = 1.0
-        for v, p in zip(vs, choices[key].probs):
-            if remaining <= 1e-12:
-                q = 0.0
-            elif abs(p - remaining) <= 1e-12:
-                q = 1.0
-            else:
-                q = min(max(p / remaining, 0.0), 1.0)
-            comp.bdd.probs[v] = q
-            remaining -= p
+    for key in comp.group_vars:
+        comp.set_group_probs(key, choices[key].probs)
 
 
 def learned_clauses(world) -> list[str]:

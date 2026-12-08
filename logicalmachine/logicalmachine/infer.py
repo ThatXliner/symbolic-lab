@@ -91,6 +91,22 @@ def strata(program: GroundProgram, targets) -> list[list]:
     return comps
 
 
+def stick_break(probs) -> list[float]:
+    """Head probabilities as a chain of binary choices: head i given that no earlier head was chosen."""
+    out = []
+    remaining = 1.0
+    for p in probs:
+        if remaining <= 1e-12:
+            q = 0.0
+        elif abs(p - remaining) <= 1e-12:
+            q = 1.0
+        else:
+            q = p / remaining
+        out.append(min(max(q, 0.0), 1.0))
+        remaining -= p
+    return out
+
+
 class Compiler:
     def __init__(self, choices: dict[tuple, ChoiceGroup], max_nodes: int = 2_000_000, deadline: float | None = None):
         self.bdd = BDD(max_nodes, deadline)
@@ -103,19 +119,14 @@ class Compiler:
         vs = self.group_vars.get(key)
         if vs is None:
             g = self.choices[key]
-            vs = []
-            remaining = 1.0
-            for i, p in enumerate(g.probs):
-                if remaining <= 1e-12:
-                    q = 0.0
-                elif abs(p - remaining) <= 1e-12:
-                    q = 1.0
-                else:
-                    q = p / remaining
-                vs.append(self.bdd.new_var(min(max(q, 0.0), 1.0), (key, i)))
-                remaining -= p
+            vs = [self.bdd.new_var(q, (key, i)) for i, q in enumerate(stick_break(g.probs))]
             self.group_vars[key] = vs
         return vs
+
+    def set_group_probs(self, key, probs) -> None:
+        """Give a compiled group new head probabilities without recompiling."""
+        for v, q in zip(self.group_vars[key], stick_break(probs)):
+            self.bdd.probs[v] = q
 
     def option(self, key, i: int) -> int:
         k = (key, i)
