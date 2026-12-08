@@ -20,7 +20,7 @@ import csv
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .units import LENGTH, ONE, TIME, Dim
+from .units import CURRENT, LENGTH, MASS, ONE, TIME, Dim
 
 DATA_DIR = Path(__file__).parent / "data"
 
@@ -32,6 +32,23 @@ UNITS: dict[str, tuple[Dim, float]] = {
     "s": (TIME, 1.0),
     "day": (TIME, 86400.0),
     "year": (TIME, 365.25 * 86400.0),
+    "cm": (LENGTH, 1e-2),
+    "mm": (LENGTH, 1e-3),
+    "min": (TIME, 60.0),
+    "hour": (TIME, 3600.0),
+    "kg": (MASS, 1.0),
+    "g": (MASS, 1e-3),
+    "litre": (LENGTH ** 3, 1e-3),
+    "m3": (LENGTH ** 3, 1.0),
+    "Hz": (TIME ** -1, 1.0),
+    "N": (MASS * LENGTH / TIME ** 2, 1.0),
+    "Pa": (MASS / LENGTH / TIME ** 2, 1.0),
+    "kPa": (MASS / LENGTH / TIME ** 2, 1e3),
+    "J": (MASS * LENGTH ** 2 / TIME ** 2, 1.0),
+    "W": (MASS * LENGTH ** 2 / TIME ** 3, 1.0),
+    "A": (CURRENT, 1.0),
+    "V": (MASS * LENGTH ** 2 / TIME ** 3 / CURRENT, 1.0),
+    "ohm": (MASS * LENGTH ** 2 / TIME ** 3 / CURRENT ** 2, 1.0),
 }
 
 
@@ -86,19 +103,32 @@ def load(name: str | Path) -> Dataset:
     path = Path(name)
     if not path.exists():
         path = DATA_DIR / f"{name}.csv"
+    return parse(path.read_text(), path.stem)
+
+
+def parse(text: str, name: str = "table") -> Dataset:
+    """Read a table in the format above from a string."""
     meta: dict[str, str] = {}
     lines = []
-    for raw in path.read_text().splitlines():
+    for raw in text.splitlines():
         if raw.startswith("#"):
             key, _, val = raw[1:].partition(":")
             meta[key.strip()] = val.strip()
         elif raw.strip():
             lines.append(raw)
-    units = dict(part.strip().split("=") for part in meta.get("units", "").split(",") if part.strip())
-    stated = {k: float(v.rstrip("%")) / 100
+    units = {k.strip(): v.strip() for k, v in (part.split("=") for part in meta.get("units", "").split(",") if part.strip())}
+    if not units:
+        raise ValueError("the table needs a `# units:` line, such as `# units: a=AU, T=day`")
+    unknown = sorted(set(units.values()) - set(UNITS))
+    if unknown:
+        raise ValueError(f"unknown unit(s) {', '.join(unknown)}; known: {', '.join(UNITS)}")
+    stated = {k.strip(): float(v.strip().rstrip("%")) / 100
               for k, v in (part.strip().split("=") for part in meta.get("precision", "").split(",") if part.strip())}
     reader = csv.DictReader(lines)
     rows = list(reader)
+    missing = sorted(set(units) - set(reader.fieldnames or ()))
+    if missing:
+        raise ValueError(f"`# units:` names column(s) {', '.join(missing)}, which the table does not have")
     label = meta.get("label", reader.fieldnames[0])
     group = meta.get("group")
     columns = {}
@@ -110,7 +140,7 @@ def load(name: str | Path) -> Dataset:
             [abs(float(r[col])) * stated[col] * scale if col in stated else _precision(r[col]) * scale for r in rows],
         )
     return Dataset(
-        name=path.stem,
+        name=name,
         columns=columns,
         labels=[r[label] for r in rows],
         groups=[r[group] for r in rows] if group else None,

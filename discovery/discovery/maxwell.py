@@ -98,14 +98,14 @@ def consequence(theory: Theory, axiom: Axiom):
     return reduce_modulo(div(r) if isinstance(r, sympy.MatrixBase) else r, _scalar_equations(others))
 
 
-def conflicts(theory: Theory) -> list[Conflict]:
+def conflicts(theory: Theory, observations=OBSERVATIONS) -> list[Conflict]:
     """Laws that force something to zero which has been seen to be nonzero."""
     found = []
     for ax in theory.axioms:
         forced = consequence(theory, ax)
         if forced == 0:
             continue
-        for obs in OBSERVATIONS:
+        for obs in observations:
             ratio = sympy.simplify(forced / obs.expr)
             if ratio != 0 and not ratio.atoms(sympy.Function, sympy.Derivative):
                 found.append(Conflict(ax.name, forced, obs, isinstance(ax.residual(), sympy.MatrixBase)))
@@ -170,7 +170,8 @@ class RepairSearch:
     drops: list[tuple[str, str]] = field(default_factory=list)
 
 
-def repair(theory: Theory, conflict: Conflict, max_ops: int = 2, use_units: bool = True) -> RepairSearch:
+def repair(theory: Theory, conflict: Conflict, max_ops: int = 2, use_units: bool = True,
+           observations=OBSERVATIONS) -> RepairSearch:
     """Search for the smallest change to one axiom that removes the conflict.
 
     A revision may only change an axiom outside the regime where it was
@@ -185,7 +186,7 @@ def repair(theory: Theory, conflict: Conflict, max_ops: int = 2, use_units: bool
     out = RepairSearch()
     for ax in theory.axioms:
         where = "everywhere" if ax.confirmed == "everywhere" else f"in the {ax.confirmed} case"
-        if not conflicts(theory.without(ax.name, "probe")):
+        if not conflicts(theory.without(ax.name, "probe"), observations):
             allowed = ax.confirmed == "nowhere"
             out.drops.append((ax.name, f"dropping {ax.name} removes the conflict, but a revision must leave a law "
                                        f"unchanged where it was confirmed, and {ax.name} was confirmed {where}: "
@@ -218,7 +219,7 @@ def repair(theory: Theory, conflict: Conflict, max_ops: int = 2, use_units: bool
                 continue
             value = solutions[0][k]
             fixed = Axiom(ax.name, ax.lhs, ax.rhs + value * coeff * term.expr, confirmed=ax.confirmed, source=revised.source)
-            if conflicts(theory.revised(fixed, "probe")):
+            if conflicts(theory.revised(fixed, "probe"), observations):
                 out.no_fix += 1
                 continue
             out.repairs.append(Repair(ax.name, term.text, term.size, value * coeff, fixed))
