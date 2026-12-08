@@ -104,9 +104,10 @@ A counterfactual such as `P(alarm @ not burglary | alarm, burglary)` asks: the a
 
 ## Explanations
 
-`why P(q | e)` reuses the same BDD for three outputs:
+`why P(q | e)` reuses the same BDD for four outputs:
 
 - **The most likely story.** A max-product pass over the BDD of `q ∧ e` finds the most probable assignment of the coins. The engine lists the coins that mattered in that world, meaning the coins whose clause condition held there. It also reports how much of the answer the story covers: P(story | q, e).
+- **The story in plain words.** The engine walks the proofs of the query and of each observation, causes before effects. It turns each step into a sentence using the world's `describe/2` phrases, such as "Since it rains, there was a 50% chance that I drive, and it happened."
 - **The proof.** In that world, the engine evaluates the ground program and records the round in which each atom became true. It then builds a proof tree that always steps to atoms derived earlier, so the tree cannot loop.
 - **The levers.** For each coin in the formula, the engine conditions on heads and on tails and reports the answer in both cases. A large swing means this uncertainty is worth resolving, for example by buying a better forecast. A small swing means it does not matter.
 

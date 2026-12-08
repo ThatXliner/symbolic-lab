@@ -40,41 +40,41 @@ P(wet_grass @ not sprinkler | wet_grass, sprinkler) = 0.2913 (= 30/103)  ██�
 
 The last line is a counterfactual. The grass is wet and the sprinkler ran: had the sprinkler stayed off, would the grass still be wet? Only if it rained, and given what we saw, that has a 29% chance.
 
-Ask `why` and the machine tells you the likeliest story, the proof of the answer in that story, and the levers that move the answer most:
+Ask `why` and the machine tells you the likeliest story in plain words, the proof behind it, and the levers that move the answer most. (The full output also lists every chance event in that story; it is trimmed here.)
 
 ```text
 ?> why P(late | forecast(rain), went_to_bed_late)
 P(late | forecast(rain), went_to_bed_late) = 0.3808  █████████▏··············  38.1%
   less likely than not · about 3 in 8
-  exact inference · 26 random choices · 95 BDD nodes
+  exact inference · 26 random choices · 89 BDD nodes
 
-most likely story  (covers 2.4% of the ways this happens)
-  ✓ rain   chance 0.25
-  ✓ forecast(rain)   chance 0.85  (when rain)
-  ✓ take(car)   chance 0.5  (when rain)
-  ✓ traffic_jam   chance 0.5  (when rain)
-  ✓ late   chance 0.8  (when held_up, not leave_early)
-  ✗ not overslept  (when went_to_bed_late)
-  ...
+in plain words  (the likeliest way this happens, one of many; it alone is 2.4% of the chance)
+  There was a 25% chance that it rains, and it happened.
+  Since it rains, there was a 50% chance that I drive, and it happened.
+  Since it rains, there was a 50% chance that there is a traffic jam, and it happened.
+  Something holds me up on the way because I drive and there is a traffic jam.
+  Since something holds me up on the way and I don't leave early, there was an 80% chance that I am late, and it happened.
+  Since it rains, there was an 85% chance that the forecast says rain, and it happened.
+  There was a 30% chance that I went to bed late, and it happened.
 
-why it holds there
+the proof  (each line holds because the lines indented under it hold; ⚄ is a chance that came through)
   late
   ├─ held_up
   │  ├─ take(car)
   │  │  ├─ rain
-  │  │  │  └─ ⚄ rain  [chance 0.25]
-  │  │  └─ ⚄ take(car)  [chance 0.5]
+  │  │  │  └─ ⚄ rain  (25% chance)
+  │  │  └─ ⚄ rain → take(car)  (50% chance)
   │  └─ traffic_jam
   │     ├─ rain  (shown above)
-  │     └─ ⚄ traffic_jam  [chance 0.5]
+  │     └─ ⚄ rain → traffic_jam  (50% chance)
   ├─ not leave_early
-  └─ ⚄ late  [chance 0.8]
+  └─ ⚄ held_up, not leave_early → late  (80% chance)
 
-levers  (the answer if this one uncertain thing were settled)
+levers  (what the answer becomes if you found out this one thing; bigger swing, more worth knowing)
   swing 0.69  overslept  (when went_to_bed_late)
       yes → 0.930   no → 0.244
-  swing 0.29  set_alarm
-      yes → 0.352   no → 0.641
+  swing 0.57  overslept
+      yes → 0.930   no → 0.364
 ```
 
 You can also ask in English. A rule-based reader with no trained model translates your question and shows its reading so that you can check it. It lives in [`reader/`](../reader/), where three competing designs were scored on 4,836 paraphrases and the best one won. It needs no phrases from the world's author: it reads the world's own predicate names, so "am i gonna be late when it pours?" and "probability of tardiness when it rains" both reach `P(late | rain)`.

@@ -235,6 +235,9 @@ class ProofNode:
     text: str
     kind: Literal["atom", "choice", "not", "fact", "seen"]
     children: list["ProofNode"] = field(default_factory=list)
+    say: str = ""
+    chance: float | None = None
+    cause: str = ""
 
 
 @dataclass
@@ -245,3 +248,4 @@ class Explanation:
     proof: ProofNode | None
     levers: list[Lever]
     holds_in_best_world: bool = True
+    evidence_proofs: list[ProofNode] = field(default_factory=list)

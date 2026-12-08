@@ -3,6 +3,7 @@ from __future__ import annotations
 import math
 import os
 import random
+import re
 import sys
 import threading
 import time
@@ -28,7 +29,7 @@ from .infer import (
 from .parser import parse_term
 from .question import Question, looks_like_notation, parse_question
 from .sampler import WorldRun
-from .terms import Struct, fmt, resolve, term_vars
+from .terms import Struct, fmt, resolve, term_vars, unify
 
 WORLDS_DIR = Path(__file__).parent / "worlds"
 
@@ -248,6 +249,23 @@ class World:
                 out.append((g.args[0], g.args[1] if isinstance(g.args[1], str) else fmt(g.args[1])))
         return out
 
+    def _phraser(self):
+        """Map a ground atom to its first describe/2 phrase, filling in variables."""
+        patterns = self.descriptions()
+
+        def phrase(a) -> str:
+            atom = a.args[0] if isinstance(a, Struct) and a.name == "$goal" and len(a.args) == 1 else a
+            for pat, text in patterns:
+                s = unify(pat, atom, {})
+                if s is None:
+                    continue
+                for v in term_vars(pat):
+                    text = re.sub(rf"\b{re.escape(v.name)}\b", fmt(resolve(v, s)), text)
+                return text
+            return _show_atom(a).replace("_", " ")
+
+        return phrase
+
     def _prepare(self, q: Question):
         ge = self._grounder(q.do)
         ev = [(ge.ground_goal(g), val) for g, val in q.evidence]
@@ -407,16 +425,21 @@ class World:
         for key, vs in comp.group_vars.items():
             picks[key] = next((i for i, v in enumerate(vs) if assign.get(v, False)), None)
         proof = None
+        evidence_proofs: list[ProofNode] = []
         live: set = set()
         if best:
             comps = strata(gq.program, [qa])
             stage = evaluate_world(gq.program, comps, picks)
             live = _live_choices(gq.program, comps, stage, picks)
+            phrase = self._phraser()
             if ev:
                 comps_e = strata(ge.program, [a for a, _ in ev])
-                live |= _live_choices(ge.program, comps_e, evaluate_world(ge.program, comps_e, picks), picks)
+                stage_e = evaluate_world(ge.program, comps_e, picks)
+                live |= _live_choices(ge.program, comps_e, stage_e, picks)
+                evidence_proofs = [_proof(ge.program, a, stage_e, picks, self.choices, phrase)
+                                   for a, val in ev if val and a in stage_e]
             if holds and qa in stage:
-                proof = _proof(gq.program, qa, stage, picks, self.choices)
+                proof = _proof(gq.program, qa, stage, picks, self.choices, phrase)
         world = [(self.choices[k], picks[k]) for k in groups_in if k in live]
         story = bdd.conj_all(
             comp.option(g.key, i) if i is not None else comp.none_option(g.key) for g, i in world
@@ -442,7 +465,7 @@ class World:
                 outcomes.append((label, bdd.wmc(bdd.conj(fq, fe_opt)) / pe if pe > 0 else math.nan))
             levers.append(Lever(g, outcomes, prior))
         levers.sort(key=lambda lv: -lv.swing)
-        return Explanation(est, share, world, proof, levers[:max_levers], holds)
+        return Explanation(est, share, world, proof, levers[:max_levers], holds, evidence_proofs)
 
 
 def _live_choices(program, comps, stage: dict, picks: dict) -> set:
@@ -476,17 +499,18 @@ def _show_atom(a: Struct) -> str:
     return fmt(a)
 
 
-def _proof(program, root, stage: dict, picks: dict, choices: dict, max_nodes: int = 60) -> ProofNode:
+def _proof(program, root, stage: dict, picks: dict, choices: dict, phrase=None, max_nodes: int = 60) -> ProofNode:
     budget = [max_nodes]
     shown: set = set()
+    phrase = phrase or (lambda a: _show_atom(a).replace("_", " "))
 
     def build(a) -> ProofNode:
         text = _show_atom(a)
         if a in shown:
-            return ProofNode(text, "seen")
+            return ProofNode(text, "seen", say=phrase(a))
         shown.add(a)
         budget[0] -= 1
-        node = ProofNode(text, "atom")
+        node = ProofNode(text, "atom", say=phrase(a))
         if budget[0] <= 0:
             return node
         st = stage[a]
@@ -508,15 +532,31 @@ def _proof(program, root, stage: dict, picks: dict, choices: dict, max_nodes: in
             for lit in sorted(body, key=_lit_order):
                 if lit[0] == "c":
                     g = choices[lit[1]]
-                    node.children.append(ProofNode(f"{g.label(lit[2])}  [chance {g.probs[lit[2]]:.3g}]", "choice"))
+                    cond = fmt(g.body()).replace("\\+ ", "not ")
+                    node.children.append(ProofNode(g.label(lit[2]), "choice", chance=g.probs[lit[2]],
+                                                   cause="" if cond == "true" else cond))
                 elif lit[2]:
                     node.children.append(build(lit[1]))
                 else:
-                    node.children.append(ProofNode(f"not {_show_atom(lit[1])}", "not"))
+                    node.children.append(ProofNode(f"not {_show_atom(lit[1])}", "not", say=negate(phrase(lit[1]))))
             return node
         return node
 
     return build(root)
+
+
+def negate(phrase: str) -> str:
+    """Best-effort English negation of a describe/2 phrase."""
+    w = phrase.split()
+    for k, x in enumerate(w[:4]):
+        if x in ("is", "are", "am", "was", "were"):
+            return " ".join(w[:k + 1] + ["not"] + w[k + 1:])
+    if len(w) > 1 and w[0] in ("i", "you", "we", "they"):
+        return " ".join([w[0], "don't"] + w[1:])
+    if len(w) > 1 and w[0] in ("it", "he", "she") and w[1].endswith("s"):
+        verb = w[1][:-3] + "y" if w[1].endswith("ies") else w[1][:-2] if w[1].endswith(("shes", "ches", "xes", "oes")) else w[1][:-1]
+        return " ".join([w[0], "doesn't", verb] + w[2:])
+    return "it is not the case that " + phrase
 
 
 def _lit_order(lit):

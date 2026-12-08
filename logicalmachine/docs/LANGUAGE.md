@@ -672,12 +672,13 @@ The other budget messages are `grounding ran out of time` and `exact inference r
 | `story_share` | P(story given the query and the evidence): how much of the answer the likeliest world explains |
 | `world` | The decisive random choices in the likeliest world, as `(ChoiceGroup, option)`. `option` is the index of the chosen head, or `None` when no head was chosen. |
 | `proof` | A `ProofNode` tree for the query in that world, or `None` |
+| `evidence_proofs` | A `ProofNode` tree for each positive observation in that world. The plain-words story uses these to say how what you saw came about. |
 | `levers` | Up to 8 `Lever` objects, largest swing first |
 | `holds_in_best_world` | `False` when the query is impossible given the evidence. The story then explains why the query fails. |
 
 `Lever`: `group` (`ChoiceGroup`), `outcomes` (list of `(label, P(query | evidence, that outcome))`), `prior` (list of `(label, P(outcome))`), and `swing`, the spread between the largest and smallest outcome.
 
-`ProofNode`: `text`, `kind` (`"atom"`, `"choice"`, `"not"`, `"fact"`, or `"seen"`), and `children`.
+`ProofNode`: `text`, `kind` (`"atom"`, `"choice"`, `"not"`, `"fact"`, or `"seen"`), `children`, and `say`, the English phrase from `describe/2` (or the atom with underscores as spaces). A `"choice"` node also has `chance` and `cause`, the condition under which the chance applies.
 
 ### Exceptions
 
@@ -746,17 +747,22 @@ P(burglary | calls(mary)) = 0.0561  █▎···················
   almost certainly not · about 1 in 18
   exact inference · 6 random choices · 8 BDD nodes
 
-most likely story  (covers 99.7% of the ways this happens)
+in plain words  (the likeliest way this happens, one of many; it alone is 99.7% of the chance)
+  There was a 0.1% chance that there is a burglary, and it happened.
+  Since there is a burglary and there is not an earthquake, there was a 94% chance that the alarm goes off, and it happened.
+  Since the alarm goes off, there was a 70% chance that mary calls, and it happened.
+
+the chance events in that version  (✓ happened, ✗ did not)
   ✓ burglary   chance 0.001
   ✓ alarm   chance 0.94  (when burglary, not earthquake)
   ✓ calls(mary)   chance 0.7  (when neighbour(mary, 0.7, 0.01), alarm)
   ✗ not earthquake
 
-why it holds there
+the proof  (each line holds because the lines indented under it hold; ⚄ is a chance that came through)
   burglary
-  └─ ⚄ burglary  [chance 0.001]
+  └─ ⚄ burglary  (0.1% chance)
 
-levers  (the answer if this one uncertain thing were settled)
+levers  (what the answer becomes if you found out this one thing; bigger swing, more worth knowing)
   swing 0.37  calls(mary)  (when neighbour(mary, 0.7, 0.01), not alarm)
       yes → 0.001   no → 0.374
   swing 0.08  calls(mary)  (when neighbour(mary, 0.7, 0.01), alarm)
