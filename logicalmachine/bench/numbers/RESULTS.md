@@ -52,3 +52,40 @@ The `counts(K, N, train)` form, written from the sampled training days, on dev. 
 - A pseudo-count fixes most of maximum likelihood's damage at 20 days (−0.431 to +0.020).
 - Laplace beats Jeffreys on points at both budgets. D2 also needs IS80 at n = 0 and 20, so it is decided after step 4; the engine uses Laplace meanwhile.
 - The guess still beats 20 counted days. The plan's answer is to treat a guess as the prior that counts update, in step 8.
+
+## Step 4: pedigree ranges on real outcomes, 2026-12-08
+
+Methods ending in `~` answer with the 80% range `logicalmachine.spread` gives from their numbers' pedigrees, at 1,000 draws. IS80 is the interval score against the held-out frequency; lower is better.
+
+**Counted numbers (D2, and pedigree ranges against the fixed band)**
+
+| Method | Days | dev IS80 | dev cover | val IS80 | val cover |
+| --- | --- | --- | --- | --- | --- |
+| learn + band | 20 | 1.108 | 0.73 | 1.135 | 0.58 |
+| counts, Laplace~ | 20 | 0.550 | 0.76 | 0.420 | 0.86 |
+| counts, Jeffreys~ | 20 | 0.548 | 0.78 | 0.448 | 0.86 |
+| learn + band | 200 | 0.256 | 0.80 | 0.229 | 0.78 |
+| counts, Laplace~ | 200 | 0.187 | 0.80 | 0.181 | 0.83 |
+| counts, Jeffreys~ | 200 | 0.204 | 0.76 | 0.183 | 0.86 |
+| learn + band | all | 0.050 | 0.73 | 0.071 | 0.75 |
+| counts, Laplace~ | all | 0.075 | 0.36 | 0.073 | 0.33 |
+
+- **D2 is decided: Laplace.** It wins on points at both budgets and splits, and on IS80 it wins or ties.
+- **Counted ranges beat the fitted band** at 20 and 200 days, on both splits, with coverage near 80%.
+- **With all 25 training years, counted ranges are overconfident** (33-36% coverage). The ranges assume 2016-2024 is exchangeable with 1991-2015, and it is not: the held-out years drift more than 9,000 days of counts allow. The band, fitted on dev, absorbs that drift. This is what the plan's `weight(W)` discount is for, and it needs a rule for choosing W, which is open.
+
+**Guess strength (D1).** The drafted guesses, read as Beta(sp, s(1 − p)):
+
+| s | dev IS80 | dev cover | val IS80 | val cover |
+| --- | --- | --- | --- | --- |
+| 2 | 0.596 | 1.00 | 0.578 | 1.00 |
+| 4 | 0.472 | 1.00 | 0.462 | 1.00 |
+| 10 | 0.322 | 0.98 | 0.324 | 0.97 |
+| 20 | 0.263 | 0.84 | 0.246 | 0.97 |
+| 40 | 0.276 | 0.62 | 0.237 | 0.72 |
+| fitted band ±0.60 | 0.254 | 0.80 | 0.224 | 0.94 |
+
+- These guesses are worth about 20 cases, more than the plan's grid {2, 4, 10} and more than its cap of 10 for drafted numbers. They are a language model's points about US climate, a domain it knows well, so this is not evidence about hand-typed guesses or other domains.
+- **D1 stays open.** The engine keeps s = 4 for typed guesses. A second real dataset, and later the forecast ledger (step 13), should set s per tag.
+
+**Refusals.** On the 63 ground example questions of the bundled worlds, ranges took p50 0.037 s and p95 0.199 s in CPython (budget 0.3 s). Nine were refused because the evidence is rare under s = 4: four in alarm, whose 0.001-scale numbers become Beta(0.004, 3.996), and five in genetics, whose Mendelian 0.5s are symmetry, not guesses (step 6's `uniform` form). One town question needs sampling and gets no range.

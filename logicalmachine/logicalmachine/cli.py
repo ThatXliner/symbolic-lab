@@ -61,10 +61,11 @@ def read_header(path: Path) -> dict:
 
 
 class Session:
-    def __init__(self, st: Style, out=None, choose=None):
+    def __init__(self, st: Style, out=None, choose=None, spread: bool = False):
         self.st = st
         self.out = out or (lambda s: print(s))
         self.choose = choose
+        self.spread = spread
         self.world = World(output=lambda s: sys.stdout.write(s))
         self.loaded: list[Path] = []
 
@@ -109,6 +110,13 @@ class Session:
         ans = self.world.ask(q)
         dt = time.perf_counter() - t0
         self.out(render_answer(ans, self.st))
+        if self.spread and ans.estimate is not None and ans.estimate.method == "exact":
+            from .render import render_spread
+            from .spread import NoSpread, spread
+            try:
+                self.out(render_spread(spread(self.world, q), len(self.world.numbers()), self.st))
+            except NoSpread as e:
+                self.out(self.st.dim(f"  {e}"))
         if timing and ans.solutions is None:
             self.out(self.st.dim(f"  {dt * 1000:.0f} ms"))
 
@@ -312,6 +320,7 @@ def main(argv: list[str] | None = None) -> int:
     p_ask.add_argument("-w", "--world", action="append", default=[], help="world to load (repeatable)")
     p_ask.add_argument("--sample", type=int, metavar="N", help="use N Monte Carlo samples instead of exact inference")
     p_ask.add_argument("--seed", type=int, default=None)
+    p_ask.add_argument("--spread", action="store_true", help="also give an 80%% range from how well the world's numbers are known")
 
     p_run = sub.add_parser("run", help="run a program's query/evidence declarations (ProbLog style)")
     p_run.add_argument("files", nargs="+")
@@ -362,7 +371,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if _handle_errors(lambda: print(render_numbers(World.load(args.world), st)), st, print) else 1
 
     if args.cmd == "ask":
-        session = Session(st, out=print)
+        session = Session(st, out=print, spread=args.spread)
         session_out = session.out
         session.out = lambda s: None
         for w in args.world:

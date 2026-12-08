@@ -141,6 +141,8 @@ An annotation can say where its number came from. The engine answers with the fo
 | `counts(71, 365, noaa_sf)::x.` | (71 + 1) / (365 + 2) | `counted`, from the named source, with one pseudo-count added to each outcome |
 | `counts(71, 365, other, weight(0.3))::x.` | The same count discounted to 30% | A count from a related source, worth less |
 
+**Ranges.** `lm ask --spread` and `logicalmachine.spread.spread(world, question)` compile the question once, draw every number from its distribution 2,000 times, and re-weight the BDD under all draws in one pass. A bare number p is read as Beta(4p, 4(1 − p)), a guess worth about 4 cases. Draws are tied, so every grounding of a clause shares one draw. Under evidence, each draw is weighted by how likely it makes the evidence. The result is the weighted 10th to 90th percentile of the answer. The engine refuses, and says why, when the question needs sampling or when the evidence is so rare that fewer than a tenth of the draws carry the weight.
+
 In an annotated disjunction, every head is counted or none is, and the heads name the same total: `counts(41, 80, log)::car; counts(33, 80, log)::train; counts(6, 80, log)::bike.` gives car (41 + 1) / (80 + 4). The heads' counts may not add up to more than the total.
 
 ```python
@@ -731,7 +733,7 @@ lm [--version] [--no-color] <command> ...
 | Command | Arguments and flags | What it does |
 |---|---|---|
 | `repl` | `[worlds ...]` | Starts the interactive session with the named worlds loaded. Exits with code 1 if a world fails to load. |
-| `ask` | `question`, `-w`/`--world WORLD` (repeatable), `--sample N`, `--seed SEED` | Answers one question, in notation or English. `--seed` applies only with `--sample`. Exits with code 1 on an error. |
+| `ask` | `question`, `-w`/`--world WORLD` (repeatable), `--sample N`, `--seed SEED`, `--spread` | Answers one question, in notation or English. `--seed` applies only with `--sample`. `--spread` adds an 80% range from how well the world's numbers are known (see below). Exits with code 1 on an error. |
 | `run` | `files ...` | Prints the answers to each file's `query/1` declarations, ProbLog style |
 | `tour` | `world` | Loads a world and runs each of its `%% try:` questions |
 | `worlds` | none | Lists the bundled worlds with their titles and descriptions |

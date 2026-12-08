@@ -17,8 +17,12 @@ Metrics, averaged over every (place, question):
                 held-out frequency (width + 10 x any miss); a point is a zero-width range
     cover       share of 80% ranges holding the held-out frequency
     abs err     |answer - held-out frequency|
-    undefined   answers the method could not give (its numbers made the
-                evidence impossible); scored as 50% with a zero-width range
+    undefined   answers the method could not give in full: its numbers made
+                the evidence impossible (scored as 50%), or the engine refused
+                a range (scored as the point with a zero-width range)
+
+Methods ending in ~ answer with the 80% range their numbers' pedigrees give
+(logicalmachine.spread); guess~sK reads each guess as worth K cases.
 """
 
 from __future__ import annotations
@@ -40,6 +44,7 @@ from logicalmachine import World, pedigree  # noqa: E402
 from logicalmachine.infer import InconsistentEvidence  # noqa: E402
 from logicalmachine.learn import learn  # noqa: E402
 from logicalmachine.parser import parse_term  # noqa: E402
+from logicalmachine.spread import NoSpread, spread  # noqa: E402
 from tasks import SPLITS, Row, Task, tasks  # noqa: E402
 
 CLAMP = 0.001
@@ -57,11 +62,12 @@ class Answer:
 
 # ------------------------------------------------------------------ methods
 
-def guess(task: Task, n, seed: int) -> dict[str, Answer]:
+def guess(task: Task, n, seed: int, world_only: bool = False):
     """The numbers a guesser wrote before seeing any data. Ignores the budget."""
     family, place = task.name.split("/")
     numbers = {k: str(v) for k, v in GUESSES[family][place].items()}
-    return _ask(World.from_text(task.world(numbers)), task)
+    world = World.from_text(task.world(numbers))
+    return world if world_only else _ask(world, task)
 
 
 def learned(task: Task, n, seed: int) -> dict[str, Answer]:
@@ -75,7 +81,7 @@ def learned(task: Task, n, seed: int) -> dict[str, Answer]:
 
 def counted(prior: float):
     """Each number written as counts(K, N, train) from n training days, with `prior` pseudo-counts each side."""
-    def method(task: Task, n, seed: int) -> dict[str, Answer]:
+    def method(task: Task, n, seed: int, world_only: bool = False):
         rows = sample(task.train, n, seed)
         numbers = {}
         for slot, (head, body) in task.slots.items():
@@ -83,9 +89,34 @@ def counted(prior: float):
             numbers[slot] = f"counts({sum(r[head] for r in match)}, {max(len(match), 1)}, train)" if match else "0.5"
         old, pedigree.COUNT_PRIOR = pedigree.COUNT_PRIOR, prior
         try:
-            return _ask(World.from_text(task.world(numbers)), task)
+            world = World.from_text(task.world(numbers))
+            return world if world_only else _ask(world, task)
         finally:
             pedigree.COUNT_PRIOR = old
+    return method
+
+
+def ranged(base, strength: float | None = None):
+    """The base method's world, answered with the 80% range its numbers' pedigrees give."""
+    def method(task: Task, n, seed: int) -> dict[str, Answer]:
+        old = pedigree.GUESS_STRENGTH
+        if strength is not None:
+            pedigree.GUESS_STRENGTH = strength
+        try:
+            world = base(task, n, seed, world_only=True)
+            out = {}
+            for q in task.questions:
+                try:
+                    sp = spread(world, q, draws=1000, seed=seed)
+                    out[q] = Answer(sp.point, sp.lo, sp.hi)
+                except InconsistentEvidence:
+                    out[q] = Answer(0.5, 0.5, 0.5, undefined=True)
+                except NoSpread:
+                    p = world.ask(q).p
+                    out[q] = Answer(p, p, p, undefined=True)
+            return out
+        finally:
+            pedigree.GUESS_STRENGTH = old
     return method
 
 
@@ -115,6 +146,8 @@ def banded(base, k: float):
 
 
 BASE = {"guess": guess, "learn": learned, "counts-laplace": counted(1.0), "counts-jeffreys": counted(0.5)}
+RANGED = {"guess~s2": ranged(guess, 2), "guess~s4": ranged(guess, 4), "guess~s10": ranged(guess, 10),
+          "counts-laplace~": ranged(counted(1.0)), "counts-jeffreys~": ranged(counted(0.5))}
 BAND_GRID = [i / 20 for i in range(0, 61)]
 
 
@@ -206,6 +239,11 @@ def methods(name: str | None, n, seed: int):
         if name in (None, base_name + "+band"):
             k = fit_band(base, n, seed)
             yield f"{base_name}+band(±{k:.2f})", banded(base, k)
+    for ranged_name, method in RANGED.items():
+        if (n == 0) != ranged_name.startswith("guess"):
+            continue
+        if name in (None, ranged_name):
+            yield ranged_name, method
 
 
 def main():

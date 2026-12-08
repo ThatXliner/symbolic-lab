@@ -281,3 +281,15 @@ def render_numbers(world, st: Style) -> str:
     for label, point, tag, how, worth, where in rows:
         out.append(f"  {label:<{w}}  {point:>7}  {tag:<9}  {how}" + (f"  {st.dim(worth)}" if worth else "") + f"  {st.dim(where)}")
     return "\n".join(out + [st.yellow(x) for x in warn])
+
+
+def render_spread(sp, total_numbers: int, st: Style) -> str:
+    """The range an answer gets from how well its numbers are known."""
+    out = [f"  plausibly {pct(sp.lo)} to {pct(sp.hi)}" + st.dim(f"  ({sp.level:.0%} range, given this model)")]
+    tags = ", ".join(f"{n} {t}" for t, n in sorted(sp.tags.items(), key=lambda x: -x[1]))
+    out.append(st.dim(f"  rests on {sp.numbers} of the world's {total_numbers} numbers: {tags}"))
+    if set(sp.tags) <= {"guessed", "drafted"}:
+        out.append(st.dim(f"  each bare guess is read as worth ~{sp.guess_strength:g} cases, so the width comes from "
+                          "that constant, not from evidence"))
+    out.append(st.dim(f"  {sp.draws:,} draws of the numbers · effective size {sp.effective:,.0f}"))
+    return "\n".join(out)
