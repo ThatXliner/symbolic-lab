@@ -75,8 +75,16 @@ select, input[type=text] { background: var(--code-bg); border: 1px solid var(--l
 input[type=text] { flex: 1; min-width: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; }
 button { background: var(--accent); color: #fff; border: 0; border-radius: 7px; padding: 8px 14px; cursor: pointer; font-weight: 600; }
 button:disabled { opacity: .5; cursor: default; }
-textarea { width: 100%; min-height: 420px; resize: vertical; background: var(--code-bg); border: 1px solid var(--line); border-radius: 7px;
-  padding: 10px; font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; tab-size: 4; }
+.editor { position: relative; margin-top: 10px; background: var(--code-bg); border-radius: 7px; }
+.editor textarea, .editor pre { margin: 0; padding: 10px; border: 1px solid transparent; border-radius: 7px;
+  font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; tab-size: 4; white-space: pre; word-break: normal; overflow-wrap: normal; }
+.editor textarea { display: block; position: relative; width: 100%; height: 560px; min-height: 200px; resize: vertical;
+  background: transparent; border-color: var(--line); color: transparent; caret-color: var(--ink); overflow: auto; }
+.editor textarea::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+.editor pre { position: absolute; inset: 0; overflow: hidden; pointer-events: none; color: var(--ink); }
+.hl-c { color: var(--muted); font-style: italic; } .hl-h { color: var(--muted); }
+.hl-s { color: var(--green); } .hl-n { color: var(--yellow); } .hl-o { color: var(--magenta); }
+.hl-v { color: var(--cyan); } .hl-p { color: var(--accent); }
 pre { margin: 0; white-space: pre-wrap; word-break: break-word; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
 #out { min-height: 300px; background: var(--code-bg); border: 1px solid var(--line); border-radius: 7px; padding: 12px; margin-top: 10px; overflow-x: auto; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
@@ -97,7 +105,7 @@ pre { margin: 0; white-space: pre-wrap; word-break: break-word; font: 13px/1.5 u
     <section class="panel">
       <div class="row"><label for="world">world</label><select id="world"></select></div>
       <p class="about" id="about"></p>
-      <textarea id="program" spellcheck="false" aria-label="world program"></textarea>
+      <div class="editor"><pre id="hl" aria-hidden="true"></pre><textarea id="program" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="world program"></textarea></div>
     </section>
     <section class="panel">
       <div class="row">
@@ -137,10 +145,27 @@ function ansi(s) {
   return esc(s).replace(/\x1b\[(\d+)m([\s\S]*?)\x1b\[0m/g, (_, c, t) => `<span class="${cls[c] || ""}">${t}</span>`);
 }
 
+// Syntax colors: a highlighted copy of the program sits under the transparent textarea.
+const TOKEN = /(%.*)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(\b\d+(?:\.\d+)?(?:[eE][-+]?\d+)?\b)|(::|:-|\\\+|->|=\.\.|\\==?|=<|>=|=:=|==|=|;|@|\|)|(\b[A-Z_][A-Za-z0-9_]*)|(\b[a-z][A-Za-z0-9_]*(?=\())/g;
+function highlight() {
+  const text = $("program").value;
+  let html = "", last = 0;
+  for (const m of text.matchAll(TOKEN)) {
+    const cls = m[1] ? (m[1].startsWith("%%") ? "hl-h" : "hl-c") : m[2] ? "hl-s" : m[3] ? "hl-n" : m[4] ? "hl-o" : m[5] ? "hl-v" : "hl-p";
+    html += esc(text.slice(last, m.index)) + `<span class="${cls}">${esc(m[0])}</span>`;
+    last = m.index + m[0].length;
+  }
+  $("hl").innerHTML = html + esc(text.slice(last)) + "\n";
+  syncScroll();
+}
+function syncScroll() { $("hl").scrollTop = $("program").scrollTop; $("hl").scrollLeft = $("program").scrollLeft; }
+
 function selectWorld(path) {
   const text = BUNDLE[path];
   const info = header(text);
   $("program").value = text;
+  $("program").scrollTop = 0;
+  highlight();
   $("about").textContent = info.about || "";
   const chips = $("chips");
   chips.innerHTML = "";
@@ -236,6 +261,8 @@ def run(program, question):
   const start = worlds.find(p => p.endsWith("/commute.lm")) || worlds[0];
   if (start) { $("world").value = start; selectWorld(start); }
   $("world").onchange = (e) => selectWorld(e.target.value);
+  $("program").addEventListener("input", highlight);
+  $("program").addEventListener("scroll", syncScroll);
   $("q").addEventListener("keydown", (e) => { if (e.key === "Enter") ask(); });
   $("ask").onclick = ask;
   try {
