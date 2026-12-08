@@ -13,12 +13,14 @@ It has two rungs so far, one for each way new theories arise:
 
 ## Run it
 
+In the browser: the [playground](https://thatxliner.github.io/symbolic-lab/discovery.html) runs both rungs with Pyodide and SymPy. You can paste your own table of measurements, or switch laws and observations on and off to see how the repair changes. `tools/build_playground.py` builds it, and `tools/check_playground.mjs` runs every example under Node.
+
 ```bash
 cd discovery
 pip install -e .                      # needs sympy
 python -m discovery kepler
 python -m discovery maxwell           # --max-ops 3 searches a bigger grammar
-python -m unittest discover -s tests  # 22 tests, about 35 seconds
+python -m unittest discover -s tests  # 28 tests, about 35 seconds
 ```
 
 ## Rung 1: Kepler's third law, built from scratch
