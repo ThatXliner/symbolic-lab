@@ -37,6 +37,14 @@ for path in bundled_worlds():
         except Exception as e:
             bad += 1
             print("FAIL", path.stem, q, type(e).__name__, e)
+import random
+from logicalmachine.dists import beta_quantile, fit_between, lognormal_from_interval, lognormal_sf
+a, b = fit_between(0.3, 0.6)
+mu, sigma = lognormal_from_interval(5, 40)
+for name, ok in (("dists between", abs(beta_quantile(0.95, a, b) - 0.6) < 1e-6),
+                 ("dists lognormal", abs(lognormal_sf(10, mu, sigma) - 0.7083) < 5e-5)):
+    print("OK  " if ok else "FAIL", name)
+    bad += not ok
 from logicalmachine import nl
 english = {
     "commute": ("will I be late if it rains?", ["P(late | rain)"]),
