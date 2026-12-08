@@ -218,6 +218,21 @@ class TestCommute(unittest.TestCase):
         self.assertEqual(exp.proof.text, "late")
         self.assertTrue(exp.levers)
 
+    def test_why_in_plain_words_averages_over_every_world(self):
+        # The likeliest single world has me driving; the plain-words lines must
+        # not read as if driving were the reason. They quote chances given what
+        # was observed, and name oversleeping, the factor that matters most.
+        exp = self.w.explain("why P(late | forecast(rain), went_to_bed_late)")
+        given = lambda r: r["forecast"] and r["bed_late"]
+        rain = prob(commute, lambda r: r["rain"], given)
+        on = prob(commute, lambda r: r["late"], lambda r: given(r) and r["overslept"])
+        off = prob(commute, lambda r: r["late"], lambda r: given(r) and not r["overslept"])
+        text = "\n".join(exp.reasons)
+        self.assertIn(f"the chance that it rains goes from 25% to {round(rain * 100)}%", text)
+        self.assertIn("If I oversleep (now", exp.reasons[3])
+        self.assertIn(f"is {round(on * 100)}%; if not, {round(off * 100)}%", exp.reasons[3])
+        self.assertNotIn("drive", text)
+
 
 # --------------------------------------------------------------------------
 # weather

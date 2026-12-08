@@ -107,7 +107,7 @@ A counterfactual such as `P(alarm @ not burglary | alarm, burglary)` asks: the a
 `why P(q | e)` reuses the same BDD for four outputs:
 
 - **The most likely story.** A max-product pass over the BDD of `q ∧ e` finds the most probable assignment of the coins. The engine lists the coins that mattered in that world, meaning the coins whose clause condition held there. It also reports how much of the answer the story covers: P(story | q, e).
-- **The story in plain words.** The engine walks the proofs of the query and of each observation, causes before effects. It turns each step into a sentence using the world's `describe/2` phrases, such as "Since it rains, there was a 50% chance that I drive, and it happened."
+- **The answer in plain words.** The likeliest story can be a poor explanation: it may hold only 2% of the chance, and it treats what you observed as luck. So the plain-words lines average over all worlds instead, using the same BDD. For each observation, the engine finds the hidden atom whose chance it moves most and reports that chance before and after. Then, for each atom in the bodies of the query's rules, it reports the answer if that atom turned out true and if it turned out false, largest gap first. Sentences use the world's `describe/2` phrases.
 - **The proof.** In that world, the engine evaluates the ground program and records the round in which each atom became true. It then builds a proof tree that always steps to atoms derived earlier, so the tree cannot loop.
 - **The levers.** For each coin in the formula, the engine conditions on heads and on tails and reports the answer in both cases. A large swing means this uncertainty is worth resolving, for example by buying a better forecast. A small swing means it does not matter.
 

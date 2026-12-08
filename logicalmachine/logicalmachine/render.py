@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import math
-import re
 import os
 import sys
 from fractions import Fraction
@@ -160,15 +159,16 @@ def meta(est: Estimate) -> str:
 
 def render_explanation(exp: Explanation, st: Style) -> str:
     out = []
-    if exp.proof is not None:
+    if exp.reasons:
         out.append("")
-        out.append(st.bold("in plain words") + st.dim(f"  (the likeliest way this happens, one of many; it alone is {pct(exp.story_share)} of the chance)"))
-        for sentence in story_sentences([exp.proof, *exp.evidence_proofs]):
+        out.append(st.bold("in plain words") + st.dim("  (over every way things can go, not one story)"))
+        for sentence in exp.reasons:
             out.append("  " + sentence)
     if exp.world:
         out.append("")
         if exp.holds_in_best_world:
-            out.append(st.bold("the chance events in that version") + st.dim("  (✓ happened, ✗ did not)"))
+            out.append(st.bold("the likeliest single version") + st.dim(
+                f"  (one of many; it alone is {pct(exp.story_share)} of the chance; ✓ happened, ✗ did not)"))
         else:
             out.append(st.bold("the most likely version, in which it does not happen")
                        + st.dim(f"  ({pct(exp.story_share)} of the possibilities; ✓ happened, ✗ did not)"))
@@ -183,7 +183,7 @@ def render_explanation(exp: Explanation, st: Style) -> str:
             out.append(st.dim(f"  ... and {len(missed) - 8} other things that did not happen"))
     if exp.proof is not None:
         out.append("")
-        out.append(st.bold("the proof") + st.dim("  (each line holds because the lines indented under it hold; ⚄ is a chance that came through)"))
+        out.append(st.bold("the proof in that version") + st.dim("  (each line holds because the lines indented under it hold; ⚄ is a chance that came through)"))
         out.extend(_tree(exp.proof, st))
     levers = [lv for lv in exp.levers if lv.swing >= 0.005]
     if levers:
@@ -214,53 +214,8 @@ def _clause_hint(g) -> str:
     return f"  (when {body})" if len(body) < 60 else ""
 
 
-def story_sentences(roots: list[ProofNode], limit: int = 10) -> list[str]:
-    """Turn proof trees into plain sentences, causes before effects, using describe/2 phrases.
-
-    The first root is the query; the rest are observations, which extend the
-    story with how what you saw came about.
-    """
-    out: list[str] = []
-
-    def visit(node: ProofNode, is_root: bool):
-        if node.kind not in ("atom", "fact"):
-            return
-        for c in node.children:
-            visit(c, False)
-        causes = [c.say for c in node.children if c.kind in ("atom", "fact", "seen", "not")]
-        chances = [c.chance for c in node.children if c.kind == "choice" and c.chance is not None]
-        chance = math.prod(chances) if chances else None
-        if causes and chance is not None:
-            out.append(_sentence(f"since {_join(causes)}, there was {_a(chance)} chance that {node.say}, and it happened."))
-        elif causes:
-            out.append(_sentence(f"{node.say} because {_join(causes)}."))
-        elif chance is not None:
-            out.append(_sentence(f"there was {_a(chance)} chance that {node.say}, and it happened."))
-        elif is_root:
-            out.append(_sentence(f"{node.say}: that is always so in this world."))
-
-    for i, root in enumerate(roots):
-        visit(root, i == 0)
-    out = list(dict.fromkeys(out))
-    return out if len(out) <= limit else [out[0], "...", *out[-(limit - 2):]]
-
-
 def _pct_word(p: float | None) -> str:
     return "?" if p is None else f"{p * 100:.3g}%"
-
-
-def _a(p: float) -> str:
-    w = _pct_word(p)
-    return ("an " if w.startswith(("8", "11%", "18")) else "a ") + w
-
-
-def _join(items: list[str]) -> str:
-    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
-
-
-def _sentence(text: str) -> str:
-    text = re.sub(r"\bi\b", "I", text)
-    return text[0].upper() + text[1:]
 
 
 def _tree(node: ProofNode, st: Style, prefix: str = "  ", last: bool = True, root: bool = True) -> list[str]:

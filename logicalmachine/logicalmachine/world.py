@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Iterable, Iterator
 
 from . import sampler as sampling
-from .bdd import FALSE, BudgetExceeded
+from .bdd import FALSE, TRUE, BudgetExceeded
 from .engine import ChoiceGroup, Engine, Grounder, KnowledgeBase
 from .infer import (
     Compiler,
@@ -425,21 +425,16 @@ class World:
         for key, vs in comp.group_vars.items():
             picks[key] = next((i for i, v in enumerate(vs) if assign.get(v, False)), None)
         proof = None
-        evidence_proofs: list[ProofNode] = []
         live: set = set()
         if best:
             comps = strata(gq.program, [qa])
             stage = evaluate_world(gq.program, comps, picks)
             live = _live_choices(gq.program, comps, stage, picks)
-            phrase = self._phraser()
             if ev:
                 comps_e = strata(ge.program, [a for a, _ in ev])
-                stage_e = evaluate_world(ge.program, comps_e, picks)
-                live |= _live_choices(ge.program, comps_e, stage_e, picks)
-                evidence_proofs = [_proof(ge.program, a, stage_e, picks, self.choices, phrase)
-                                   for a, val in ev if val and a in stage_e]
+                live |= _live_choices(ge.program, comps_e, evaluate_world(ge.program, comps_e, picks), picks)
             if holds and qa in stage:
-                proof = _proof(gq.program, qa, stage, picks, self.choices, phrase)
+                proof = _proof(gq.program, qa, stage, picks, self.choices)
         world = [(self.choices[k], picks[k]) for k in groups_in if k in live]
         story = bdd.conj_all(
             comp.option(g.key, i) if i is not None else comp.none_option(g.key) for g, i in world
@@ -465,7 +460,54 @@ class World:
                 outcomes.append((label, bdd.wmc(bdd.conj(fq, fe_opt)) / pe if pe > 0 else math.nan))
             levers.append(Lever(g, outcomes, prior))
         levers.sort(key=lambda lv: -lv.swing)
-        return Explanation(est, share, world, proof, levers[:max_levers], holds, evidence_proofs)
+        reasons = [] if q.cf else self._reasons(comp, gq, qa, ge, ev, fq, fe)
+        return Explanation(est, share, world, proof, levers[:max_levers], holds, reasons)
+
+    def _reasons(self, comp, gq, qa, ge, ev, fq, fe, limit: int = 3) -> list[str]:
+        """Explain the number itself, averaged over every way things can go.
+
+        First, for each observation, the hidden cause it moves most. Then the
+        atoms the query's rules depend on directly, with the answer if each
+        turned out true or false.
+        """
+        bdd = comp.bdd
+        phrase = self._phraser()
+        seen = {a for a, _ in ev}
+        rules = gq.program.rules
+        cands = [a for a in rules if a != qa and a not in seen and not fmt(a).startswith("$")]
+        fa = comp.atoms(gq, cands)
+        fev = comp.atoms(ge, list(seen)) if ev else {}
+
+        def p(f, given=TRUE) -> float:
+            pg = bdd.wmc(given)
+            return bdd.wmc(bdd.conj(f, given)) / pg if pg > 0 else math.nan
+
+        out = [f"before what you told me, the chance that {phrase(qa)} was {_pct(p(fq))}."] if ev else []
+        moved = set()
+        for a, val in ev:
+            e = fev[a] if val else bdd.neg(fev[a])
+            shifts = [(abs(p(fa[c], e) - p(fa[c])), fmt(c), c) for c in cands if c not in moved]
+            if not shifts:
+                continue
+            shift, _, c = max(shifts)
+            if shift < 0.05:
+                continue
+            moved.add(c)
+            said = phrase(a) if val else negate(phrase(a))
+            out.append(f"you told me {said}, so the chance that {phrase(c)} goes from {_pct(p(fa[c]))} "
+                       f"to {_pct(p(fa[c], fe))}.")
+        routes = []
+        for b in dict.fromkeys(lit[1] for body in rules.get(qa, ()) for lit in body if lit[0] == "a"):
+            if b in seen or b not in fa:
+                continue
+            on, off = p(fq, bdd.conj(fe, fa[b])), p(fq, bdd.conj(fe, bdd.neg(fa[b])))
+            if not (math.isnan(on) or math.isnan(off)) and abs(on - off) >= 0.02:
+                routes.append((-abs(on - off), fmt(b), b, on, off))
+        likely = "now " if ev else ""
+        for _, _, b, on, off in sorted(routes)[:limit]:
+            out.append(f"if {phrase(b)} ({likely}{_pct(p(fa[b], fe))} likely), the chance that {phrase(qa)} "
+                       f"is {_pct(on)}; if not, {_pct(off)}.")
+        return [_sentence(x) for x in out]
 
 
 def _live_choices(program, comps, stage: dict, picks: dict) -> set:
@@ -499,18 +541,17 @@ def _show_atom(a: Struct) -> str:
     return fmt(a)
 
 
-def _proof(program, root, stage: dict, picks: dict, choices: dict, phrase=None, max_nodes: int = 60) -> ProofNode:
+def _proof(program, root, stage: dict, picks: dict, choices: dict, max_nodes: int = 60) -> ProofNode:
     budget = [max_nodes]
     shown: set = set()
-    phrase = phrase or (lambda a: _show_atom(a).replace("_", " "))
 
     def build(a) -> ProofNode:
         text = _show_atom(a)
         if a in shown:
-            return ProofNode(text, "seen", say=phrase(a))
+            return ProofNode(text, "seen")
         shown.add(a)
         budget[0] -= 1
-        node = ProofNode(text, "atom", say=phrase(a))
+        node = ProofNode(text, "atom")
         if budget[0] <= 0:
             return node
         st = stage[a]
@@ -538,11 +579,20 @@ def _proof(program, root, stage: dict, picks: dict, choices: dict, phrase=None, 
                 elif lit[2]:
                     node.children.append(build(lit[1]))
                 else:
-                    node.children.append(ProofNode(f"not {_show_atom(lit[1])}", "not", say=negate(phrase(lit[1]))))
+                    node.children.append(ProofNode(f"not {_show_atom(lit[1])}", "not"))
             return node
         return node
 
     return build(root)
+
+
+def _pct(p: float) -> str:
+    return f"{round(p * 100)}%" if p >= 0.1 else f"{p * 100:.2g}%"
+
+
+def _sentence(text: str) -> str:
+    text = re.sub(r"\bi\b", "I", text)
+    return text[0].upper() + text[1:]
 
 
 def negate(phrase: str) -> str:
